@@ -1,0 +1,22 @@
+{
+  "name": "TV Retrô — 4u-Labs",
+  "short_name": "TV Retrô",
+  "description": "TV CRT Blaupunkt com videocassete Panasonic NV-G9 interativos reproduzindo comerciais, clipes MTV e vinhetas dos anos 80 e 90 via YouTube.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0806",
+  "theme_color": "#17110d",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

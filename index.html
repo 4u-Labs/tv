@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TV Retrô — Blaupunkt &amp; Panasonic NV-G9 | 4u-Labs</title>
+  <meta name="description" content="TV CRT Blaupunkt com videocassete Panasonic NV-G9 interativos reproduzindo comerciais, clipes MTV e vinhetas dos anos 80 e 90 via YouTube." />
+  <meta property="og:title" content="TV Retrô — 4u-Labs" />
+  <meta property="og:description" content="Reviva os anos 80 e 90 com TV CRT Blaupunkt, videocassete VHS interativo, 72 vídeos retrô e fitas personalizáveis." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://4u.ia.br/app/tv/" />
+  <meta property="og:image" content="https://4u.ia.br/app/tv/icon-512.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="room-backdrop" aria-hidden="true">
+    <div class="room-wallpaper"></div>
+    <div class="room-vignette"></div>
+    <div class="ambient-glow" id="ambient-glow"></div>
+  </div>
+
+  <main class="stage">
+    <!-- Startup hint (hidden once powered on) -->
+    <div class="startup-hint" id="startup-hint">
+      <span class="hint-dot"></span>
+      <span id="startup-hint-text">Clique em <strong>POWER</strong> no videocassete (ou tecle <kbd>P</kbd>) para ligar a TV</span>
+    </div>
+
+    <!-- TV + VCR Hardware Rig -->
+    <div class="tv-rig" id="tv-rig">
+      <!-- z-index 1: CRT Screen Viewport behind cutout -->
+      <div class="crt-viewport" id="crt-viewport">
+        <div class="yt-player-wrap crop-4-3" id="yt-player-wrap">
+          <div id="yt-player"></div>
+        </div>
+
+        <!-- Classic VCR Blue Screen (VCR mode + STOP) -->
+        <div class="vcr-blue-screen hidden" id="vcr-blue-screen">
+          <div class="vcr-blue-top">
+            <span>AV &nbsp; VIDEO</span>
+            <span>SP</span>
+          </div>
+          <div class="vcr-blue-center">
+            <div class="vcr-blue-state">STOP ■</div>
+            <div class="vcr-blue-tape" id="vcr-blue-tape">BASF E-180</div>
+          </div>
+          <div class="vcr-blue-bottom" id="vcr-blue-bottom">APERTE PLAY ► PARA REPRODUZIR</div>
+        </div>
+
+        <!-- Pause tracking glitch -->
+        <div class="vhs-pause-glitch hidden" id="vhs-pause-glitch"></div>
+
+        <!-- Animated static canvas -->
+        <canvas class="crt-static-canvas hidden" id="crt-static-canvas"></canvas>
+
+        <!-- Power-off / CRT collapse-expand glass -->
+        <div class="crt-off-overlay" id="crt-off-overlay">
+          <div class="crt-beam"></div>
+        </div>
+
+        <!-- Subtle CRT scanlines, vignette & glass sheen -->
+        <div class="crt-effects" id="crt-effects"></div>
+
+        <!-- Retro green OSD -->
+        <div class="crt-osd" id="crt-osd" aria-live="polite">
+          <div class="osd-top-row">
+            <span class="osd-main" id="osd-main">CH 01</span>
+            <span class="osd-sub" id="osd-sub">COMERCIAIS 80s</span>
+          </div>
+          <div class="osd-title" id="osd-title"></div>
+        </div>
+      </div>
+
+      <!-- z-index 2: VHS Shelf Cubby behind wooden cabinet cutout -->
+      <div class="vhs-cubby-viewport" id="vhs-cubby-viewport" aria-label="Fitas VHS na prateleira">
+        <div class="vhs-stack" id="cabinet-tapes">
+          <!-- Populated dynamically with uniform realistic VHS cassettes -->
+        </div>
+      </div>
+
+      <!-- z-index 10: Processed TV + VCR + Cabinet Frame PNG -->
+      <img
+        src="assets/tv-vcr.png"
+        class="tv-frame-img"
+        alt="TV antiga Blaupunkt com videocassete Panasonic NV-G9 e móvel retrô"
+        draggable="false"
+      />
+
+      <!-- z-index 15: Dynamic Hardware Displays -->
+      <div class="vcr-display" id="vcr-display" aria-hidden="true">
+        <div class="vcr-indicators">
+          <span class="ind-item" id="ind-vcr">VCR</span>
+          <span class="ind-item" id="ind-tv">TV</span>
+          <span class="ind-item" id="ind-sp">SP</span>
+        </div>
+        <div class="vcr-readout" id="vcr-readout">10:42</div>
+      </div>
+
+      <div class="tv-display" id="tv-display" aria-hidden="true">
+        <span class="tv-standby-led" id="tv-standby-led"></span>
+        <span class="tv-led-digits" id="tv-led-digits"></span>
+      </div>
+
+      <!-- z-index 20: Invisible Tactile Button Hotspots -->
+      <button type="button" class="hotspot hs-power" id="btn-power" data-label="POWER" title="Ligar / Desligar (P)" aria-label="Ligar ou desligar"></button>
+      <button type="button" class="hotspot hs-eject" id="btn-eject" data-label="EJECT" title="Trocar Fita VHS (E)" aria-label="Ejetar ou escolher fita VHS"></button>
+      <button type="button" class="hotspot hs-vcr-tv" id="btn-vcr-tv" data-label="VCR/TV" title="Alternar TV / Videocassete (V)" aria-label="Alternar modo TV e Videocassete"></button>
+      <button type="button" class="hotspot hs-vhs-slot" id="btn-vhs-slot" data-label="FITA VHS" title="Abrir Estante de Fitas VHS (E)" aria-label="Abrir estante de fitas VHS"></button>
+
+      <button type="button" class="hotspot hs-timer" id="btn-timer" data-label="AO VIVO" title="Alternar modo TV Ao Vivo" aria-label="Alternar modo TV Ao Vivo"></button>
+      <button type="button" class="hotspot hs-rec-top" id="btn-rec-top" data-label="MINHA FITA" title="Gravar Minha Fita (Colar links do YouTube)" aria-label="Gravar minha fita"></button>
+
+      <button type="button" class="hotspot hs-rew" id="btn-rew" data-label="REW ◄◄" title="Vídeo Anterior" aria-label="Voltar vídeo"></button>
+      <button type="button" class="hotspot hs-play" id="btn-play" data-label="PLAY ►" title="Reproduzir (Espaço)" aria-label="Play"></button>
+      <button type="button" class="hotspot hs-ff" id="btn-ff" data-label="FF ►►" title="Próximo Vídeo" aria-label="Avançar vídeo"></button>
+      <button type="button" class="hotspot hs-rec" id="btn-rec" data-label="REC" title="Gravar Minha Fita" aria-label="Gravar minha fita"></button>
+      <button type="button" class="hotspot hs-pause" id="btn-pause" data-label="PAUSE" title="Pausar / Still (Espaço)" aria-label="Pausar"></button>
+      <button type="button" class="hotspot hs-stop" id="btn-stop" data-label="STOP ■" title="Parar (Tela Azul VCR)" aria-label="Parar"></button>
+
+      <button type="button" class="hotspot hs-door" id="btn-door-settings" data-label="AJUSTES" title="Abrir Painel de Ajustes da TV" aria-label="Abrir ajustes da TV"></button>
+
+      <!-- TV Numeric Keypad 1-5 & 6-0 -->
+      <button type="button" class="hotspot hs-num" style="left: 62.42%; top: 68.65%; width: 1.89%; height: 1.37%;" data-digit="1" data-label="1" title="Canal 1"></button>
+      <button type="button" class="hotspot hs-num" style="left: 64.50%; top: 68.65%; width: 1.89%; height: 1.37%;" data-digit="2" data-label="2" title="Canal 2"></button>
+      <button type="button" class="hotspot hs-num" style="left: 66.45%; top: 68.65%; width: 1.89%; height: 1.37%;" data-digit="3" data-label="3" title="Canal 3"></button>
+      <button type="button" class="hotspot hs-num" style="left: 68.40%; top: 68.65%; width: 1.89%; height: 1.37%;" data-digit="4" data-label="4" title="Canal 4"></button>
+      <button type="button" class="hotspot hs-num" style="left: 70.48%; top: 68.65%; width: 1.95%; height: 1.37%;" data-digit="5" data-label="5" title="Canal 5"></button>
+      <button type="button" class="hotspot hs-num" style="left: 62.42%; top: 70.12%; width: 1.89%; height: 1.37%;" data-digit="6" data-label="6" title="Canal 6"></button>
+      <button type="button" class="hotspot hs-num" style="left: 64.50%; top: 70.12%; width: 1.89%; height: 1.37%;" data-digit="7" data-label="7" title="Canal 7"></button>
+      <button type="button" class="hotspot hs-num" style="left: 66.45%; top: 70.12%; width: 1.89%; height: 1.37%;" data-digit="8" data-label="8" title="Canal 8"></button>
+      <button type="button" class="hotspot hs-num" style="left: 68.40%; top: 70.12%; width: 1.89%; height: 1.37%;" data-digit="9" data-label="9" title="Canal 9"></button>
+      <button type="button" class="hotspot hs-num" style="left: 70.48%; top: 70.12%; width: 1.95%; height: 1.37%;" data-digit="0" data-label="0" title="Dígito 0"></button>
+
+      <button type="button" class="hotspot hs-ch-up" id="btn-ch-up" data-label="CH ▲" title="Próximo Canal (↑)" aria-label="Próximo canal"></button>
+      <button type="button" class="hotspot hs-ch-down" id="btn-ch-down" data-label="CH ▼" title="Canal Anterior (↓)" aria-label="Canal anterior"></button>
+    </div>
+  </main>
+
+  <!-- Discreet Floating Controls Dock -->
+  <nav class="controls-dock" aria-label="Controles rápidos">
+    <button type="button" class="dock-btn" id="dock-mute" title="Mudo (M)">🔊</button>
+    <input type="range" class="dock-volume" id="dock-volume" min="0" max="100" value="75" aria-label="Volume" />
+    <span class="dock-sep"></span>
+    <button type="button" class="dock-btn" id="dock-tapes" title="Fitas VHS (E)">📼 Fitas VHS</button>
+    <button type="button" class="dock-btn" id="dock-settings" title="Ajustes da TV">⚙️ Ajustes</button>
+    <button type="button" class="dock-btn" id="dock-guide" title="Destacar botões na TV">? Botões</button>
+    <span class="dock-sep"></span>
+    <button type="button" class="dock-btn dock-lang-btn" id="dock-lang" title="Alternar Idioma (PT/EN)">🌐 PT</button>
+    <button type="button" class="dock-btn dock-hub-btn" id="dock-hub" title="4u-Labs — Aplicativos, suporte e comunidade">4u-Labs</button>
+  </nav>
+
+  <!-- VHS Tape Shelf Modal -->
+  <div class="modal-backdrop hidden" id="vhs-modal" role="dialog" aria-modal="true" aria-labelledby="vhs-modal-title">
+    <div class="retro-modal">
+      <header class="modal-header">
+        <h2 id="vhs-modal-title">📼 ESTANTE DE FITAS VHS</h2>
+        <button type="button" class="modal-close" id="close-vhs-modal" aria-label="Fechar">✕</button>
+      </header>
+
+      <div class="modal-tabs">
+        <button type="button" class="tab-btn active" id="tab-btn-shelf" data-tab="shelf">Fitas Disponíveis</button>
+        <button type="button" class="tab-btn" id="tab-btn-record" data-tab="record">Gravar Minha Fita</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-shelf">
+        <div class="tape-grid" id="tape-grid"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-record">
+        <form id="custom-tape-form" class="tape-form">
+          <label class="form-label">
+            <span id="lbl-tape-name">Nome da Fita (etiqueta)</span>
+            <input type="text" id="custom-tape-name" maxlength="28" placeholder="Ex: Sábado Animado 1994" required />
+          </label>
+          <label class="form-label">
+            <span id="lbl-tape-links">Links ou IDs do YouTube (um por linha)</span>
+            <textarea id="custom-tape-links" rows="5" placeholder="https://www.youtube.com/watch?v=8xKIPZZSX9s&#10;https://youtu.be/djV11Xbc914&#10;xU9wy5il7iU" required></textarea>
+          </label>
+          <div class="form-feedback" id="custom-tape-feedback"></div>
+          <button type="submit" class="primary-btn" id="btn-save-tape">▶ Gravar e Inserir Fita</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TV Settings Drawer Modal -->
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="retro-modal settings-modal">
+      <header class="modal-header">
+        <h2 id="settings-modal-title">⚙️ AJUSTES BLAUPUNKT</h2>
+        <button type="button" class="modal-close" id="close-settings-modal" aria-label="Fechar">✕</button>
+      </header>
+
+      <div class="settings-body">
+        <div class="setting-row">
+          <span id="lbl-volume">Volume</span>
+          <div class="setting-control">
+            <input type="range" id="settings-volume" min="0" max="100" value="75" />
+            <span id="settings-volume-val">75%</span>
+          </div>
+        </div>
+
+        <label class="setting-row toggle-row">
+          <span id="lbl-crt">Efeito Tubo CRT Sutil (scanlines)</span>
+          <input type="checkbox" id="toggle-crt" checked />
+        </label>
+
+        <label class="setting-row toggle-row">
+          <span id="lbl-live">Modo TV Ao Vivo (entra no meio da programação)</span>
+          <input type="checkbox" id="toggle-live" checked />
+        </label>
+
+        <div class="setting-row">
+          <span id="lbl-crop">Enquadramento da Tela</span>
+          <select id="select-crop" class="retro-select">
+            <option value="4:3" id="opt-crop-43">Preencher 4:3 (CRT Clássico)</option>
+            <option value="16:9" id="opt-crop-169">Original 16:9 (Widescreen)</option>
+          </select>
+        </div>
+
+        <div class="settings-section-title" id="lbl-channels-title">Canais de TV Sintonizados</div>
+        <div class="channel-list" id="settings-channel-list"></div>
+
+        <div class="settings-section-title" id="lbl-shortcuts-title">Atalhos de Teclado</div>
+        <div class="shortcuts-grid" id="shortcuts-grid">
+          <span><kbd>P</kbd> Power</span>
+          <span><kbd>↑</kbd>/<kbd>↓</kbd> Canal</span>
+          <span><kbd>←</kbd>/<kbd>→</kbd> Volume</span>
+          <span><kbd>Espaço</kbd> Play/Pause</span>
+          <span><kbd>V</kbd> VCR / TV</span>
+          <span><kbd>E</kbd> Fitas VHS</span>
+          <span><kbd>M</kbd> Mudo</span>
+          <span><kbd>1</kbd>–<kbd>6</kbd> Canal direto</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4u-Labs Ecosystem 14-Links Modal -->
+  <div class="modal-backdrop hidden" id="hub-modal" role="dialog" aria-modal="true" aria-labelledby="hub-modal-title">
+    <div class="retro-modal hub-modal">
+      <header class="modal-header">
+        <h2 id="hub-modal-title">4u-Labs — Aplicativos, suporte e comunidade</h2>
+        <button type="button" class="modal-close" id="close-hub-modal" aria-label="Fechar">✕</button>
+      </header>
+      <div class="hub-body">
+        <p class="hub-intro" id="hub-intro-text">
+          Conheça os aplicativos gratuitos, projetos open-source e canais oficiais do ecossistema <strong>4U.IA.BR / 4u-Labs</strong>.
+        </p>
+
+        <div class="hub-section-title" id="hub-sec-inst">Institucional &amp; Suporte</div>
+        <div class="hub-links-grid">
+          <a href="https://4u.ia.br/" target="_blank" rel="noopener noreferrer" class="hub-link">🌐 Portal 4U</a>
+          <a href="https://4u.ia.br/loja/index.php" target="_blank" rel="noopener noreferrer" class="hub-link">🛍️ Loja de Apps</a>
+          <a href="https://4u.ia.br/suporte.html" target="_blank" rel="noopener noreferrer" class="hub-link">🆘 Central de Ajuda</a>
+          <a href="https://4u.ia.br/sobre.html" target="_blank" rel="noopener noreferrer" class="hub-link">ℹ️ Sobre 4U</a>
+          <a href="https://4u.ia.br/termos.html" target="_blank" rel="noopener noreferrer" class="hub-link">📄 Termos</a>
+          <a href="https://4u.ia.br/politica.html" target="_blank" rel="noopener noreferrer" class="hub-link">🔒 Privacidade</a>
+        </div>
+
+        <div class="hub-section-title" id="hub-sec-comm">Comunidade &amp; Redes</div>
+        <div class="hub-links-grid">
+          <a href="https://github.com/4u-Labs" target="_blank" rel="noopener noreferrer" class="hub-link">💻 GitHub</a>
+          <a href="https://4u-labs.github.io/" target="_blank" rel="noopener noreferrer" class="hub-link">📝 Blog Dev</a>
+          <a href="https://alternativeto.net/user/4u-ia-br/added/" target="_blank" rel="noopener noreferrer" class="hub-link">⭐ AlternativeTo</a>
+          <a href="https://www.youtube.com/@fbr4g4" target="_blank" rel="noopener noreferrer" class="hub-link">▶️ YouTube</a>
+          <a href="https://www.instagram.com/fbr4g4/" target="_blank" rel="noopener noreferrer" class="hub-link">📸 Instagram</a>
+          <a href="https://www.facebook.com/fbr4g4/" target="_blank" rel="noopener noreferrer" class="hub-link">📘 Facebook</a>
+          <a href="https://x.com/fbr4g4" target="_blank" rel="noopener noreferrer" class="hub-link">𝕏 X / Twitter</a>
+          <a href="https://www.linkedin.com/in/fbr4g4/" target="_blank" rel="noopener noreferrer" class="hub-link">💼 LinkedIn</a>
+        </div>
+
+        <div class="hub-support-row">
+          <a href="https://www.paypal.com/ncp/payment/L7YRCS984T33N" target="_blank" rel="noopener noreferrer" class="hub-paypal-btn" id="hub-paypal-btn">
+            ☕ Apoiar projeto via PayPal
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
