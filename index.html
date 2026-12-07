@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=1.0.4" />
 </head>
 <body>
   <div class="room-backdrop" aria-hidden="true">
@@ -35,9 +35,9 @@
 
   <main class="stage">
     <!-- Startup hint (hidden once powered on) -->
-    <div class="startup-hint" id="startup-hint">
+    <div class="startup-hint" id="startup-hint" role="button" tabindex="0">
       <span class="hint-dot"></span>
-      <span id="startup-hint-text">Aperte <strong>POWER</strong> no videocassete (<kbd>P</kbd>) para ligar</span>
+      <span id="startup-hint-text">Aperte <strong>POWER</strong> no videocassete<span class="desktop-only"> (<kbd>P</kbd>)</span> para ligar</span>
     </div>
 
     <!-- TV + VCR Hardware Rig -->
@@ -155,11 +155,11 @@
     <button type="button" class="dock-btn" id="dock-mute" title="Mudo (M)">🔊</button>
     <input type="range" class="dock-volume" id="dock-volume" min="0" max="100" value="75" aria-label="Volume" />
     <span class="dock-sep"></span>
-    <button type="button" class="dock-btn" id="dock-tapes" title="Fitas VHS (E)">📼 Fitas VHS</button>
+    <button type="button" class="dock-btn" id="dock-tapes" title="Fitas VHS (E)">📼 <span class="hide-xs">Fitas </span>VHS</button>
     <button type="button" class="dock-btn" id="dock-settings" title="Ajustes da TV">⚙️ Ajustes</button>
     <button type="button" class="dock-btn" id="dock-guide" title="Destacar botões na TV">? Botões</button>
     <span class="dock-sep"></span>
-    <button type="button" class="dock-btn dock-lang-btn" id="dock-lang" title="Alternar Idioma (PT/EN)">🌐 PT</button>
+    <button type="button" class="dock-btn dock-lang-btn" id="dock-lang" title="Alternar Idioma (PT/EN)"><span class="hide-xs">🌐 </span>PT</button>
     <button type="button" class="dock-btn dock-hub-btn" id="dock-hub" title="4u-Labs — Aplicativos, suporte e comunidade">4u-Labs</button>
   </nav>
 
@@ -293,6 +293,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js?v=1.0.4"></script>
 </body>
 </html>

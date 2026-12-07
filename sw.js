@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tv-retro-v1.0.3';
+const CACHE_NAME = 'tv-retro-v1.0.4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -31,6 +31,25 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+
+  const isCodeOrDoc =
+    event.request.mode === 'navigate' ||
+    /\.(html|css|js|webmanifest)$/i.test(url.pathname) ||
+    url.pathname.endsWith('/');
+
+  if (isCodeOrDoc) {
+    event.respondWith(
+      fetch(event.request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          return res;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request))
   );

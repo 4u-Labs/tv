@@ -109,19 +109,20 @@ body.tv-powered .ambient-glow {
   align-items: center;
   gap: 7px;
   width: max-content;
-  max-width: calc(100vw - 20px);
+  max-width: calc(100vw - 16px);
   padding: 5px 12px;
   border-radius: 999px;
   background: rgba(18, 14, 11, 0.88);
   border: 1px solid rgba(255, 214, 160, 0.22);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
   color: #f4ead9;
-  font-size: clamp(0.72rem, 2.8vw, 0.82rem);
+  font-size: clamp(0.72rem, 2.7vw, 0.82rem);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   letter-spacing: 0.01em;
+  cursor: pointer;
   backdrop-filter: blur(6px);
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
@@ -771,6 +772,12 @@ body.tv-powered .tv-standby-led {
   padding: 5px 9px;
   border-radius: 999px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
@@ -1175,15 +1182,44 @@ body.tv-powered .tv-standby-led {
 }
 
 @media (max-width: 640px) {
+  .desktop-only {
+    display: none;
+  }
+  .stage {
+    padding: 48px 8px 66px;
+  }
   .controls-dock {
     left: 50%;
     right: auto;
     transform: translateX(-50%);
-    bottom: 8px;
-    max-width: 95vw;
+    bottom: 10px;
+    width: calc(100vw - 16px);
+    max-width: 440px;
+    padding: 5px 6px;
+    gap: 3px;
+    border-radius: 14px;
+    justify-content: space-between;
+  }
+  .dock-volume,
+  .dock-sep {
+    display: none;
+  }
+  .dock-btn {
+    font-size: 0.72rem;
+    padding: 6px 6px;
+    border-radius: 10px;
+  }
+  #dock-guide {
+    padding: 6px 8px;
   }
   .channel-list,
   .shortcuts-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hide-xs {
+    display: none;
   }
 }

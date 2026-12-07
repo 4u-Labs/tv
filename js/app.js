@@ -7,12 +7,12 @@ const STORAGE_LANG_KEY = 'retrotv_lang_v1';
 
 const I18N = {
   pt: {
-    startupHint: 'Aperte <strong>POWER</strong> no videocassete (<kbd>P</kbd>) para ligar',
+    startupHint: 'Aperte <strong>POWER</strong> no videocassete<span class="desktop-only"> (<kbd>P</kbd>)</span> para ligar',
     vcrBlueBottom: 'APERTE PLAY ► PARA REPRODUZIR',
-    dockTapes: '📼 Fitas VHS',
+    dockTapes: '📼 <span class="hide-xs">Fitas </span>VHS',
     dockSettings: '⚙️ Ajustes',
     dockGuide: '? Botões',
-    dockLang: '🌐 PT',
+    dockLang: '<span class="hide-xs">🌐 </span>PT',
     vhsModalTitle: '📼 ESTANTE DE FITAS VHS',
     tabShelf: 'Fitas Disponíveis',
     tabRecord: 'Gravar Minha Fita',
@@ -43,12 +43,12 @@ const I18N = {
     shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Canal</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Espaço</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> Fitas VHS</span><span><kbd>M</kbd> Mudo</span><span><kbd>1</kbd>–<kbd>6</kbd> Canal direto</span>'
   },
   en: {
-    startupHint: 'Press <strong>POWER</strong> on the VCR (<kbd>P</kbd>) to turn on',
+    startupHint: 'Press <strong>POWER</strong> on the VCR<span class="desktop-only"> (<kbd>P</kbd>)</span> to turn on',
     vcrBlueBottom: 'PRESS PLAY ► TO WATCH TAPE',
-    dockTapes: '📼 VHS Tapes',
+    dockTapes: '📼 <span class="hide-xs">VHS </span>Tapes',
     dockSettings: '⚙️ Settings',
     dockGuide: '? Buttons',
-    dockLang: '🌐 EN',
+    dockLang: '<span class="hide-xs">🌐 </span>EN',
     vhsModalTitle: '📼 VHS TAPE SHELF',
     tabShelf: 'Available Tapes',
     tabRecord: 'Record My Tape',
@@ -745,10 +745,10 @@ function applyLanguage() {
   document.documentElement.lang = state.lang === 'en' ? 'en' : 'pt-BR';
   document.getElementById('startup-hint-text').innerHTML = t.startupHint;
   document.getElementById('vcr-blue-bottom').textContent = t.vcrBlueBottom;
-  el.dockTapes.textContent = t.dockTapes;
+  el.dockTapes.innerHTML = t.dockTapes;
   el.dockSettings.textContent = t.dockSettings;
   el.dockGuide.textContent = t.dockGuide;
-  el.dockLang.textContent = t.dockLang;
+  el.dockLang.innerHTML = t.dockLang;
   document.getElementById('vhs-modal-title').textContent = t.vhsModalTitle;
   document.getElementById('tab-btn-shelf').textContent = t.tabShelf;
   document.getElementById('tab-btn-record').textContent = t.tabRecord;
@@ -889,6 +889,9 @@ function escapeHtml(str) {
    ========================================= */
 function bindEvents() {
   // VCR Hardware Hotspots
+  document.getElementById('startup-hint').addEventListener('click', () => {
+    if (!state.powered) togglePower();
+  });
   document.getElementById('btn-power').addEventListener('click', togglePower);
   document.getElementById('btn-eject').addEventListener('click', () => openVhsModal('shelf'));
   document.getElementById('btn-vhs-slot').addEventListener('click', () => openVhsModal('shelf'));
