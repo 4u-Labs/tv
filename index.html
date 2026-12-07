@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=1.0.8" />
+  <link rel="stylesheet" href="css/styles.css?v=1.0.9" />
 </head>
 <body>
   <div class="room-backdrop" aria-hidden="true">
@@ -83,11 +83,14 @@
           </div>
           <div class="osd-title" id="osd-title"></div>
         </div>
+
+        <!-- Screen touch/mouse lock shield (3 taps to unlock) -->
+        <div class="crt-shield" id="crt-shield" aria-hidden="true"></div>
       </div>
 
       <!-- z-index 10: Processed TV + VCR + Cabinet Frame PNG -->
       <img
-        src="assets/tv-vcr.png?v=1.0.8"
+        src="assets/tv-vcr.png?v=1.0.9"
         class="tv-frame-img"
         alt="TV antiga Blaupunkt com videocassete Panasonic NV-G9 e móvel retrô"
         draggable="false"
@@ -224,6 +227,16 @@
           <input type="checkbox" id="toggle-live" checked />
         </label>
 
+        <div class="setting-group">
+          <label class="setting-row toggle-row">
+            <span id="lbl-screen-lock">Travar toque/mouse na tela da TV</span>
+            <input type="checkbox" id="toggle-screen-lock" checked />
+          </label>
+          <p class="setting-hint" id="lbl-screen-lock-hint">
+            Evita pausar o vídeo ao encostar ou passar o mouse na tela. Toque ou clique <strong>3 vezes rápidas</strong> na tela da TV para destravar (retrava ao trocar de canal ou fita).
+          </p>
+        </div>
+
         <div class="setting-row">
           <span id="lbl-crop">Enquadramento da Tela</span>
           <select id="select-crop" class="retro-select">
@@ -293,6 +306,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=1.0.8"></script>
+  <script type="module" src="js/app.js?v=1.0.9"></script>
 </body>
 </html>

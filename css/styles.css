@@ -434,6 +434,21 @@ body.tv-powered .crt-off-overlay {
   text-overflow: ellipsis;
 }
 
+.crt-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: transparent;
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: default;
+}
+
+.crt-shield.unlocked,
+body:not(.tv-powered) .crt-shield {
+  pointer-events: none;
+}
+
 /* =========================================
    DYNAMIC HARDWARE DISPLAYS (VFD & LED)
    ========================================= */
@@ -957,6 +972,19 @@ body.tv-powered .tv-standby-led {
   height: 18px;
   accent-color: #d99b43;
   cursor: pointer;
+}
+
+.setting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.setting-hint {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: #b7a896;
 }
 
 .settings-section-title {

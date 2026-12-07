@@ -1,5 +1,5 @@
-import { TV_CHANNELS, DEFAULT_VHS_TAPES, parseYouTubeId } from './catalog.js?v=1.0.8';
-import { soundFX } from './audio.js?v=1.0.8';
+import { TV_CHANNELS, DEFAULT_VHS_TAPES, parseYouTubeId } from './catalog.js?v=1.0.9';
+import { soundFX } from './audio.js?v=1.0.9';
 
 const STORAGE_TAPES_KEY = 'retrotv_custom_tapes_v1';
 const STORAGE_PREFS_KEY = 'retrotv_prefs_v1';
@@ -24,6 +24,12 @@ const I18N = {
     lblVolume: 'Volume',
     lblCrt: 'Efeito Tubo CRT Sutil (scanlines)',
     lblLive: 'Modo TV Ao Vivo (entra no meio da programação)',
+    lblScreenLock: 'Travar toque/mouse na tela da TV',
+    lblScreenLockHint: 'Evita pausar o vídeo ao encostar ou passar o mouse na tela. Toque ou clique <strong>3 vezes rápidas</strong> na tela da TV para destravar (retrava ao trocar de canal ou fita).',
+    osdUnlocked: 'TELA DESTRAVADA',
+    osdUnlockedSub: 'Retrava ao trocar canal/fita',
+    osdLocked: 'TELA TRAVADA',
+    osdLockedSub: '3 toques na tela para destravar',
     lblCrop: 'Enquadramento da Tela',
     optCrop43: 'Preencher 4:3 (CRT Clássico)',
     optCrop169: 'Original 16:9 (Widescreen)',
@@ -60,6 +66,12 @@ const I18N = {
     lblVolume: 'Volume',
     lblCrt: 'Subtle CRT Tube Effect (scanlines)',
     lblLive: 'Live TV Mode (tunes mid-broadcast)',
+    lblScreenLock: 'Lock touch/mouse on TV screen',
+    lblScreenLockHint: 'Prevents accidental pauses on the screen. Tap or click <strong>3 times quickly</strong> on the TV screen to unlock (relocks when changing channel or tape).',
+    osdUnlocked: 'SCREEN UNLOCKED',
+    osdUnlockedSub: 'Relocks on channel/tape change',
+    osdLocked: 'SCREEN LOCKED',
+    osdLockedSub: 'Triple-tap screen to unlock',
     lblCrop: 'Screen Aspect Ratio',
     optCrop43: 'Fill 4:3 (Classic CRT)',
     optCrop169: 'Original 16:9 (Widescreen)',
@@ -93,6 +105,8 @@ const state = {
   crtEnabled: true,
   cropMode: '4:3',
   liveSync: true,
+  screenLock: true,
+  screenTempUnlocked: false,
   customTapes: [],
   failedIds: new Set(),
   playerReady: false,
@@ -120,6 +134,7 @@ const el = {
   crtOffOverlay: document.getElementById('crt-off-overlay'),
   crtEffects: document.getElementById('crt-effects'),
   crtOsd: document.getElementById('crt-osd'),
+  crtShield: document.getElementById('crt-shield'),
   osdMain: document.getElementById('osd-main'),
   osdSub: document.getElementById('osd-sub'),
   osdTitle: document.getElementById('osd-title'),
@@ -150,6 +165,7 @@ const el = {
   settingsVolumeVal: document.getElementById('settings-volume-val'),
   toggleCrt: document.getElementById('toggle-crt'),
   toggleLive: document.getElementById('toggle-live'),
+  toggleScreenLock: document.getElementById('toggle-screen-lock'),
   selectCrop: document.getElementById('select-crop'),
   settingsChannelList: document.getElementById('settings-channel-list')
 };
@@ -184,6 +200,7 @@ function loadSavedData() {
       if (typeof p.crtEnabled === 'boolean') state.crtEnabled = p.crtEnabled;
       if (p.cropMode === '4:3' || p.cropMode === '16:9') state.cropMode = p.cropMode;
       if (typeof p.liveSync === 'boolean') state.liveSync = p.liveSync;
+      if (typeof p.screenLock === 'boolean') state.screenLock = p.screenLock;
     }
   } catch {
     // Use defaults
@@ -199,7 +216,8 @@ function savePrefs() {
         muted: state.muted,
         crtEnabled: state.crtEnabled,
         cropMode: state.cropMode,
-        liveSync: state.liveSync
+        liveSync: state.liveSync,
+        screenLock: state.screenLock
       })
     );
   } catch {
@@ -430,8 +448,9 @@ function updateDisplays() {
   const showPauseGlitch = state.powered && state.mode === 'VCR' && state.vcrState === 'PAUS';
   el.vhsPauseGlitch.classList.toggle('hidden', !showPauseGlitch);
 
-  // CRT Effects & Crop
+  // CRT Effects, Shield & Crop
   el.crtEffects.classList.toggle('effects-off', !state.crtEnabled);
+  el.crtShield.classList.toggle('unlocked', !state.screenLock || state.screenTempUnlocked);
   el.ytWrap.classList.toggle('crop-4-3', state.cropMode === '4:3');
   el.ytWrap.classList.toggle('fit-16-9', state.cropMode === '16:9');
 
@@ -442,6 +461,7 @@ function updateDisplays() {
   el.dockMute.textContent = state.muted || state.volume === 0 ? '🔇' : '🔊';
   el.toggleCrt.checked = state.crtEnabled;
   el.toggleLive.checked = state.liveSync;
+  el.toggleScreenLock.checked = state.screenLock;
   el.selectCrop.value = state.cropMode;
 
   renderTapeHotspots();
@@ -532,6 +552,7 @@ function advanceVideo(step = 1, withStatic = true) {
 function togglePower() {
   soundFX.click();
   state.powered = !state.powered;
+  state.screenTempUnlocked = false;
 
   if (state.powered) {
     soundFX.powerOn();
@@ -556,6 +577,7 @@ function togglePower() {
 function switchMode(targetMode) {
   soundFX.click();
   if (!state.powered) togglePower();
+  state.screenTempUnlocked = false;
   state.mode = targetMode || (state.mode === 'TV' ? 'VCR' : 'TV');
   state.videoIndex = 0;
   if (state.mode === 'VCR') state.vcrState = 'PLAY';
@@ -565,6 +587,7 @@ function switchMode(targetMode) {
 function changeChannel(delta) {
   soundFX.click();
   if (!state.powered) togglePower();
+  state.screenTempUnlocked = false;
   state.mode = 'TV';
   state.channelIndex = (state.channelIndex + delta + TV_CHANNELS.length) % TV_CHANNELS.length;
   tuneCurrentSource(true);
@@ -574,6 +597,7 @@ function tuneChannelNumber(num) {
   const idx = TV_CHANNELS.findIndex((c) => Number(c.number) === num);
   if (idx === -1) return;
   if (!state.powered) togglePower();
+  state.screenTempUnlocked = false;
   state.mode = 'TV';
   state.channelIndex = idx;
   tuneCurrentSource(true);
@@ -671,6 +695,7 @@ function insertTape(tapeId) {
     state.powered = true;
     soundFX.powerOn();
   }
+  state.screenTempUnlocked = false;
   state.tapeId = tapeId;
   state.mode = 'VCR';
   state.vcrState = 'PLAY';
@@ -759,6 +784,8 @@ function applyLanguage() {
   document.getElementById('lbl-volume').textContent = t.lblVolume;
   document.getElementById('lbl-crt').textContent = t.lblCrt;
   document.getElementById('lbl-live').textContent = t.lblLive;
+  document.getElementById('lbl-screen-lock').textContent = t.lblScreenLock;
+  document.getElementById('lbl-screen-lock-hint').innerHTML = t.lblScreenLockHint;
   document.getElementById('lbl-crop').textContent = t.lblCrop;
   document.getElementById('opt-crop-43').textContent = t.optCrop43;
   document.getElementById('opt-crop-169').textContent = t.optCrop169;
@@ -991,6 +1018,34 @@ function bindEvents() {
     state.liveSync = e.target.checked;
     savePrefs();
     updateDisplays();
+  });
+  el.toggleScreenLock.addEventListener('change', (e) => {
+    state.screenLock = e.target.checked;
+    state.screenTempUnlocked = false;
+    savePrefs();
+    updateDisplays();
+    if (state.powered) {
+      const t = I18N[state.lang] || I18N.pt;
+      showOSD(state.screenLock ? t.osdLocked : t.osdUnlocked, state.screenLock ? t.osdLockedSub : '');
+    }
+  });
+
+  // Triple-tap/click on CRT shield unlocks screen temporarily (works on desktop & mobile)
+  let tapTimestamps = [];
+  el.crtShield.addEventListener('pointerup', (e) => {
+    if (e.button && e.button > 0) return;
+    if (!state.powered || !state.screenLock || state.screenTempUnlocked) return;
+    const now = performance.now();
+    tapTimestamps = tapTimestamps.filter((ts) => now - ts < 1100);
+    tapTimestamps.push(now);
+    if (tapTimestamps.length >= 3) {
+      tapTimestamps = [];
+      state.screenTempUnlocked = true;
+      soundFX.click();
+      updateDisplays();
+      const t = I18N[state.lang] || I18N.pt;
+      showOSD(t.osdUnlocked, t.osdUnlockedSub);
+    }
   });
   el.selectCrop.addEventListener('change', (e) => {
     state.cropMode = e.target.value;
