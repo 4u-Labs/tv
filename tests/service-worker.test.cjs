@@ -23,9 +23,9 @@ function loadSw(fetchImpl) {
     },
     caches: {
       keys: async () => [
-        'tv-retro-v1.1.0',
         'tv-retro-v1.1.1',
         'tv-retro-v1.1.2',
+        'tv-retro-v1.1.3',
         'librasfacil-4ulabs-v44',
         'autolibras-v2',
         'other-app-v1'
@@ -49,7 +49,7 @@ test('SW activation deletes only old tv-retro-* caches and preserves Libras and 
   handlers.activate({ waitUntil: (p) => { waitPromise = p; } });
   await waitPromise;
 
-  assert.deepEqual(deleted, ['tv-retro-v1.1.0', 'tv-retro-v1.1.1']);
+  assert.deepEqual(deleted, ['tv-retro-v1.1.1', 'tv-retro-v1.1.2']);
   assert.ok(!deleted.includes('librasfacil-4ulabs-v44'));
   assert.ok(!deleted.includes('autolibras-v2'));
   assert.ok(!deleted.includes('other-app-v1'));
@@ -99,16 +99,16 @@ test('SW ignores POST and cross-origin requests', () => {
   assert.equal(intercepted, false);
 });
 
-test('SW, index.html, and app.js versions are coherently aligned on v1.1.2', () => {
+test('SW, index.html, and app.js versions are coherently aligned on v1.1.3', () => {
   const sw = fs.readFileSync(path.join(APP_DIR, 'sw.js'), 'utf8');
   const html = fs.readFileSync(path.join(APP_DIR, 'index.html'), 'utf8');
   const app = fs.readFileSync(path.join(APP_DIR, 'js/app.js'), 'utf8');
 
-  assert.match(sw, /CACHE_VERSION\s*=\s*'v1\.1\.2'/);
-  assert.match(html, /styles\.css\?v=1\.1\.2/);
-  assert.match(html, /js\/app\.js\?v=1\.1\.2/);
-  assert.match(app, /\.\/catalog\.js\?v=1\.1\.2/);
-  assert.match(app, /\.\/i18n\.js\?v=1\.1\.2/);
+  assert.match(sw, /CACHE_VERSION\s*=\s*'v1\.1\.3'/);
+  assert.match(html, /styles\.css\?v=1\.1\.3/);
+  assert.match(html, /js\/app\.js\?v=1\.1\.3/);
+  assert.match(app, /\.\/catalog\.js\?v=1\.1\.3/);
+  assert.match(app, /\.\/i18n\.js\?v=1\.1\.3/);
   assert.match(app, /updateViaCache:\s*'none'/);
 });
 

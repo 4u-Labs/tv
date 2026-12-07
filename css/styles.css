@@ -110,12 +110,22 @@ body.tv-powered .ambient-glow {
 }
 
 .console-unit {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(158px, 1fr) auto minmax(158px, 1fr);
   align-items: center;
-  justify-content: center;
-  gap: 22px;
+  column-gap: 22px;
   width: 100%;
-  max-width: 1040px;
+  max-width: 1120px;
+}
+
+.tv-rig {
+  grid-column: 2;
+  justify-self: center;
+}
+
+.retro-remote {
+  grid-column: 3;
+  justify-self: start;
 }
 
 .startup-hint {
@@ -1369,6 +1379,16 @@ select:focus-visible {
   justify-content: flex-end;
 }
 
+@media (max-width: 1020px) and (min-width: 769px) {
+  .console-unit {
+    grid-template-columns: minmax(12px, 1fr) auto minmax(144px, 1fr);
+    column-gap: 14px;
+  }
+  .tv-rig {
+    width: min(calc((100dvh - 106px) * 0.764648), calc(100vw - 180px), 680px);
+  }
+}
+
 /* Mobile & Compact Tablet Portrait */
 @media (max-width: 768px) {
   .desktop-only,
@@ -1381,6 +1401,7 @@ select:focus-visible {
     gap: 4px;
   }
   .console-unit {
+    display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
@@ -1432,8 +1453,8 @@ select:focus-visible {
     font-size: 0.68rem;
   }
   .retro-remote {
-    width: min(96vw, 376px);
-    padding: 5px 6px;
+    width: min(97vw, 392px);
+    padding: 4px 5px;
     gap: 0;
     border-radius: 12px;
     flex-shrink: 0;
@@ -1442,25 +1463,41 @@ select:focus-visible {
     display: none;
   }
   .remote-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 5px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-areas:
+      "pwr prev play next tapes"
+      "chdn chup voldn volup mute";
+    gap: 4px;
   }
+  #remote-power      { grid-area: pwr; }
+  #remote-prev       { grid-area: prev; }
+  #remote-play-pause { grid-area: play; }
+  #remote-next       { grid-area: next; }
+  #remote-tapes      { grid-area: tapes; }
+  #remote-ch-down    { grid-area: chdn; }
+  #remote-ch-up      { grid-area: chup; }
+  #remote-vol-down   { grid-area: voldn; }
+  #remote-vol-up     { grid-area: volup; }
+  #remote-mute       { grid-area: mute; }
   .remote-btn {
     flex-direction: row;
-    gap: 4px;
+    gap: 3px;
     min-width: 0;
-    min-height: 33px;
-    height: 33px;
-    padding: 0 4px;
+    min-height: 32px;
+    height: 32px;
+    padding: 0 3px;
     border-radius: 7px;
     border-bottom-width: 2px;
   }
   .remote-ico svg {
-    width: 13px;
-    height: 13px;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
   }
   .remote-txt {
-    font-size: 0.68rem;
+    font-size: 0.60rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
   }
   .modal-close {
     min-width: 44px;
@@ -1474,13 +1511,18 @@ select:focus-visible {
 
 @media (max-width: 768px) and (min-width: 560px) {
   .tv-rig {
-    width: min(calc((100dvh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.764648), 94vw);
+    width: min(calc((100dvh - 126px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.764648), 94vw);
   }
   .retro-remote {
-    width: min(96vw, 560px);
+    width: min(94vw, 520px);
   }
-  .remote-grid {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+  .remote-btn {
+    min-height: 34px;
+    height: 34px;
+    gap: 4px;
+  }
+  .remote-txt {
+    font-size: 0.66rem;
   }
 }
 
@@ -1494,6 +1536,7 @@ select:focus-visible {
     padding: calc(40px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
   }
   .console-unit {
+    display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
@@ -1501,7 +1544,7 @@ select:focus-visible {
     height: 100%;
   }
   .tv-rig {
-    width: min(calc((100dvh - 50px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.764648), calc(100vw - 188px));
+    width: min(calc((100dvh - 50px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.764648), calc(100vw - 192px));
     margin: 0;
   }
   .controls-dock {
@@ -1534,8 +1577,8 @@ select:focus-visible {
     padding: 0 6px;
   }
   .retro-remote {
-    width: 148px;
-    padding: 6px;
+    width: 152px;
+    padding: 5px;
     flex-shrink: 0;
   }
   .remote-header {
@@ -1543,14 +1586,27 @@ select:focus-visible {
   }
   .remote-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
+    grid-template-areas: none;
+    gap: 4px;
+  }
+  #remote-power,
+  #remote-prev,
+  #remote-play-pause,
+  #remote-next,
+  #remote-tapes,
+  #remote-ch-down,
+  #remote-ch-up,
+  #remote-vol-down,
+  #remote-vol-up,
+  #remote-mute {
+    grid-area: auto;
   }
   .remote-btn {
     flex-direction: row;
     gap: 3px;
     min-width: 0;
-    min-height: 32px;
-    height: 32px;
+    min-height: 30px;
+    height: 30px;
     padding: 0 4px;
   }
 }

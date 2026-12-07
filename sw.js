@@ -1,18 +1,18 @@
 const CACHE_PREFIX = 'tv-retro-';
-const CACHE_VERSION = 'v1.1.2';
+const CACHE_VERSION = 'v1.1.3';
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 
 const APP_SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=1.1.2',
-  './js/app.js?v=1.1.2',
-  './js/i18n.js?v=1.1.2',
-  './js/modal-a11y.js?v=1.1.2',
-  './js/pwa.js?v=1.1.2',
-  './js/catalog.js?v=1.1.2',
-  './js/audio.js?v=1.1.2',
-  './assets/tv-vcr.png?v=1.1.2',
+  './css/styles.css?v=1.1.3',
+  './js/app.js?v=1.1.3',
+  './js/i18n.js?v=1.1.3',
+  './js/modal-a11y.js?v=1.1.3',
+  './js/pwa.js?v=1.1.3',
+  './js/catalog.js?v=1.1.3',
+  './js/audio.js?v=1.1.3',
+  './assets/tv-vcr.png?v=1.1.3',
   './icon-192.png',
   './icon-512.png',
   './favicon.ico',

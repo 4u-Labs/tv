@@ -1,8 +1,8 @@
-import { TV_CHANNELS, DEFAULT_VHS_TAPES, parseYouTubeId } from './catalog.js?v=1.1.2';
-import { soundFX } from './audio.js?v=1.1.2';
-import { I18N, tr } from './i18n.js?v=1.1.2';
-import { createModalManager } from './modal-a11y.js?v=1.1.2';
-import { createPwaInstallController } from './pwa.js?v=1.1.2';
+import { TV_CHANNELS, DEFAULT_VHS_TAPES, parseYouTubeId } from './catalog.js?v=1.1.3';
+import { soundFX } from './audio.js?v=1.1.3';
+import { I18N, tr } from './i18n.js?v=1.1.3';
+import { createModalManager } from './modal-a11y.js?v=1.1.3';
+import { createPwaInstallController } from './pwa.js?v=1.1.3';
 
 const STORAGE_TAPES_KEY = 'retrotv_custom_tapes_v1';
 const STORAGE_PREFS_KEY = 'retrotv_prefs_v1';
@@ -89,6 +89,10 @@ const el = {
   remotePlayPause: document.getElementById('remote-play-pause'),
   remotePlayIco: document.getElementById('remote-play-ico'),
   remotePlayTxt: document.getElementById('remote-play-txt'),
+  remotePrev: document.getElementById('remote-prev'),
+  remotePrevTxt: document.getElementById('remote-prev-txt'),
+  remoteNext: document.getElementById('remote-next'),
+  remoteNextTxt: document.getElementById('remote-next-txt'),
   remoteChDown: document.getElementById('remote-ch-down'),
   remoteChDownTxt: document.getElementById('remote-ch-down-txt'),
   remoteChUp: document.getElementById('remote-ch-up'),
@@ -724,11 +728,7 @@ function vcrSeek(direction) {
   soundFX.click();
   if (!state.powered) return;
   flashVfd(direction > 0 ? 'FF>>' : '<<RW', 700);
-  if (state.mode === 'VCR') {
-    advanceVideo(direction, true);
-  } else {
-    changeChannel(direction);
-  }
+  advanceVideo(direction, true);
 }
 
 function insertTape(tapeId) {
@@ -868,6 +868,12 @@ function applyLanguage() {
   el.remotePower.setAttribute('aria-label', dict.remotePowerAria);
   el.remotePlayPause.title = dict.remotePlayPauseTitle;
   el.remotePlayPause.setAttribute('aria-label', dict.remotePlayPauseAria);
+  el.remotePrevTxt.textContent = dict.remotePrevText;
+  el.remotePrev.title = dict.remotePrevTitle;
+  el.remotePrev.setAttribute('aria-label', dict.remotePrevAria);
+  el.remoteNextTxt.textContent = dict.remoteNextText;
+  el.remoteNext.title = dict.remoteNextTitle;
+  el.remoteNext.setAttribute('aria-label', dict.remoteNextAria);
   el.remoteChDownTxt.textContent = dict.remoteChDownText;
   el.remoteChDown.title = dict.remoteChDownTitle;
   el.remoteChDown.setAttribute('aria-label', dict.remoteChDownAria);
@@ -1126,6 +1132,8 @@ function bindEvents() {
   });
   el.remotePower.addEventListener('click', togglePower);
   el.remotePlayPause.addEventListener('click', vcrPause);
+  el.remotePrev.addEventListener('click', () => vcrSeek(-1));
+  el.remoteNext.addEventListener('click', () => vcrSeek(1));
   el.remoteChDown.addEventListener('click', () => changeChannel(-1));
   el.remoteChUp.addEventListener('click', () => changeChannel(1));
   el.remoteVolDown.addEventListener('click', () => setVolume(state.volume - 10));
