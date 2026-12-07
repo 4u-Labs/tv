@@ -1,12 +1,12 @@
-const CACHE_NAME = 'tv-retro-v1.0.7';
+const CACHE_NAME = 'tv-retro-v1.0.8';
 const APP_SHELL = [
   './',
   './index.html',
-  './css/styles.css',
-  './js/app.js',
-  './js/catalog.js',
-  './js/audio.js',
-  './assets/tv-vcr.png',
+  './css/styles.css?v=1.0.8',
+  './js/app.js?v=1.0.8',
+  './js/catalog.js?v=1.0.8',
+  './js/audio.js?v=1.0.8',
+  './assets/tv-vcr.png?v=1.0.8',
   './icon-192.png',
   './icon-512.png',
   './favicon.png',

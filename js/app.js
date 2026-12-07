@@ -1,5 +1,5 @@
-import { TV_CHANNELS, DEFAULT_VHS_TAPES, parseYouTubeId } from './catalog.js';
-import { soundFX } from './audio.js';
+import { TV_CHANNELS, DEFAULT_VHS_TAPES, parseYouTubeId } from './catalog.js?v=1.0.8';
+import { soundFX } from './audio.js?v=1.0.8';
 
 const STORAGE_TAPES_KEY = 'retrotv_custom_tapes_v1';
 const STORAGE_PREFS_KEY = 'retrotv_prefs_v1';
