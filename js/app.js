@@ -1,8 +1,8 @@
-import { TV_CHANNELS, DEFAULT_VHS_TAPES, parseYouTubeId } from './catalog.js?v=1.1.1';
-import { soundFX } from './audio.js?v=1.1.1';
-import { I18N, tr } from './i18n.js?v=1.1.1';
-import { createModalManager } from './modal-a11y.js?v=1.1.1';
-import { createPwaInstallController } from './pwa.js?v=1.1.1';
+import { TV_CHANNELS, DEFAULT_VHS_TAPES, parseYouTubeId } from './catalog.js?v=1.1.2';
+import { soundFX } from './audio.js?v=1.1.2';
+import { I18N, tr } from './i18n.js?v=1.1.2';
+import { createModalManager } from './modal-a11y.js?v=1.1.2';
+import { createPwaInstallController } from './pwa.js?v=1.1.2';
 
 const STORAGE_TAPES_KEY = 'retrotv_custom_tapes_v1';
 const STORAGE_PREFS_KEY = 'retrotv_prefs_v1';
@@ -73,13 +73,16 @@ const el = {
   dockVolume: document.getElementById('dock-volume'),
   dockTapes: document.getElementById('dock-tapes'),
   dockSettings: document.getElementById('dock-settings'),
+  dockSettingsTxt: document.getElementById('dock-settings-txt'),
   dockGuide: document.getElementById('dock-guide'),
   dockInstall: document.getElementById('dock-install'),
+  dockInstallTxt: document.getElementById('dock-install-txt'),
   langSwitch: document.getElementById('lang-switch'),
   langPt: document.getElementById('lang-pt'),
   langEn: document.getElementById('lang-en'),
   dockHub: document.getElementById('dock-hub'),
   retroRemote: document.getElementById('retro-remote'),
+  remoteLed: document.getElementById('remote-led'),
   remoteBrand: document.getElementById('remote-brand'),
   remotePower: document.getElementById('remote-power'),
   remotePowerTxt: document.getElementById('remote-power-txt'),
@@ -417,6 +420,15 @@ function formatStandbyClock() {
   return `${hh}:${mm}`;
 }
 
+function blinkRemoteLed() {
+  if (!el.remoteLed) return;
+  el.remoteLed.classList.add('ir-blink');
+  clearTimeout(blinkRemoteLed._timer);
+  blinkRemoteLed._timer = setTimeout(() => {
+    el.remoteLed?.classList.remove('ir-blink');
+  }, 140);
+}
+
 function updateRemoteVisuals() {
   const isMuted = state.muted || state.volume === 0;
   const isPlaying = state.powered && (state.mode === 'VCR' ? state.vcrState === 'PLAY' : !state.tvPaused);
@@ -425,9 +437,11 @@ function updateRemoteVisuals() {
   el.remotePower.setAttribute('aria-pressed', String(state.powered));
 
   el.remoteMute.setAttribute('aria-pressed', String(isMuted));
-  el.remoteMuteIco.textContent = isMuted ? '🔇' : '🔊';
+  el.remoteMuteIco.querySelector('.ico-sound')?.classList.toggle('hidden', isMuted);
+  el.remoteMuteIco.querySelector('.ico-muted')?.classList.toggle('hidden', !isMuted);
 
-  el.remotePlayIco.textContent = isPlaying ? '❚❚' : '►';
+  el.remotePlayIco.querySelector('.ico-play')?.classList.toggle('hidden', isPlaying);
+  el.remotePlayIco.querySelector('.ico-pause')?.classList.toggle('hidden', !isPlaying);
   el.remotePlayTxt.textContent = isPlaying ? t('remotePauseText') : t('remotePlayText');
   el.remotePlayPause.setAttribute('aria-pressed', String(isPlaying));
 }
@@ -881,13 +895,13 @@ function applyLanguage() {
   el.dockTapes.innerHTML = dict.dockTapes;
   el.dockTapes.title = dict.dockTapesTitle;
   el.dockTapes.setAttribute('aria-label', dict.dockTapesAria);
-  el.dockSettings.textContent = dict.dockSettings;
+  el.dockSettingsTxt.textContent = dict.dockSettings;
   el.dockSettings.title = dict.dockSettingsTitle;
   el.dockSettings.setAttribute('aria-label', dict.dockSettingsAria);
   el.dockGuide.textContent = dict.dockGuide;
   el.dockGuide.title = dict.dockGuideTitle;
   el.dockGuide.setAttribute('aria-label', dict.dockGuideAria);
-  el.dockInstall.textContent = dict.dockInstall;
+  el.dockInstallTxt.textContent = dict.dockInstall;
   el.dockInstall.title = dict.dockInstallTitle;
   el.dockInstall.setAttribute('aria-label', dict.dockInstallAria);
   el.dockHub.title = dict.dockHubTitle;
@@ -1107,6 +1121,9 @@ function bindEvents() {
   });
 
   // Compact Retro Remote Control
+  el.retroRemote.addEventListener('click', (e) => {
+    if (e.target.closest('.remote-btn')) blinkRemoteLed();
+  });
   el.remotePower.addEventListener('click', togglePower);
   el.remotePlayPause.addEventListener('click', vcrPause);
   el.remoteChDown.addEventListener('click', () => changeChannel(-1));

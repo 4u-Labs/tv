@@ -18,16 +18,16 @@
   <meta name="twitter:title" content="TV Retrô — 4u-Labs" />
   <meta name="twitter:description" content="Reviva os anos 80 e 90 com TV CRT Blaupunkt, videocassete VHS interativo, 154 vídeos verificados e fitas personalizáveis." />
   <meta name="twitter:image" content="https://4u.ia.br/app/tv/og-card-v2.jpg" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=1.1.1" />
-  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=1.1.1" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=1.1.1" />
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=1.1.1" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=1.1.2" />
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=1.1.2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=1.1.2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=1.1.2" />
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=1.1.1" />
+  <link rel="stylesheet" href="css/styles.css?v=1.1.2" />
 </head>
 <body>
   <div class="room-backdrop" aria-hidden="true">
@@ -43,6 +43,8 @@
       <span id="startup-hint-text">Aperte <strong>POWER</strong> no videocassete<span class="desktop-only"> (<kbd>P</kbd>)</span> para ligar</span>
     </button>
 
+    <!-- Console Unit: TV + VCR + Cabinet paired with Compact Retro Remote -->
+    <div class="console-unit" id="console-unit">
     <!-- TV + VCR Hardware Rig -->
     <div class="tv-rig" id="tv-rig">
       <!-- z-index 1: CRT Screen Viewport behind cutout -->
@@ -94,7 +96,7 @@
       <!-- z-index 10: Processed TV + VCR + Cabinet Frame PNG -->
       <img
         id="tv-frame-img"
-        src="assets/tv-vcr.png?v=1.1.1"
+        src="assets/tv-vcr.png?v=1.1.2"
         class="tv-frame-img"
         alt="TV antiga Blaupunkt com videocassete Panasonic NV-G9 e móvel retrô"
         draggable="false"
@@ -156,44 +158,66 @@
       <button type="button" class="hotspot hs-tape hs-tape-5" data-tape-id="vhs-giro-mundo" data-label="GIRO PELO MUNDO" title="Inserir fita: GIRO PELO MUNDO" aria-label="Inserir fita GIRO PELO MUNDO"></button>
     </div>
 
-    <!-- Compact Retro Remote Control (44x44+ touch targets for mobile & accessibility) -->
+    <!-- Compact Retro Remote Control (crisp hardware SVG icons) -->
     <section class="retro-remote" id="retro-remote" aria-label="Controle remoto retrô">
-      <div class="remote-brand" id="remote-brand" aria-hidden="true">CONTROLE BLAUPUNKT</div>
+      <div class="remote-header" aria-hidden="true">
+        <span class="remote-led" id="remote-led"></span>
+        <span class="remote-brand" id="remote-brand">BLAUPUNKT</span>
+      </div>
       <div class="remote-grid">
         <button type="button" class="remote-btn remote-btn-power" id="remote-power" title="Ligar / Desligar (P)" aria-label="Ligar ou desligar TV">
-          <span class="remote-ico" aria-hidden="true">⏻</span>
+          <span class="remote-ico" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>
+          </span>
           <span class="remote-txt" id="remote-power-txt">PWR</span>
         </button>
         <button type="button" class="remote-btn" id="remote-play-pause" title="Reproduzir / Pausar (Espaço)" aria-label="Reproduzir ou pausar">
-          <span class="remote-ico" id="remote-play-ico" aria-hidden="true">⏯</span>
+          <span class="remote-ico" id="remote-play-ico" aria-hidden="true">
+            <svg class="ico-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+            <svg class="ico-pause hidden" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>
+          </span>
           <span class="remote-txt" id="remote-play-txt">PLAY</span>
         </button>
         <button type="button" class="remote-btn" id="remote-ch-down" title="Canal anterior (↓)" aria-label="Canal anterior">
-          <span class="remote-ico" aria-hidden="true">▼</span>
+          <span class="remote-ico" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
           <span class="remote-txt" id="remote-ch-down-txt">CH−</span>
         </button>
         <button type="button" class="remote-btn" id="remote-ch-up" title="Próximo canal (↑)" aria-label="Próximo canal">
-          <span class="remote-ico" aria-hidden="true">▲</span>
+          <span class="remote-ico" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          </span>
           <span class="remote-txt" id="remote-ch-up-txt">CH+</span>
         </button>
         <button type="button" class="remote-btn" id="remote-vol-down" title="Diminuir volume (←)" aria-label="Diminuir volume">
-          <span class="remote-ico" aria-hidden="true">🔉</span>
+          <span class="remote-ico" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </span>
           <span class="remote-txt" id="remote-vol-down-txt">VOL−</span>
         </button>
         <button type="button" class="remote-btn" id="remote-vol-up" title="Aumentar volume (→)" aria-label="Aumentar volume">
-          <span class="remote-ico" aria-hidden="true">🔊</span>
+          <span class="remote-ico" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </span>
           <span class="remote-txt" id="remote-vol-up-txt">VOL+</span>
         </button>
         <button type="button" class="remote-btn" id="remote-mute" title="Mudo (M)" aria-label="Silenciar ou ativar som" aria-pressed="false">
-          <span class="remote-ico" id="remote-mute-ico" aria-hidden="true">🔇</span>
+          <span class="remote-ico" id="remote-mute-ico" aria-hidden="true">
+            <svg class="ico-sound" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            <svg class="ico-muted hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </span>
           <span class="remote-txt" id="remote-mute-txt">MUDO</span>
         </button>
         <button type="button" class="remote-btn remote-btn-tapes" id="remote-tapes" title="Estante de Fitas VHS (E)" aria-label="Abrir estante de fitas VHS">
-          <span class="remote-ico" aria-hidden="true">📼</span>
+          <span class="remote-ico" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/><line x1="8" y1="14" x2="16" y2="14"/></svg>
+          </span>
           <span class="remote-txt" id="remote-tapes-txt">FITAS</span>
         </button>
       </div>
     </section>
+    </div>
   </main>
 
   <!-- Discreet Floating Controls Dock -->
@@ -202,9 +226,15 @@
     <input type="range" class="dock-volume" id="dock-volume" min="0" max="100" value="75" aria-label="Volume" />
     <span class="dock-sep" aria-hidden="true"></span>
     <button type="button" class="dock-btn" id="dock-tapes" title="Fitas VHS (E)" aria-label="Abrir estante de fitas VHS">📼 <span class="hide-xs">Fitas </span>VHS</button>
-    <button type="button" class="dock-btn" id="dock-settings" title="Ajustes da TV" aria-label="Abrir ajustes da TV">⚙️ Ajustes</button>
+    <button type="button" class="dock-btn" id="dock-settings" title="Ajustes da TV" aria-label="Abrir ajustes da TV">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span id="dock-settings-txt">Ajustes</span>
+    </button>
     <button type="button" class="dock-btn" id="dock-guide" title="Destacar botões na TV" aria-label="Destacar botões na TV">? Botões</button>
-    <button type="button" class="dock-btn dock-install-btn" id="dock-install" title="Instalar TV Retrô como aplicativo" aria-label="Instalar aplicativo TV Retrô">📲 Instalar</button>
+    <button type="button" class="dock-btn dock-install-btn" id="dock-install" title="Instalar TV Retrô como aplicativo" aria-label="Instalar aplicativo TV Retrô">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span id="dock-install-txt">Instalar</span>
+    </button>
     <span class="dock-sep" aria-hidden="true"></span>
     <div class="lang-switch" id="lang-switch" role="group" aria-label="Selecionar idioma">
       <button type="button" class="dock-btn lang-btn active" id="lang-pt" data-lang="pt" aria-pressed="true" title="Português (Brasil)">PT</button>
@@ -389,6 +419,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=1.1.1"></script>
+  <script type="module" src="js/app.js?v=1.1.2"></script>
 </body>
 </html>
