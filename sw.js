@@ -1,17 +1,27 @@
-const CACHE_NAME = 'tv-retro-v1.0.9';
+const CACHE_PREFIX = 'tv-retro-';
+const CACHE_VERSION = 'v1.1.0';
+const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
+
 const APP_SHELL = [
   './',
   './index.html',
-  './css/styles.css?v=1.0.9',
-  './js/app.js?v=1.0.9',
-  './js/catalog.js?v=1.0.9',
-  './js/audio.js?v=1.0.9',
-  './assets/tv-vcr.png?v=1.0.9',
+  './css/styles.css?v=1.1.0',
+  './js/app.js?v=1.1.0',
+  './js/i18n.js?v=1.1.0',
+  './js/modal-a11y.js?v=1.1.0',
+  './js/pwa.js?v=1.1.0',
+  './js/catalog.js?v=1.1.0',
+  './js/audio.js?v=1.1.0',
+  './assets/tv-vcr.png?v=1.1.0',
   './icon-192.png',
   './icon-512.png',
   './favicon.png',
   './manifest.webmanifest'
 ];
+
+function isCacheableResponse(res) {
+  return Boolean(res && res.ok && (res.type === 'basic' || res.type === 'default'));
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -21,19 +31,30 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME)
+            .map((k) => caches.delete(k))
+        )
+      )
+      .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  const scopePath = new URL('./', self.location.href).pathname;
+  if (!url.pathname.startsWith(scopePath)) return;
+
+  const isNavigate = event.request.mode === 'navigate';
   const isCodeOrDoc =
-    event.request.mode === 'navigate' ||
+    isNavigate ||
     /\.(html|css|js|webmanifest)$/i.test(url.pathname) ||
     url.pathname.endsWith('/');
 
@@ -41,16 +62,36 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          if (isCacheableResponse(res)) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
           return res;
         })
-        .catch(() => caches.match(event.request))
+        .catch(async () => {
+          const exact = await caches.match(event.request);
+          if (exact) return exact;
+          if (isNavigate) {
+            const indexUrl = new URL('./index.html', self.location.href).href;
+            const rootUrl = new URL('./', self.location.href).href;
+            return (await caches.match(indexUrl)) || (await caches.match(rootUrl));
+          }
+          return caches.match(event.request, { ignoreSearch: true });
+        })
     );
     return;
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((res) => {
+        if (isCacheableResponse(res)) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return res;
+      });
+    })
   );
 });

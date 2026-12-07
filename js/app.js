@@ -1,96 +1,12 @@
-import { TV_CHANNELS, DEFAULT_VHS_TAPES, parseYouTubeId } from './catalog.js?v=1.0.9';
-import { soundFX } from './audio.js?v=1.0.9';
+import { TV_CHANNELS, DEFAULT_VHS_TAPES, parseYouTubeId } from './catalog.js?v=1.1.0';
+import { soundFX } from './audio.js?v=1.1.0';
+import { I18N, tr } from './i18n.js?v=1.1.0';
+import { createModalManager } from './modal-a11y.js?v=1.1.0';
+import { createPwaInstallController } from './pwa.js?v=1.1.0';
 
 const STORAGE_TAPES_KEY = 'retrotv_custom_tapes_v1';
 const STORAGE_PREFS_KEY = 'retrotv_prefs_v1';
 const STORAGE_LANG_KEY = 'retrotv_lang_v1';
-
-const I18N = {
-  pt: {
-    startupHint: 'Aperte <strong>POWER</strong> no videocassete<span class="desktop-only"> (<kbd>P</kbd>)</span> para ligar',
-    vcrBlueBottom: 'APERTE PLAY ► PARA REPRODUZIR',
-    dockTapes: '📼 <span class="hide-xs">Fitas </span>VHS',
-    dockSettings: '⚙️ Ajustes',
-    dockGuide: '? Botões',
-    dockLang: '<span class="hide-xs">🌐 </span>PT',
-    vhsModalTitle: '📼 ESTANTE DE FITAS VHS',
-    tabShelf: 'Fitas Disponíveis',
-    tabRecord: 'Gravar Minha Fita',
-    lblTapeName: 'Nome da Fita (etiqueta)',
-    phTapeName: 'Ex: Sábado Animado 1994',
-    lblTapeLinks: 'Links ou IDs do YouTube (um por linha)',
-    btnSaveTape: '▶ Gravar e Inserir Fita',
-    settingsTitle: '⚙️ AJUSTES BLAUPUNKT',
-    lblVolume: 'Volume',
-    lblCrt: 'Efeito Tubo CRT Sutil (scanlines)',
-    lblLive: 'Modo TV Ao Vivo (entra no meio da programação)',
-    lblScreenLock: 'Travar toque/mouse na tela da TV',
-    lblScreenLockHint: 'Evita pausar o vídeo ao encostar ou passar o mouse na tela. Toque ou clique <strong>3 vezes rápidas</strong> na tela da TV para destravar (retrava ao trocar de canal ou fita).',
-    osdUnlocked: 'TELA DESTRAVADA',
-    osdUnlockedSub: 'Retrava ao trocar canal/fita',
-    osdLocked: 'TELA TRAVADA',
-    osdLockedSub: '3 toques na tela para destravar',
-    lblCrop: 'Enquadramento da Tela',
-    optCrop43: 'Preencher 4:3 (CRT Clássico)',
-    optCrop169: 'Original 16:9 (Widescreen)',
-    lblChannels: 'Canais de TV Sintonizados',
-    lblShortcuts: 'Atalhos de Teclado',
-    hubTitle: '4u-Labs — Aplicativos, suporte e comunidade',
-    hubIntro: 'Conheça os aplicativos gratuitos, projetos open-source e canais oficiais do ecossistema <strong>4U.IA.BR / 4u-Labs</strong>.',
-    hubSecInst: 'Institucional & Suporte',
-    hubSecComm: 'Comunidade & Redes',
-    hubPaypal: '☕ Apoiar projeto via PayPal',
-    btnInsert: '▶ Inserir',
-    btnDelete: 'Excluir',
-    inDeck: 'NO APARELHO',
-    videosCount: 'vídeo(s)',
-    errTapeName: 'Digite um nome para a fita VHS.',
-    errTapeLinks: 'Cole pelo menos um link ou ID válido do YouTube.',
-    shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Canal</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Espaço</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> Fitas VHS</span><span><kbd>M</kbd> Mudo</span><span><kbd>1</kbd>–<kbd>8</kbd> Canal direto</span>'
-  },
-  en: {
-    startupHint: 'Press <strong>POWER</strong> on the VCR<span class="desktop-only"> (<kbd>P</kbd>)</span> to turn on',
-    vcrBlueBottom: 'PRESS PLAY ► TO WATCH TAPE',
-    dockTapes: '📼 <span class="hide-xs">VHS </span>Tapes',
-    dockSettings: '⚙️ Settings',
-    dockGuide: '? Buttons',
-    dockLang: '<span class="hide-xs">🌐 </span>EN',
-    vhsModalTitle: '📼 VHS TAPE SHELF',
-    tabShelf: 'Available Tapes',
-    tabRecord: 'Record My Tape',
-    lblTapeName: 'Tape Label Name',
-    phTapeName: 'Ex: Saturday Morning 1994',
-    lblTapeLinks: 'YouTube Links or IDs (one per line)',
-    btnSaveTape: '▶ Record & Insert Tape',
-    settingsTitle: '⚙️ BLAUPUNKT SETTINGS',
-    lblVolume: 'Volume',
-    lblCrt: 'Subtle CRT Tube Effect (scanlines)',
-    lblLive: 'Live TV Mode (tunes mid-broadcast)',
-    lblScreenLock: 'Lock touch/mouse on TV screen',
-    lblScreenLockHint: 'Prevents accidental pauses on the screen. Tap or click <strong>3 times quickly</strong> on the TV screen to unlock (relocks when changing channel or tape).',
-    osdUnlocked: 'SCREEN UNLOCKED',
-    osdUnlockedSub: 'Relocks on channel/tape change',
-    osdLocked: 'SCREEN LOCKED',
-    osdLockedSub: 'Triple-tap screen to unlock',
-    lblCrop: 'Screen Aspect Ratio',
-    optCrop43: 'Fill 4:3 (Classic CRT)',
-    optCrop169: 'Original 16:9 (Widescreen)',
-    lblChannels: 'Tuned TV Channels',
-    lblShortcuts: 'Keyboard Shortcuts',
-    hubTitle: '4u-Labs — Apps, support and community',
-    hubIntro: 'Explore free web apps, open-source projects, and official channels from the <strong>4U.IA.BR / 4u-Labs</strong> ecosystem.',
-    hubSecInst: 'Institutional & Support',
-    hubSecComm: 'Community & Social',
-    hubPaypal: '☕ Support via PayPal',
-    btnInsert: '▶ Insert',
-    btnDelete: 'Delete',
-    inDeck: 'IN VCR',
-    videosCount: 'video(s)',
-    errTapeName: 'Please enter a name for the VHS tape.',
-    errTapeLinks: 'Paste at least one valid YouTube link or ID.',
-    shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Channel</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Space</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> VHS Tapes</span><span><kbd>M</kbd> Mute</span><span><kbd>1</kbd>–<kbd>8</kbd> Direct channel</span>'
-  }
-};
 
 const state = {
   lang: 'pt',
@@ -100,6 +16,7 @@ const state = {
   tapeId: DEFAULT_VHS_TAPES[0].id,
   videoIndex: 0,
   vcrState: 'PLAY', // 'PLAY' | 'PAUS' | 'STOP'
+  tvPaused: false,
   volume: 75,
   muted: false,
   crtEnabled: true,
@@ -109,6 +26,7 @@ const state = {
   screenTempUnlocked: false,
   customTapes: [],
   failedIds: new Set(),
+  formFeedbackKey: '',
   playerReady: false,
   pendingLoad: null,
   staticRaf: null,
@@ -122,13 +40,21 @@ const state = {
 };
 
 let ytPlayer = null;
+let modalManager = null;
+let pwaController = null;
 
 // DOM references
 const el = {
+  appStage: document.getElementById('app-stage'),
+  controlsDock: document.getElementById('controls-dock'),
+  startupHint: document.getElementById('startup-hint'),
   tvRig: document.getElementById('tv-rig'),
+  tvFrameImg: document.getElementById('tv-frame-img'),
   ytWrap: document.getElementById('yt-player-wrap'),
   vcrBlueScreen: document.getElementById('vcr-blue-screen'),
+  vcrBlueTopLeft: document.getElementById('vcr-blue-top-left'),
   vcrBlueTape: document.getElementById('vcr-blue-tape'),
+  vcrBlueBottom: document.getElementById('vcr-blue-bottom'),
   vhsPauseGlitch: document.getElementById('vhs-pause-glitch'),
   staticCanvas: document.getElementById('crt-static-canvas'),
   crtOffOverlay: document.getElementById('crt-off-overlay'),
@@ -148,8 +74,31 @@ const el = {
   dockTapes: document.getElementById('dock-tapes'),
   dockSettings: document.getElementById('dock-settings'),
   dockGuide: document.getElementById('dock-guide'),
-  dockLang: document.getElementById('dock-lang'),
+  dockInstall: document.getElementById('dock-install'),
+  langSwitch: document.getElementById('lang-switch'),
+  langPt: document.getElementById('lang-pt'),
+  langEn: document.getElementById('lang-en'),
   dockHub: document.getElementById('dock-hub'),
+  retroRemote: document.getElementById('retro-remote'),
+  remoteBrand: document.getElementById('remote-brand'),
+  remotePower: document.getElementById('remote-power'),
+  remotePowerTxt: document.getElementById('remote-power-txt'),
+  remotePlayPause: document.getElementById('remote-play-pause'),
+  remotePlayIco: document.getElementById('remote-play-ico'),
+  remotePlayTxt: document.getElementById('remote-play-txt'),
+  remoteChDown: document.getElementById('remote-ch-down'),
+  remoteChDownTxt: document.getElementById('remote-ch-down-txt'),
+  remoteChUp: document.getElementById('remote-ch-up'),
+  remoteChUpTxt: document.getElementById('remote-ch-up-txt'),
+  remoteVolDown: document.getElementById('remote-vol-down'),
+  remoteVolDownTxt: document.getElementById('remote-vol-down-txt'),
+  remoteVolUp: document.getElementById('remote-vol-up'),
+  remoteVolUpTxt: document.getElementById('remote-vol-up-txt'),
+  remoteMute: document.getElementById('remote-mute'),
+  remoteMuteIco: document.getElementById('remote-mute-ico'),
+  remoteMuteTxt: document.getElementById('remote-mute-txt'),
+  remoteTapes: document.getElementById('remote-tapes'),
+  remoteTapesTxt: document.getElementById('remote-tapes-txt'),
   vhsModal: document.getElementById('vhs-modal'),
   closeVhsModal: document.getElementById('close-vhs-modal'),
   tapeGrid: document.getElementById('tape-grid'),
@@ -159,6 +108,9 @@ const el = {
   customTapeFeedback: document.getElementById('custom-tape-feedback'),
   settingsModal: document.getElementById('settings-modal'),
   closeSettingsModal: document.getElementById('close-settings-modal'),
+  installModal: document.getElementById('install-modal'),
+  closeInstallModal: document.getElementById('close-install-modal'),
+  btnInstallClose: document.getElementById('btn-install-close'),
   hubModal: document.getElementById('hub-modal'),
   closeHubModal: document.getElementById('close-hub-modal'),
   settingsVolume: document.getElementById('settings-volume'),
@@ -170,15 +122,50 @@ const el = {
   settingsChannelList: document.getElementById('settings-channel-list')
 };
 
+const HOTSPOT_I18N_MAP = [
+  ['btn-power', 'hsPowerLabel', 'hsPowerTitle', 'hsPowerAria'],
+  ['btn-eject', 'hsEjectLabel', 'hsEjectTitle', 'hsEjectAria'],
+  ['btn-vcr-tv', 'hsVcrTvLabel', 'hsVcrTvTitle', 'hsVcrTvAria'],
+  ['btn-vhs-slot', 'hsSlotLabel', 'hsSlotTitle', 'hsSlotAria'],
+  ['btn-timer', 'hsTimerLabel', 'hsTimerTitle', 'hsTimerAria'],
+  ['btn-rec-top', 'hsRecTopLabel', 'hsRecTopTitle', 'hsRecTopAria'],
+  ['btn-rew', 'hsRewLabel', 'hsRewTitle', 'hsRewAria'],
+  ['btn-play', 'hsPlayLabel', 'hsPlayTitle', 'hsPlayAria'],
+  ['btn-ff', 'hsFfLabel', 'hsFfTitle', 'hsFfAria'],
+  ['btn-rec', 'hsRecLabel', 'hsRecTitle', 'hsRecAria'],
+  ['btn-pause', 'hsPauseLabel', 'hsPauseTitle', 'hsPauseAria'],
+  ['btn-stop', 'hsStopLabel', 'hsStopTitle', 'hsStopAria'],
+  ['btn-door-settings', 'hsDoorLabel', 'hsDoorTitle', 'hsDoorAria'],
+  ['btn-ch-up', 'hsChUpLabel', 'hsChUpTitle', 'hsChUpAria'],
+  ['btn-ch-down', 'hsChDownLabel', 'hsChDownTitle', 'hsChDownAria']
+];
+
+function t(key, params = null) {
+  return tr(state.lang, key, params);
+}
+
 /* =========================================
    PERSISTENCE & CATALOG HELPERS
    ========================================= */
 function loadSavedData() {
+  let langFromUrl = null;
+  try {
+    const qp = new URLSearchParams(window.location.search).get('lang');
+    if (qp === 'pt' || qp === 'en') langFromUrl = qp;
+  } catch {
+    langFromUrl = null;
+  }
+
   try {
     const savedLang = localStorage.getItem(STORAGE_LANG_KEY);
-    if (savedLang === 'pt' || savedLang === 'en') state.lang = savedLang;
+    if (langFromUrl) {
+      state.lang = langFromUrl;
+      localStorage.setItem(STORAGE_LANG_KEY, langFromUrl);
+    } else if (savedLang === 'pt' || savedLang === 'en') {
+      state.lang = savedLang;
+    }
   } catch {
-    state.lang = 'pt';
+    if (langFromUrl) state.lang = langFromUrl;
   }
 
   try {
@@ -238,7 +225,7 @@ function getAllTapes() {
 }
 
 function getCurrentTape() {
-  return getAllTapes().find((t) => t.id === state.tapeId) || DEFAULT_VHS_TAPES[0];
+  return getAllTapes().find((tape) => tape.id === state.tapeId) || DEFAULT_VHS_TAPES[0];
 }
 
 function getCurrentChannel() {
@@ -296,13 +283,20 @@ function playVideoById(videoId, startSeconds = 0) {
     state.pendingLoad = { id: videoId, startSeconds };
     return;
   }
+  state.tvPaused = false;
   applyAudioSettings();
   ytPlayer.loadVideoById({ videoId, startSeconds });
 }
 
 function onPlayerStateChange(event) {
   if (!window.YT || !state.powered) return;
-  if (event.data === window.YT.PlayerState.ENDED) {
+  if (event.data === window.YT.PlayerState.PLAYING) {
+    state.tvPaused = false;
+    updateRemoteVisuals();
+  } else if (event.data === window.YT.PlayerState.PAUSED) {
+    state.tvPaused = true;
+    updateRemoteVisuals();
+  } else if (event.data === window.YT.PlayerState.ENDED) {
     if (state.mode === 'VCR' && state.vcrState === 'STOP') return;
     advanceVideo(1, false);
   }
@@ -315,14 +309,21 @@ function onPlayerError(event) {
   if (current) {
     state.failedIds.add(current.id);
   }
-  // Codes 2, 5, 100, 101, 150 indicate unplayable or embed-disabled videos
   const playableIdx = findNextPlayableIndex(list, state.videoIndex, 1);
   if (playableIdx === -1) {
-    showOSD('SEM SINAL', state.mode === 'TV' ? getCurrentChannel().name : getCurrentTape().label, 'Vídeos indisponíveis neste canal');
+    showOSD(
+      t('osdNoSignal'),
+      state.mode === 'TV' ? getCurrentChannel().name : getCurrentTape().label,
+      t('osdNoPlayableVideos')
+    );
     showStaticBurst(650);
     return;
   }
-  showOSD('SEM SINAL', 'PULANDO...', `Erro ${event?.data ?? ''} no vídeo anterior`);
+  showOSD(
+    t('osdNoSignal'),
+    t('osdSkipping'),
+    t('osdPrevVideoErr', { code: event?.data ?? '' }).trim()
+  );
   showStaticBurst(320);
   state.videoIndex = playableIdx;
   const nextVideo = list[state.videoIndex];
@@ -416,6 +417,21 @@ function formatStandbyClock() {
   return `${hh}:${mm}`;
 }
 
+function updateRemoteVisuals() {
+  const isMuted = state.muted || state.volume === 0;
+  const isPlaying = state.powered && (state.mode === 'VCR' ? state.vcrState === 'PLAY' : !state.tvPaused);
+
+  el.remotePower.classList.toggle('is-on', state.powered);
+  el.remotePower.setAttribute('aria-pressed', String(state.powered));
+
+  el.remoteMute.setAttribute('aria-pressed', String(isMuted));
+  el.remoteMuteIco.textContent = isMuted ? '🔇' : '🔊';
+
+  el.remotePlayIco.textContent = isPlaying ? '❚❚' : '►';
+  el.remotePlayTxt.textContent = isPlaying ? t('remotePauseText') : t('remotePlayText');
+  el.remotePlayPause.setAttribute('aria-pressed', String(isPlaying));
+}
+
 function updateDisplays() {
   document.body.classList.toggle('tv-powered', state.powered);
 
@@ -454,16 +470,19 @@ function updateDisplays() {
   el.ytWrap.classList.toggle('crop-4-3', state.cropMode === '4:3');
   el.ytWrap.classList.toggle('fit-16-9', state.cropMode === '16:9');
 
-  // Dock & Settings sync
+  // Dock, Remote & Settings sync
+  const isMuted = state.muted || state.volume === 0;
   el.dockVolume.value = String(state.volume);
   el.settingsVolume.value = String(state.volume);
   el.settingsVolumeVal.textContent = `${state.volume}%`;
-  el.dockMute.textContent = state.muted || state.volume === 0 ? '🔇' : '🔊';
+  el.dockMute.textContent = isMuted ? '🔇' : '🔊';
+  el.dockMute.setAttribute('aria-pressed', String(isMuted));
   el.toggleCrt.checked = state.crtEnabled;
   el.toggleLive.checked = state.liveSync;
   el.toggleScreenLock.checked = state.screenLock;
   el.selectCrop.value = state.cropMode;
 
+  updateRemoteVisuals();
   renderTapeHotspots();
   renderSettingsChannels();
   if (!el.vhsModal.classList.contains('hidden')) {
@@ -496,7 +515,7 @@ function tuneCurrentSource(withStatic = true) {
 
   let startSeconds = 0;
   if (state.mode === 'TV' && state.liveSync) {
-    // Deterministic "on air" program selection cycling every 45s
+    // Deterministic simulated "on air" program selection cycling every 45s
     const slot = Math.floor(Date.now() / 45000);
     state.videoIndex = slot % list.length;
     startSeconds = Math.floor((Date.now() / 1000) % 24);
@@ -514,16 +533,17 @@ function tuneCurrentSource(withStatic = true) {
 
   if (state.mode === 'TV') {
     const ch = getCurrentChannel();
+    state.tvPaused = false;
     showOSD(`CH ${ch.number}`, ch.name, video.title);
     playVideoById(video.id, startSeconds);
   } else {
     const tape = getCurrentTape();
     if (state.vcrState === 'STOP') {
       if (state.playerReady && ytPlayer) ytPlayer.pauseVideo();
-      showOSD('AV • STOP ■', tape.label, `${tape.videos.length} vídeos na fita`);
+      showOSD(t('osdAvStop'), tape.label, t('osdTapeVideosCount', { count: tape.videos.length }));
     } else {
       state.vcrState = 'PLAY';
-      showOSD('AV • PLAY ►', tape.label, video.title);
+      showOSD(t('osdAvPlay'), tape.label, video.title);
       playVideoById(video.id, 0);
     }
   }
@@ -541,8 +561,9 @@ function advanceVideo(step = 1, withStatic = true) {
 
   if (withStatic) showStaticBurst(260);
   if (state.mode === 'VCR') state.vcrState = 'PLAY';
+  else state.tvPaused = false;
 
-  const label = state.mode === 'TV' ? `CH ${getCurrentChannel().number}` : 'AV • PLAY ►';
+  const label = state.mode === 'TV' ? `CH ${getCurrentChannel().number}` : t('osdAvPlay');
   const sub = state.mode === 'TV' ? getCurrentChannel().name : getCurrentTape().label;
   showOSD(label, sub, video.title);
   playVideoById(video.id, 0);
@@ -553,6 +574,7 @@ function togglePower() {
   soundFX.click();
   state.powered = !state.powered;
   state.screenTempUnlocked = false;
+  state.tvPaused = false;
 
   if (state.powered) {
     soundFX.powerOn();
@@ -581,6 +603,7 @@ function switchMode(targetMode) {
   state.mode = targetMode || (state.mode === 'TV' ? 'VCR' : 'TV');
   state.videoIndex = 0;
   if (state.mode === 'VCR') state.vcrState = 'PLAY';
+  else state.tvPaused = false;
   tuneCurrentSource(true);
 }
 
@@ -589,6 +612,7 @@ function changeChannel(delta) {
   if (!state.powered) togglePower();
   state.screenTempUnlocked = false;
   state.mode = 'TV';
+  state.tvPaused = false;
   state.channelIndex = (state.channelIndex + delta + TV_CHANNELS.length) % TV_CHANNELS.length;
   tuneCurrentSource(true);
 }
@@ -599,6 +623,7 @@ function tuneChannelNumber(num) {
   if (!state.powered) togglePower();
   state.screenTempUnlocked = false;
   state.mode = 'TV';
+  state.tvPaused = false;
   state.channelIndex = idx;
   tuneCurrentSource(true);
 }
@@ -622,7 +647,7 @@ function handleDigitInput(digit) {
     if (val >= 1 && val <= TV_CHANNELS.length) {
       tuneChannelNumber(val);
     } else if (state.powered) {
-      showOSD(`CH ${String(val).padStart(2, '0')}`, 'CANAL VAZIO');
+      showOSD(`CH ${String(val).padStart(2, '0')}`, t('osdEmptyChannel'));
     }
   }, 650);
 }
@@ -634,7 +659,7 @@ function vcrPlay() {
   if (state.vcrState === 'PAUS' && state.playerReady && ytPlayer) {
     state.vcrState = 'PLAY';
     ytPlayer.playVideo();
-    showOSD('PLAY ►', getCurrentTape().label, getCurrentList()[state.videoIndex]?.title || '');
+    showOSD(t('osdPlay'), getCurrentTape().label, getCurrentList()[state.videoIndex]?.title || '');
     updateDisplays();
     return;
   }
@@ -644,25 +669,28 @@ function vcrPlay() {
 
 function vcrPause() {
   soundFX.click();
-  if (!state.powered) return;
+  if (!state.powered) {
+    togglePower();
+    return;
+  }
   if (state.mode === 'VCR') {
-    if (state.vcrState === 'PAUS') {
+    if (state.vcrState === 'PAUS' || state.vcrState === 'STOP') {
       vcrPlay();
       return;
     }
     state.vcrState = 'PAUS';
     if (state.playerReady && ytPlayer) ytPlayer.pauseVideo();
-    showOSD('STILL ❚❚', getCurrentTape().label, getCurrentList()[state.videoIndex]?.title || '');
-  } else {
-    if (state.playerReady && ytPlayer) {
-      const ytState = ytPlayer.getPlayerState?.();
-      if (ytState === 2) {
-        ytPlayer.playVideo();
-        showOSD('PLAY ►', getCurrentChannel().name);
-      } else {
-        ytPlayer.pauseVideo();
-        showOSD('PAUSA ❚❚', getCurrentChannel().name);
-      }
+    showOSD(t('osdStill'), getCurrentTape().label, getCurrentList()[state.videoIndex]?.title || '');
+  } else if (state.playerReady && ytPlayer) {
+    const ytState = ytPlayer.getPlayerState?.();
+    if (ytState === 2 || state.tvPaused) {
+      state.tvPaused = false;
+      ytPlayer.playVideo();
+      showOSD(t('osdPlay'), getCurrentChannel().name);
+    } else {
+      state.tvPaused = true;
+      ytPlayer.pauseVideo();
+      showOSD(t('osdPause'), getCurrentChannel().name);
     }
   }
   updateDisplays();
@@ -674,7 +702,7 @@ function vcrStop() {
   state.mode = 'VCR';
   state.vcrState = 'STOP';
   if (state.playerReady && ytPlayer) ytPlayer.pauseVideo();
-  showOSD('STOP ■', getCurrentTape().label);
+  showOSD(t('osdStop'), getCurrentTape().label);
   updateDisplays();
 }
 
@@ -715,7 +743,7 @@ function setVolume(vol) {
   if (state.powered) {
     const bars = Math.round(state.volume / 10);
     const barStr = '|'.repeat(bars) + '-'.repeat(10 - bars);
-    showOSD(state.muted ? 'MUDO' : `VOL ${barStr}`, `${state.volume}%`);
+    showOSD(state.muted ? t('osdMute') : `${t('osdVolPrefix')} ${barStr}`, `${state.volume}%`);
   }
 }
 
@@ -726,83 +754,223 @@ function toggleMute() {
   savePrefs();
   updateDisplays();
   if (state.powered) {
-    showOSD(state.muted ? 'SOM DESLIGADO' : `VOL ${state.volume}%`);
+    showOSD(state.muted ? t('osdSoundOff') : `${t('osdVolPrefix')} ${state.volume}%`);
   }
 }
 
 /* =========================================
-   MODALS & UI RENDERERS
+   MODALS, PWA INSTALL & I18N RENDERERS
    ========================================= */
 function openVhsModal(initialTab = 'shelf') {
   soundFX.click();
   flashVfd('EJCT', 900);
-  el.vhsModal.classList.remove('hidden');
-  el.settingsModal.classList.add('hidden');
-  el.hubModal.classList.add('hidden');
   switchVhsTab(initialTab);
   renderTapeGrid();
+  modalManager.open(el.vhsModal, {
+    initialFocus: initialTab === 'record' ? el.customTapeName : el.closeVhsModal
+  });
 }
 
 function openSettingsModal() {
   soundFX.click();
-  el.settingsModal.classList.remove('hidden');
-  el.vhsModal.classList.add('hidden');
-  el.hubModal.classList.add('hidden');
   updateDisplays();
+  modalManager.open(el.settingsModal, { initialFocus: el.closeSettingsModal });
+}
+
+function openInstallModal() {
+  soundFX.click();
+  renderInstallModalContent();
+  modalManager.open(el.installModal, { initialFocus: el.btnInstallClose });
 }
 
 function openHubModal() {
   soundFX.click();
-  el.hubModal.classList.remove('hidden');
-  el.vhsModal.classList.add('hidden');
-  el.settingsModal.classList.add('hidden');
+  modalManager.open(el.hubModal, { initialFocus: el.closeHubModal });
 }
 
-function closeModals() {
-  el.vhsModal.classList.add('hidden');
-  el.settingsModal.classList.add('hidden');
-  el.hubModal.classList.add('hidden');
+function closeModals(opts) {
+  modalManager.close(opts);
+}
+
+function renderInstallModalContent() {
+  const pwaState = pwaController?.getState?.() || { platform: 'desktop' };
+  const platform = pwaState.platform;
+  const titleEl = document.getElementById('install-how-title');
+  const listEl = document.getElementById('install-steps-list');
+
+  if (platform === 'ios') {
+    titleEl.textContent = t('installHowTitleIos');
+    listEl.innerHTML = t('installStepsIos');
+  } else if (platform === 'android') {
+    titleEl.textContent = t('installHowTitleAndroid');
+    listEl.innerHTML = t('installStepsAndroid');
+  } else {
+    titleEl.textContent = t('installHowTitleDesktop');
+    listEl.innerHTML = t('installStepsDesktop');
+  }
+}
+
+function syncInstallUi(pwaState) {
+  if (!el.dockInstall) return;
+  el.dockInstall.classList.toggle('hidden', Boolean(pwaState?.installed));
 }
 
 function applyLanguage() {
-  const t = I18N[state.lang] || I18N.pt;
+  const dict = I18N[state.lang] || I18N.pt;
   document.documentElement.lang = state.lang === 'en' ? 'en' : 'pt-BR';
-  document.getElementById('startup-hint-text').innerHTML = t.startupHint;
-  document.getElementById('vcr-blue-bottom').textContent = t.vcrBlueBottom;
-  el.dockTapes.innerHTML = t.dockTapes;
-  el.dockSettings.textContent = t.dockSettings;
-  el.dockGuide.textContent = t.dockGuide;
-  el.dockLang.innerHTML = t.dockLang;
-  document.getElementById('vhs-modal-title').textContent = t.vhsModalTitle;
-  document.getElementById('tab-btn-shelf').textContent = t.tabShelf;
-  document.getElementById('tab-btn-record').textContent = t.tabRecord;
-  document.getElementById('lbl-tape-name').textContent = t.lblTapeName;
-  el.customTapeName.placeholder = t.phTapeName;
-  document.getElementById('lbl-tape-links').textContent = t.lblTapeLinks;
-  document.getElementById('btn-save-tape').textContent = t.btnSaveTape;
-  document.getElementById('settings-modal-title').textContent = t.settingsTitle;
-  document.getElementById('lbl-volume').textContent = t.lblVolume;
-  document.getElementById('lbl-crt').textContent = t.lblCrt;
-  document.getElementById('lbl-live').textContent = t.lblLive;
-  document.getElementById('lbl-screen-lock').textContent = t.lblScreenLock;
-  document.getElementById('lbl-screen-lock-hint').innerHTML = t.lblScreenLockHint;
-  document.getElementById('lbl-crop').textContent = t.lblCrop;
-  document.getElementById('opt-crop-43').textContent = t.optCrop43;
-  document.getElementById('opt-crop-169').textContent = t.optCrop169;
-  document.getElementById('lbl-channels-title').textContent = t.lblChannels;
-  document.getElementById('lbl-shortcuts-title').textContent = t.lblShortcuts;
-  document.getElementById('shortcuts-grid').innerHTML = t.shortcutsHtml;
-  document.getElementById('hub-modal-title').textContent = t.hubTitle;
-  document.getElementById('hub-intro-text').innerHTML = t.hubIntro;
-  document.getElementById('hub-sec-inst').textContent = t.hubSecInst;
-  document.getElementById('hub-sec-comm').textContent = t.hubSecComm;
-  document.getElementById('hub-paypal-btn').textContent = t.hubPaypal;
+
+  // Startup & TV Frame
+  document.getElementById('startup-hint-text').innerHTML = dict.startupHint;
+  el.startupHint.setAttribute('aria-label', dict.startupHintAria);
+  el.tvFrameImg.alt = dict.tvImageAlt;
+  el.vcrBlueTopLeft.innerHTML = dict.vcrBlueTopLeft.replace('  ', ' &nbsp; ');
+  el.vcrBlueBottom.textContent = dict.vcrBlueBottom;
+
+  // Hotspots (data-label, title, aria-label)
+  for (const [id, lblKey, titleKey, ariaKey] of HOTSPOT_I18N_MAP) {
+    const node = document.getElementById(id);
+    if (!node) continue;
+    node.dataset.label = dict[lblKey];
+    node.title = dict[titleKey];
+    node.setAttribute('aria-label', dict[ariaKey]);
+  }
+  document.querySelectorAll('.hs-num').forEach((btn) => {
+    const d = btn.dataset.digit;
+    btn.title = t('hsDigitTitle', { n: d });
+    btn.setAttribute('aria-label', t('hsDigitAria', { n: d }));
+  });
+  document.querySelectorAll('.hs-tape').forEach((btn) => {
+    const tape = DEFAULT_VHS_TAPES.find((item) => item.id === btn.dataset.tapeId);
+    const label = tape?.label || btn.dataset.label || '';
+    btn.title = t('hsTapeTitle', { label });
+    btn.setAttribute('aria-label', t('hsTapeAria', { label }));
+  });
+
+  // Compact Retro Remote
+  el.retroRemote.setAttribute('aria-label', dict.remoteAria);
+  el.remoteBrand.textContent = dict.remoteBrand;
+  el.remotePowerTxt.textContent = dict.remotePowerText;
+  el.remotePower.title = dict.remotePowerTitle;
+  el.remotePower.setAttribute('aria-label', dict.remotePowerAria);
+  el.remotePlayPause.title = dict.remotePlayPauseTitle;
+  el.remotePlayPause.setAttribute('aria-label', dict.remotePlayPauseAria);
+  el.remoteChDownTxt.textContent = dict.remoteChDownText;
+  el.remoteChDown.title = dict.remoteChDownTitle;
+  el.remoteChDown.setAttribute('aria-label', dict.remoteChDownAria);
+  el.remoteChUpTxt.textContent = dict.remoteChUpText;
+  el.remoteChUp.title = dict.remoteChUpTitle;
+  el.remoteChUp.setAttribute('aria-label', dict.remoteChUpAria);
+  el.remoteVolDownTxt.textContent = dict.remoteVolDownText;
+  el.remoteVolDown.title = dict.remoteVolDownTitle;
+  el.remoteVolDown.setAttribute('aria-label', dict.remoteVolDownAria);
+  el.remoteVolUpTxt.textContent = dict.remoteVolUpText;
+  el.remoteVolUp.title = dict.remoteVolUpTitle;
+  el.remoteVolUp.setAttribute('aria-label', dict.remoteVolUpAria);
+  el.remoteMuteTxt.textContent = dict.remoteMuteText;
+  el.remoteMute.title = dict.remoteMuteTitle;
+  el.remoteMute.setAttribute('aria-label', dict.remoteMuteAria);
+  el.remoteTapesTxt.textContent = dict.remoteTapesText;
+  el.remoteTapes.title = dict.remoteTapesTitle;
+  el.remoteTapes.setAttribute('aria-label', dict.remoteTapesAria);
+
+  // Floating Dock & PT | EN switch
+  el.controlsDock.setAttribute('aria-label', dict.dockAria);
+  el.dockMute.title = dict.dockMuteTitle;
+  el.dockMute.setAttribute('aria-label', dict.dockMuteAria);
+  el.dockVolume.setAttribute('aria-label', dict.dockVolumeAria);
+  el.dockTapes.innerHTML = dict.dockTapes;
+  el.dockTapes.title = dict.dockTapesTitle;
+  el.dockTapes.setAttribute('aria-label', dict.dockTapesAria);
+  el.dockSettings.textContent = dict.dockSettings;
+  el.dockSettings.title = dict.dockSettingsTitle;
+  el.dockSettings.setAttribute('aria-label', dict.dockSettingsAria);
+  el.dockGuide.textContent = dict.dockGuide;
+  el.dockGuide.title = dict.dockGuideTitle;
+  el.dockGuide.setAttribute('aria-label', dict.dockGuideAria);
+  el.dockInstall.textContent = dict.dockInstall;
+  el.dockInstall.title = dict.dockInstallTitle;
+  el.dockInstall.setAttribute('aria-label', dict.dockInstallAria);
+  el.dockHub.title = dict.dockHubTitle;
+  el.dockHub.setAttribute('aria-label', dict.dockHubAria);
+
+  el.langSwitch.setAttribute('aria-label', dict.langSwitchAria);
+  el.langPt.title = dict.langPtTitle;
+  el.langEn.title = dict.langEnTitle;
+  el.langPt.classList.toggle('active', state.lang === 'pt');
+  el.langEn.classList.toggle('active', state.lang === 'en');
+  el.langPt.setAttribute('aria-pressed', String(state.lang === 'pt'));
+  el.langEn.setAttribute('aria-pressed', String(state.lang === 'en'));
+
+  // Modals close buttons
+  document.querySelectorAll('.modal-close').forEach((btn) => {
+    btn.setAttribute('aria-label', dict.modalCloseAria);
+  });
+
+  // VHS Modal
+  document.getElementById('vhs-modal-title').textContent = dict.vhsModalTitle;
+  document.getElementById('tab-btn-shelf').textContent = dict.tabShelf;
+  document.getElementById('tab-btn-record').textContent = dict.tabRecord;
+  document.getElementById('vhs-audio-note').textContent = dict.vhsAudioNote;
+  document.getElementById('lbl-tape-name').textContent = dict.lblTapeName;
+  el.customTapeName.placeholder = dict.phTapeName;
+  document.getElementById('lbl-tape-links').textContent = dict.lblTapeLinks;
+  document.getElementById('btn-save-tape').textContent = dict.btnSaveTape;
+  if (state.formFeedbackKey) {
+    el.customTapeFeedback.textContent = t(state.formFeedbackKey);
+  }
+
+  // Settings Modal
+  document.getElementById('settings-modal-title').textContent = dict.settingsTitle;
+  document.getElementById('lbl-volume').textContent = dict.lblVolume;
+  document.getElementById('lbl-crt').textContent = dict.lblCrt;
+  document.getElementById('lbl-live').textContent = dict.lblLive;
+  document.getElementById('lbl-live-hint').textContent = dict.lblLiveHint;
+  document.getElementById('lbl-screen-lock').textContent = dict.lblScreenLock;
+  document.getElementById('lbl-screen-lock-hint').innerHTML = dict.lblScreenLockHint;
+  document.getElementById('lbl-crop').textContent = dict.lblCrop;
+  document.getElementById('opt-crop-43').textContent = dict.optCrop43;
+  document.getElementById('opt-crop-169').textContent = dict.optCrop169;
+  document.getElementById('lbl-channels-title').textContent = dict.lblChannels;
+  document.getElementById('lbl-shortcuts-title').textContent = dict.lblShortcuts;
+  document.getElementById('shortcuts-grid').innerHTML = dict.shortcutsHtml;
+  document.getElementById('offline-notice-settings').innerHTML = dict.offlineNoticeSettings;
+
+  // Install Modal
+  document.getElementById('install-modal-title').textContent = dict.installTitle;
+  document.getElementById('install-intro-text').innerHTML = dict.installIntro;
+  document.getElementById('install-offline-note').innerHTML = dict.installOfflineNote;
+  el.btnInstallClose.textContent = dict.installCloseBtn;
+  renderInstallModalContent();
+
+  // Hub Modal
+  document.getElementById('hub-modal-title').textContent = dict.hubTitle;
+  document.getElementById('hub-intro-text').innerHTML = dict.hubIntro;
+  document.getElementById('hub-sec-inst').textContent = dict.hubSecInst;
+  document.getElementById('hub-sec-comm').textContent = dict.hubSecComm;
+  document.getElementById('hub-paypal-btn').textContent = dict.hubPaypal;
+
+  updateRemoteVisuals();
   if (!el.vhsModal.classList.contains('hidden')) renderTapeGrid();
+}
+
+function switchLanguage(nextLang) {
+  if (nextLang !== 'pt' && nextLang !== 'en') return;
+  if (state.lang === nextLang) return;
+  soundFX.click();
+  state.lang = nextLang;
+  try {
+    localStorage.setItem(STORAGE_LANG_KEY, state.lang);
+  } catch {
+    // Ignore storage errors
+  }
+  applyLanguage();
 }
 
 function switchVhsTab(tabName) {
   document.querySelectorAll('.tab-btn').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.tab === tabName);
+    const active = btn.dataset.tab === tabName;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
   });
   document.getElementById('tab-shelf').classList.toggle('active', tabName === 'shelf');
   document.getElementById('tab-record').classList.toggle('active', tabName === 'record');
@@ -812,11 +980,11 @@ function renderTapeHotspots() {
   document.querySelectorAll('.hs-tape').forEach((btn) => {
     const isActive = state.powered && state.mode === 'VCR' && btn.dataset.tapeId === state.tapeId;
     btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
   });
 }
 
 function renderTapeGrid() {
-  const t = I18N[state.lang] || I18N.pt;
   const tapes = getAllTapes();
   el.tapeGrid.innerHTML = '';
   tapes.forEach((tape) => {
@@ -829,7 +997,7 @@ function renderTapeGrid() {
     info.className = 'tape-card-info';
     info.innerHTML = `
       <h3>${escapeHtml(tape.label)}</h3>
-      <div class="tape-card-meta">${escapeHtml(tape.brand)} • ${tape.videos.length} ${t.videosCount}${isActive ? ` • ${t.inDeck}` : ''}</div>
+      <div class="tape-card-meta">${escapeHtml(tape.brand)} • ${tape.videos.length} ${t('videosCount')}${isActive ? ` • ${t('inDeck')}` : ''}</div>
     `;
 
     const actions = document.createElement('div');
@@ -838,7 +1006,8 @@ function renderTapeGrid() {
     const playBtn = document.createElement('button');
     playBtn.type = 'button';
     playBtn.className = 'primary-btn';
-    playBtn.textContent = t.btnInsert;
+    playBtn.textContent = t('btnInsert');
+    playBtn.setAttribute('aria-label', `${t('btnInsert')} ${tape.label}`);
     playBtn.addEventListener('click', () => insertTape(tape.id));
     actions.appendChild(playBtn);
 
@@ -846,9 +1015,10 @@ function renderTapeGrid() {
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'danger-btn';
-      delBtn.textContent = t.btnDelete;
+      delBtn.textContent = t('btnDelete');
+      delBtn.setAttribute('aria-label', `${t('btnDelete')} ${tape.label}`);
       delBtn.addEventListener('click', () => {
-        state.customTapes = state.customTapes.filter((t) => t.id !== tape.id);
+        state.customTapes = state.customTapes.filter((item) => item.id !== tape.id);
         if (state.tapeId === tape.id) state.tapeId = DEFAULT_VHS_TAPES[0].id;
         saveCustomTapes();
         renderTapeGrid();
@@ -869,14 +1039,16 @@ function renderSettingsChannels() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'channel-chip';
-    if (state.mode === 'TV' && state.channelIndex === idx) {
+    const isActive = state.mode === 'TV' && state.channelIndex === idx;
+    if (isActive) {
       btn.classList.add('active');
     }
+    btn.setAttribute('aria-pressed', String(isActive));
     btn.innerHTML = `<strong>CH ${ch.number}</strong><span>${escapeHtml(ch.name)}</span>`;
     btn.addEventListener('click', () => {
       soundFX.click();
       tuneChannelNumber(Number(ch.number));
-      closeModals();
+      closeModals({ restoreFocus: false });
     });
     el.settingsChannelList.appendChild(btn);
   });
@@ -897,7 +1069,7 @@ function escapeHtml(str) {
    ========================================= */
 function bindEvents() {
   // VCR Hardware Hotspots
-  document.getElementById('startup-hint').addEventListener('click', () => {
+  el.startupHint.addEventListener('click', () => {
     if (!state.powered) togglePower();
   });
   document.getElementById('btn-power').addEventListener('click', togglePower);
@@ -910,7 +1082,7 @@ function bindEvents() {
     savePrefs();
     updateDisplays();
     if (state.powered) {
-      showOSD('TV AO VIVO', state.liveSync ? 'ATIVADO' : 'DESATIVADO');
+      showOSD(t('osdLiveMode'), state.liveSync ? t('osdOn') : t('osdOff'));
     }
   });
   document.getElementById('btn-rec-top').addEventListener('click', () => openVhsModal('record'));
@@ -934,6 +1106,16 @@ function bindEvents() {
     btn.addEventListener('click', () => insertTape(btn.dataset.tapeId));
   });
 
+  // Compact Retro Remote Control
+  el.remotePower.addEventListener('click', togglePower);
+  el.remotePlayPause.addEventListener('click', vcrPause);
+  el.remoteChDown.addEventListener('click', () => changeChannel(-1));
+  el.remoteChUp.addEventListener('click', () => changeChannel(1));
+  el.remoteVolDown.addEventListener('click', () => setVolume(state.volume - 10));
+  el.remoteVolUp.addEventListener('click', () => setVolume(state.volume + 10));
+  el.remoteMute.addEventListener('click', toggleMute);
+  el.remoteTapes.addEventListener('click', () => openVhsModal('shelf'));
+
   // Floating Dock
   el.dockMute.addEventListener('click', toggleMute);
   el.dockVolume.addEventListener('input', (e) => setVolume(Number(e.target.value)));
@@ -947,23 +1129,35 @@ function bindEvents() {
       el.tvRig.classList.remove('show-hotspots');
     }, 3500);
   });
-  el.dockLang.addEventListener('click', () => {
-    soundFX.click();
-    state.lang = state.lang === 'pt' ? 'en' : 'pt';
-    try { localStorage.setItem(STORAGE_LANG_KEY, state.lang); } catch {}
-    applyLanguage();
+  el.dockInstall.addEventListener('click', async () => {
+    if (!pwaController) return;
+    const result = await pwaController.triggerInstall();
+    if (result.mode === 'native') {
+      if (result.outcome === 'accepted' && state.powered) {
+        showOSD(t('osdPwaInstalled'));
+      }
+    } else if (result.mode === 'instructions') {
+      openInstallModal();
+    }
   });
+  el.langPt.addEventListener('click', () => switchLanguage('pt'));
+  el.langEn.addEventListener('click', () => switchLanguage('en'));
   el.dockHub.addEventListener('click', openHubModal);
 
-  // Modals
-  el.closeVhsModal.addEventListener('click', closeModals);
-  el.closeSettingsModal.addEventListener('click', closeModals);
-  el.closeHubModal.addEventListener('click', closeModals);
+  // Modals close buttons & backdrop clicks
+  el.closeVhsModal.addEventListener('click', () => closeModals());
+  el.closeSettingsModal.addEventListener('click', () => closeModals());
+  el.closeInstallModal.addEventListener('click', () => closeModals());
+  el.btnInstallClose.addEventListener('click', () => closeModals());
+  el.closeHubModal.addEventListener('click', () => closeModals());
   el.vhsModal.addEventListener('click', (e) => {
     if (e.target === el.vhsModal) closeModals();
   });
   el.settingsModal.addEventListener('click', (e) => {
     if (e.target === el.settingsModal) closeModals();
+  });
+  el.installModal.addEventListener('click', (e) => {
+    if (e.target === el.installModal) closeModals();
   });
   el.hubModal.addEventListener('click', (e) => {
     if (e.target === el.hubModal) closeModals();
@@ -982,18 +1176,22 @@ function bindEvents() {
       .filter(Boolean);
 
     if (!name) {
-      el.customTapeFeedback.textContent = 'Digite um nome para a fita VHS.';
+      state.formFeedbackKey = 'errTapeName';
+      el.customTapeFeedback.textContent = t('errTapeName');
+      el.customTapeName.focus();
       return;
     }
     if (!lines.length) {
-      el.customTapeFeedback.textContent = 'Cole pelo menos um link ou ID válido do YouTube.';
+      state.formFeedbackKey = 'errTapeLinks';
+      el.customTapeFeedback.textContent = t('errTapeLinks');
+      el.customTapeLinks.focus();
       return;
     }
 
     const newTape = {
       id: `custom-${Date.now()}`,
       label: name.toUpperCase(),
-      brand: 'MINHA FITA',
+      brand: t('customTapeBrand'),
       accent: '#42b87a',
       custom: true,
       videos: lines.map((id, idx) => ({ id, title: `${name} #${idx + 1}` }))
@@ -1001,6 +1199,7 @@ function bindEvents() {
 
     state.customTapes.push(newTape);
     saveCustomTapes();
+    state.formFeedbackKey = '';
     el.customTapeFeedback.textContent = '';
     el.customTapeName.value = '';
     el.customTapeLinks.value = '';
@@ -1025,8 +1224,7 @@ function bindEvents() {
     savePrefs();
     updateDisplays();
     if (state.powered) {
-      const t = I18N[state.lang] || I18N.pt;
-      showOSD(state.screenLock ? t.osdLocked : t.osdUnlocked, state.screenLock ? t.osdLockedSub : '');
+      showOSD(state.screenLock ? t('osdLocked') : t('osdUnlocked'), state.screenLock ? t('osdLockedSub') : '');
     }
   });
 
@@ -1043,8 +1241,7 @@ function bindEvents() {
       state.screenTempUnlocked = true;
       soundFX.click();
       updateDisplays();
-      const t = I18N[state.lang] || I18N.pt;
-      showOSD(t.osdUnlocked, t.osdUnlockedSub);
+      showOSD(t('osdUnlocked'), t('osdUnlockedSub'));
     }
   });
   el.selectCrop.addEventListener('change', (e) => {
@@ -1053,15 +1250,18 @@ function bindEvents() {
     updateDisplays();
   });
 
-  // Keyboard shortcuts
+  // Global keyboard handler (modal focus trap & Escape first, then TV/VCR shortcuts)
   window.addEventListener('keydown', (e) => {
+    if (modalManager && modalManager.handleKeydown(e)) {
+      return;
+    }
+    if (modalManager && modalManager.isOpen()) {
+      return;
+    }
+
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
-    if (e.key === 'Escape') {
-      closeModals();
-      return;
-    }
     const lower = e.key.toLowerCase();
     if (lower === 'p') togglePower();
     else if (lower === 'v') switchMode();
@@ -1091,14 +1291,35 @@ function bindEvents() {
 /* =========================================
    BOOTSTRAP
    ========================================= */
+modalManager = createModalManager({
+  modals: [el.vhsModal, el.settingsModal, el.installModal, el.hubModal],
+  getBackgroundElements: () => [el.appStage, el.controlsDock],
+  doc: document
+});
+
+pwaController = createPwaInstallController({
+  win: window,
+  nav: navigator,
+  onStateChange: (pwaState) => {
+    syncInstallUi(pwaState);
+    if (pwaState.installed && state.powered) {
+      showOSD(t('osdPwaInstalled'));
+    }
+  }
+});
+
 loadSavedData();
 bindEvents();
 applyLanguage();
+syncInstallUi(pwaController.getState());
 updateDisplays();
 initYouTubeAPI();
 
 if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  navigator.serviceWorker
+    .register('./sw.js', { updateViaCache: 'none' })
+    .then((reg) => reg.update().catch(() => {}))
+    .catch(() => {});
 }
 
 // Keep standby clock fresh

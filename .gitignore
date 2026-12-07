@@ -6,3 +6,12 @@ Thumbs.db
 .env.*
 *.db
 node_modules/
+.env.local
+.config.php
+data/*.db
+data/*.sqlite
+*.sqlite
+api_logs.txt
+uploads/
+credentials.json
+.user_uploaded/

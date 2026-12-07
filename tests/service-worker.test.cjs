@@ -1,0 +1,113 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const APP_DIR = path.join(__dirname, '..');
+
+function loadSw(fetchImpl) {
+  const swSource = fs.readFileSync(path.join(APP_DIR, 'sw.js'), 'utf8');
+  const handlers = {};
+  const deleted = [];
+  const putCalls = [];
+
+  const context = {
+    URL,
+    fetch: fetchImpl || (async () => ({ ok: true, type: 'basic', clone() { return this; } })),
+    self: {
+      location: new URL('https://4u.ia.br/app/tv/sw.js'),
+      addEventListener: (event, fn) => { handlers[event] = fn; },
+      clients: { claim: async () => {} },
+      skipWaiting: () => {}
+    },
+    caches: {
+      keys: async () => [
+        'tv-retro-v1.0.8',
+        'tv-retro-v1.0.9',
+        'tv-retro-v1.1.0',
+        'librasfacil-4ulabs-v44',
+        'autolibras-v2',
+        'other-app-v1'
+      ],
+      delete: async (key) => { deleted.push(key); return true; },
+      open: async () => ({
+        addAll: async () => {},
+        put: async (req, res) => { putCalls.push({ req, res }); }
+      }),
+      match: async (req) => ({ ok: true, matchedUrl: typeof req === 'string' ? req : req.url })
+    }
+  };
+
+  vm.runInNewContext(swSource, context);
+  return { swSource, handlers, deleted, putCalls };
+}
+
+test('SW activation deletes only old tv-retro-* caches and preserves Libras and other apps', async () => {
+  const { handlers, deleted } = loadSw();
+  let waitPromise;
+  handlers.activate({ waitUntil: (p) => { waitPromise = p; } });
+  await waitPromise;
+
+  assert.deepEqual(deleted, ['tv-retro-v1.0.8', 'tv-retro-v1.0.9']);
+  assert.ok(!deleted.includes('librasfacil-4ulabs-v44'));
+  assert.ok(!deleted.includes('autolibras-v2'));
+  assert.ok(!deleted.includes('other-app-v1'));
+});
+
+test('SW does not cache failed HTTP responses (404 / 500)', async () => {
+  const { handlers, putCalls } = loadSw(async () => ({
+    ok: false,
+    status: 500,
+    type: 'basic',
+    clone() { return this; }
+  }));
+
+  let resPromise;
+  handlers.fetch({
+    request: { method: 'GET', mode: 'navigate', url: 'https://4u.ia.br/app/tv/?lang=en' },
+    respondWith: (p) => { resPromise = p; }
+  });
+  const res = await resPromise;
+  assert.equal(res.status, 500);
+  assert.equal(putCalls.length, 0);
+});
+
+test('SW handles navigation requests with query parameters offline via index fallback', async () => {
+  const { handlers } = loadSw(async () => { throw new Error('offline'); });
+
+  let resPromise;
+  handlers.fetch({
+    request: { method: 'GET', mode: 'navigate', url: 'https://4u.ia.br/app/tv/?lang=en' },
+    respondWith: (p) => { resPromise = p; }
+  });
+  const res = await resPromise;
+  assert.equal(res.ok, true);
+});
+
+test('SW ignores POST and cross-origin requests', () => {
+  const { handlers } = loadSw();
+  let intercepted = false;
+  handlers.fetch({
+    request: { method: 'POST', url: 'https://4u.ia.br/app/tv/api' },
+    respondWith: () => { intercepted = true; }
+  });
+  handlers.fetch({
+    request: { method: 'GET', url: 'https://www.youtube.com/iframe_api' },
+    respondWith: () => { intercepted = true; }
+  });
+  assert.equal(intercepted, false);
+});
+
+test('SW, index.html, and app.js versions are coherently aligned on v1.1.0', () => {
+  const sw = fs.readFileSync(path.join(APP_DIR, 'sw.js'), 'utf8');
+  const html = fs.readFileSync(path.join(APP_DIR, 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(APP_DIR, 'js/app.js'), 'utf8');
+
+  assert.match(sw, /CACHE_VERSION\s*=\s*'v1\.1\.0'/);
+  assert.match(html, /styles\.css\?v=1\.1\.0/);
+  assert.match(html, /js\/app\.js\?v=1\.1\.0/);
+  assert.match(app, /\.\/catalog\.js\?v=1\.1\.0/);
+  assert.match(app, /\.\/i18n\.js\?v=1\.1\.0/);
+  assert.match(app, /updateViaCache:\s*'none'/);
+});
