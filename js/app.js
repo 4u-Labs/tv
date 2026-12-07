@@ -40,7 +40,7 @@ const I18N = {
     videosCount: 'vídeo(s)',
     errTapeName: 'Digite um nome para a fita VHS.',
     errTapeLinks: 'Cole pelo menos um link ou ID válido do YouTube.',
-    shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Canal</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Espaço</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> Fitas VHS</span><span><kbd>M</kbd> Mudo</span><span><kbd>1</kbd>–<kbd>6</kbd> Canal direto</span>'
+    shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Canal</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Espaço</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> Fitas VHS</span><span><kbd>M</kbd> Mudo</span><span><kbd>1</kbd>–<kbd>7</kbd> Canal direto</span>'
   },
   en: {
     startupHint: 'Press <strong>POWER</strong> on the VCR<span class="desktop-only"> (<kbd>P</kbd>)</span> to turn on',
@@ -76,7 +76,7 @@ const I18N = {
     videosCount: 'video(s)',
     errTapeName: 'Please enter a name for the VHS tape.',
     errTapeLinks: 'Paste at least one valid YouTube link or ID.',
-    shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Channel</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Space</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> VHS Tapes</span><span><kbd>M</kbd> Mute</span><span><kbd>1</kbd>–<kbd>6</kbd> Direct channel</span>'
+    shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Channel</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Space</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> VHS Tapes</span><span><kbd>M</kbd> Mute</span><span><kbd>1</kbd>–<kbd>7</kbd> Direct channel</span>'
   }
 };
 
@@ -783,7 +783,7 @@ function switchVhsTab(tabName) {
 }
 
 function renderCabinetTapes() {
-  const tapes = getAllTapes().slice(0, 3);
+  const tapes = getAllTapes().slice(0, 4);
   el.cabinetTapes.innerHTML = '';
   tapes.forEach((tape) => {
     const isActive = state.powered && state.mode === 'VCR' && state.tapeId === tape.id;

@@ -141,6 +141,27 @@ export const TV_CHANNELS = [
       { id: '6hzrDeceEKc', title: 'Oasis - Wonderwall' },
       { id: 'dQw4w9WgXcQ', title: 'Rick Astley - Never Gonna Give You Up' }
     ]
+  },
+  {
+    number: '07',
+    name: 'POLÍTICA BRASIL',
+    short: 'POLÍTICA',
+    videos: [
+      { id: 'jBx-kZ16T5A', title: 'Diretas Já em SP - Jornal Nacional (1984)' },
+      { id: 'WFi8eO8ObrI', title: 'Morte de Tancredo Neves - Fantástico (1985)' },
+      { id: 'ShYYB1ABwbk', title: 'A agonia de Tancredo Neves - Jornal Nacional (1985)' },
+      { id: '57rC45Xen8A', title: 'Posse de Fernando Collor - Globo (1990)' },
+      { id: 'De2NpaBMhwc', title: 'Anúncio do Plano Collor - Jornal Nacional (1990)' },
+      { id: 'szjVZ1SQ4iI', title: 'Impeachment de Collor - Jornal Nacional Especial (1992)' },
+      { id: 'Wxq6WbD8tw4', title: 'Lançamento do Plano Real - TV Globo (1994)' },
+      { id: 'L_HbmkdxmvE', title: 'Posse de Fernando Henrique Cardoso (1995)' },
+      { id: 'Igg170gb_ZI', title: 'Posse de Lula - Jornal Nacional (2003)' },
+      { id: 'AnztkujyG6Q', title: 'Posse de Dilma Rousseff - Jornal Nacional (2011)' },
+      { id: 'HDM6QGz07pM', title: 'Impeachment de Dilma Rousseff - Jornal Nacional (2016)' },
+      { id: 'dQwbg5YfE7I', title: 'Posse de Jair Bolsonaro - Faixa Presidencial (2019)' },
+      { id: 'l7poldHF6lw', title: 'Posse de Lula - Faixa na Rampa (2023)' },
+      { id: 'AYRo5TxjmqE', title: 'Atos de 8 de Janeiro em Brasília - Cobertura (2023)' }
+    ]
   }
 ];
 
@@ -239,6 +260,30 @@ export const DEFAULT_VHS_TAPES = [
       { id: 'hGj29N6CP1M', title: 'Vinheta TV Record - Anos 80' },
       { id: 'QETexLdMYQk', title: 'Vinhetas Clássicas da TV' },
       { id: 'PEbcnbjQQUg', title: 'Jingles Antigos de Rádio & TV' }
+    ]
+  },
+  {
+    id: 'vhs-politica-br',
+    label: 'POLÍTICA BRASIL',
+    brand: 'MAXELL T-120',
+    code: 'T-120',
+    accent: '#2e8b57',
+    custom: false,
+    videos: [
+      { id: 'jBx-kZ16T5A', title: 'Diretas Já em SP - Jornal Nacional (1984)' },
+      { id: 'WFi8eO8ObrI', title: 'Morte de Tancredo Neves - Fantástico (1985)' },
+      { id: 'ShYYB1ABwbk', title: 'A agonia de Tancredo Neves - Jornal Nacional (1985)' },
+      { id: '57rC45Xen8A', title: 'Posse de Fernando Collor - Globo (1990)' },
+      { id: 'De2NpaBMhwc', title: 'Anúncio do Plano Collor - Jornal Nacional (1990)' },
+      { id: 'szjVZ1SQ4iI', title: 'Impeachment de Collor - Jornal Nacional Especial (1992)' },
+      { id: 'Wxq6WbD8tw4', title: 'Lançamento do Plano Real - TV Globo (1994)' },
+      { id: 'L_HbmkdxmvE', title: 'Posse de Fernando Henrique Cardoso (1995)' },
+      { id: 'Igg170gb_ZI', title: 'Posse de Lula - Jornal Nacional (2003)' },
+      { id: 'AnztkujyG6Q', title: 'Posse de Dilma Rousseff - Jornal Nacional (2011)' },
+      { id: 'HDM6QGz07pM', title: 'Impeachment de Dilma Rousseff - Jornal Nacional (2016)' },
+      { id: 'dQwbg5YfE7I', title: 'Posse de Jair Bolsonaro - Faixa Presidencial (2019)' },
+      { id: 'l7poldHF6lw', title: 'Posse de Lula - Faixa na Rampa (2023)' },
+      { id: 'AYRo5TxjmqE', title: 'Atos de 8 de Janeiro em Brasília - Cobertura (2023)' }
     ]
   }
 ];
