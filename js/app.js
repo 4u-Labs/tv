@@ -7,7 +7,7 @@ const STORAGE_LANG_KEY = 'retrotv_lang_v1';
 
 const I18N = {
   pt: {
-    startupHint: 'Clique em <strong>POWER</strong> no videocassete (ou tecle <kbd>P</kbd>) para ligar a TV',
+    startupHint: 'Aperte <strong>POWER</strong> no videocassete (<kbd>P</kbd>) para ligar',
     vcrBlueBottom: 'APERTE PLAY ► PARA REPRODUZIR',
     dockTapes: '📼 Fitas VHS',
     dockSettings: '⚙️ Ajustes',
@@ -43,7 +43,7 @@ const I18N = {
     shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Canal</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Espaço</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> Fitas VHS</span><span><kbd>M</kbd> Mudo</span><span><kbd>1</kbd>–<kbd>6</kbd> Canal direto</span>'
   },
   en: {
-    startupHint: 'Click <strong>POWER</strong> on the VCR (or press <kbd>P</kbd>) to turn on the TV',
+    startupHint: 'Press <strong>POWER</strong> on the VCR (<kbd>P</kbd>) to turn on',
     vcrBlueBottom: 'PRESS PLAY ► TO WATCH TAPE',
     dockTapes: '📼 VHS Tapes',
     dockSettings: '⚙️ Settings',
