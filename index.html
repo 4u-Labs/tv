@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=1.0.6" />
+  <link rel="stylesheet" href="css/styles.css?v=1.0.7" />
 </head>
 <body>
   <div class="room-backdrop" aria-hidden="true">
@@ -85,16 +85,9 @@
         </div>
       </div>
 
-      <!-- z-index 2: VHS Shelf Cubby behind wooden cabinet cutout -->
-      <div class="vhs-cubby-viewport" id="vhs-cubby-viewport" aria-label="Fitas VHS na prateleira">
-        <div class="vhs-stack" id="cabinet-tapes">
-          <!-- Populated dynamically with uniform realistic VHS cassettes -->
-        </div>
-      </div>
-
       <!-- z-index 10: Processed TV + VCR + Cabinet Frame PNG -->
       <img
-        src="assets/tv-vcr.png"
+        src="assets/tv-vcr.png?v=1.0.7"
         class="tv-frame-img"
         alt="TV antiga Blaupunkt com videocassete Panasonic NV-G9 e móvel retrô"
         draggable="false"
@@ -134,19 +127,26 @@
       <button type="button" class="hotspot hs-door" id="btn-door-settings" data-label="AJUSTES" title="Abrir Painel de Ajustes da TV" aria-label="Abrir ajustes da TV"></button>
 
       <!-- TV Numeric Keypad 1-5 & 6-0 -->
-      <button type="button" class="hotspot hs-num" style="left: 62.42%; top: 68.65%; width: 1.89%; height: 1.37%;" data-digit="1" data-label="1" title="Canal 1"></button>
-      <button type="button" class="hotspot hs-num" style="left: 64.50%; top: 68.65%; width: 1.89%; height: 1.37%;" data-digit="2" data-label="2" title="Canal 2"></button>
-      <button type="button" class="hotspot hs-num" style="left: 66.45%; top: 68.65%; width: 1.89%; height: 1.37%;" data-digit="3" data-label="3" title="Canal 3"></button>
-      <button type="button" class="hotspot hs-num" style="left: 68.40%; top: 68.65%; width: 1.89%; height: 1.37%;" data-digit="4" data-label="4" title="Canal 4"></button>
-      <button type="button" class="hotspot hs-num" style="left: 70.48%; top: 68.65%; width: 1.95%; height: 1.37%;" data-digit="5" data-label="5" title="Canal 5"></button>
-      <button type="button" class="hotspot hs-num" style="left: 62.42%; top: 70.12%; width: 1.89%; height: 1.37%;" data-digit="6" data-label="6" title="Canal 6"></button>
-      <button type="button" class="hotspot hs-num" style="left: 64.50%; top: 70.12%; width: 1.89%; height: 1.37%;" data-digit="7" data-label="7" title="Canal 7"></button>
-      <button type="button" class="hotspot hs-num" style="left: 66.45%; top: 70.12%; width: 1.89%; height: 1.37%;" data-digit="8" data-label="8" title="Canal 8"></button>
-      <button type="button" class="hotspot hs-num" style="left: 68.40%; top: 70.12%; width: 1.89%; height: 1.37%;" data-digit="9" data-label="9" title="Canal 9"></button>
-      <button type="button" class="hotspot hs-num" style="left: 70.48%; top: 70.12%; width: 1.95%; height: 1.37%;" data-digit="0" data-label="0" title="Dígito 0"></button>
+      <button type="button" class="hotspot hs-num" style="left: 62.71%; top: 62.89%; width: 1.92%; height: 1.37%;" data-digit="1" data-label="1" title="Canal 1"></button>
+      <button type="button" class="hotspot hs-num" style="left: 64.88%; top: 62.89%; width: 1.92%; height: 1.37%;" data-digit="2" data-label="2" title="Canal 2"></button>
+      <button type="button" class="hotspot hs-num" style="left: 66.92%; top: 62.89%; width: 1.92%; height: 1.37%;" data-digit="3" data-label="3" title="Canal 3"></button>
+      <button type="button" class="hotspot hs-num" style="left: 68.97%; top: 62.89%; width: 1.92%; height: 1.37%;" data-digit="4" data-label="4" title="Canal 4"></button>
+      <button type="button" class="hotspot hs-num" style="left: 71.01%; top: 62.89%; width: 1.92%; height: 1.37%;" data-digit="5" data-label="5" title="Canal 5"></button>
+      <button type="button" class="hotspot hs-num" style="left: 62.71%; top: 64.45%; width: 1.92%; height: 1.37%;" data-digit="6" data-label="6" title="Canal 6"></button>
+      <button type="button" class="hotspot hs-num" style="left: 64.88%; top: 64.45%; width: 1.92%; height: 1.37%;" data-digit="7" data-label="7" title="Canal 7"></button>
+      <button type="button" class="hotspot hs-num" style="left: 66.92%; top: 64.45%; width: 1.92%; height: 1.37%;" data-digit="8" data-label="8" title="Canal 8"></button>
+      <button type="button" class="hotspot hs-num" style="left: 68.97%; top: 64.45%; width: 1.92%; height: 1.37%;" data-digit="9" data-label="9" title="Canal 9"></button>
+      <button type="button" class="hotspot hs-num" style="left: 71.01%; top: 64.45%; width: 1.92%; height: 1.37%;" data-digit="0" data-label="0" title="Dígito 0"></button>
 
       <button type="button" class="hotspot hs-ch-up" id="btn-ch-up" data-label="CH ▲" title="Próximo Canal (↑)" aria-label="Próximo canal"></button>
       <button type="button" class="hotspot hs-ch-down" id="btn-ch-down" data-label="CH ▼" title="Canal Anterior (↓)" aria-label="Canal anterior"></button>
+
+      <!-- 5 Photorealistic VHS Tape Hotspots in Wooden Cubby -->
+      <button type="button" class="hotspot hs-tape hs-tape-1" data-tape-id="vhs-comerciais" data-label="COMERCIAIS 80/90" title="Inserir fita: Comerciais 80/90" aria-label="Inserir fita Comerciais 80/90"></button>
+      <button type="button" class="hotspot hs-tape hs-tape-2" data-tape-id="vhs-mtv" data-label="CLIPES MTV" title="Inserir fita: Clipes MTV" aria-label="Inserir fita Clipes MTV"></button>
+      <button type="button" class="hotspot hs-tape hs-tape-3" data-tape-id="vhs-vinhetas" data-label="ARQUIVO TV BRASIL" title="Inserir fita: Arquivo TV Brasil" aria-label="Inserir fita Arquivo TV Brasil"></button>
+      <button type="button" class="hotspot hs-tape hs-tape-4" data-tape-id="vhs-politica-br" data-label="POLÍTICA BRASIL" title="Inserir fita: Política Brasil" aria-label="Inserir fita Política Brasil"></button>
+      <button type="button" class="hotspot hs-tape hs-tape-5" data-tape-id="vhs-giro-mundo" data-label="GIRO PELO MUNDO" title="Inserir fita: Giro Pelo Mundo" aria-label="Inserir fita Giro Pelo Mundo"></button>
     </div>
   </main>
 
@@ -244,7 +244,7 @@
           <span><kbd>V</kbd> VCR / TV</span>
           <span><kbd>E</kbd> Fitas VHS</span>
           <span><kbd>M</kbd> Mudo</span>
-          <span><kbd>1</kbd>–<kbd>7</kbd> Canal direto</span>
+          <span><kbd>1</kbd>–<kbd>8</kbd> Canal direto</span>
         </div>
       </div>
     </div>
@@ -293,6 +293,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=1.0.6"></script>
+  <script type="module" src="js/app.js?v=1.0.7"></script>
 </body>
 </html>

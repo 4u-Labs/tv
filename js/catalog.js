@@ -162,6 +162,26 @@ export const TV_CHANNELS = [
       { id: 'l7poldHF6lw', title: 'Posse de Lula - Faixa na Rampa (2023)' },
       { id: 'AYRo5TxjmqE', title: 'Atos de 8 de Janeiro em Brasília - Cobertura (2023)' }
     ]
+  },
+  {
+    number: '08',
+    name: 'GIRO PELO MUNDO',
+    short: 'MUNDO',
+    videos: [
+      { id: 'PZHx4unEvzU', title: 'Queda do Muro de Berlim - Jornal Nacional (1989)' },
+      { id: 'b6Gguu9TsO8', title: 'Libertação de Nelson Mandela - Jornal Nacional (1990)' },
+      { id: 'NNFB-spfUBQ', title: 'Anúncio da Morte de Ayrton Senna - Rede Globo (1994)' },
+      { id: 'c7vsbBJFQ5A', title: 'Jornal Nacional - Morte de Ayrton Senna (02/05/1994)' },
+      { id: 'suE0kDUSQS0', title: 'Brasil Tetracampeão Mundial - Galvão Bueno (1994)' },
+      { id: '2NRclvjBgCM', title: 'Plantão da Globo - Morte da Princesa Diana (1997)' },
+      { id: 'sqavUQto31k', title: 'Plantão 11 de Setembro - Carlos Nascimento (2001)' },
+      { id: 'ni5dZ11a_g4', title: 'Brasil Pentacampeão Mundial - Final Copa 2002' },
+      { id: 'v8B6WQd0jUs', title: 'Memória Globo - Morte do Papa João Paulo II (2005)' },
+      { id: '_l-qswkZomU', title: 'Jornal Nacional - Morte de Michael Jackson (2009)' },
+      { id: 'RZ7MAQ4aBGM', title: 'Plantão da Globo - Morte de Nelson Mandela (2013)' },
+      { id: 'FGh0NHW7AHo', title: 'Plantão da Globo - Morte da Rainha Elizabeth II (2022)' },
+      { id: 'g9-cxHdJG6k', title: 'Plantão da Globo - Morte de Pelé (2022)' }
+    ]
   }
 ];
 
@@ -202,10 +222,10 @@ export const DEFAULT_VHS_TAPES = [
   },
   {
     id: 'vhs-mtv',
-    label: 'ESPECIAL MTV CLIPES',
+    label: 'CLIPES MTV',
     brand: 'TDK T-120',
     code: 'T-120',
-    accent: '#2a6fb8',
+    accent: '#e6b822',
     custom: false,
     videos: [
       { id: 'djV11Xbc914', title: 'a-ha - Take On Me' },
@@ -239,7 +259,7 @@ export const DEFAULT_VHS_TAPES = [
     label: 'ARQUIVO TV BRASIL',
     brand: 'SONY DYNAMICRON',
     code: 'HG-120',
-    accent: '#d49a2a',
+    accent: '#2684d4',
     custom: false,
     videos: [
       { id: 'Z0jO4QIRYyo', title: 'Fantástico - Abertura Clássica Anos 80' },
@@ -267,7 +287,7 @@ export const DEFAULT_VHS_TAPES = [
     label: 'POLÍTICA BRASIL',
     brand: 'MAXELL T-120',
     code: 'T-120',
-    accent: '#2e8b57',
+    accent: '#8055c9',
     custom: false,
     videos: [
       { id: 'jBx-kZ16T5A', title: 'Diretas Já em SP - Jornal Nacional (1984)' },
@@ -284,6 +304,29 @@ export const DEFAULT_VHS_TAPES = [
       { id: 'dQwbg5YfE7I', title: 'Posse de Jair Bolsonaro - Faixa Presidencial (2019)' },
       { id: 'l7poldHF6lw', title: 'Posse de Lula - Faixa na Rampa (2023)' },
       { id: 'AYRo5TxjmqE', title: 'Atos de 8 de Janeiro em Brasília - Cobertura (2023)' }
+    ]
+  },
+  {
+    id: 'vhs-giro-mundo',
+    label: 'GIRO PELO MUNDO',
+    brand: 'FUJI E-180',
+    code: 'E-180',
+    accent: '#1fa65a',
+    custom: false,
+    videos: [
+      { id: 'PZHx4unEvzU', title: 'Queda do Muro de Berlim - Jornal Nacional (1989)' },
+      { id: 'b6Gguu9TsO8', title: 'Libertação de Nelson Mandela - Jornal Nacional (1990)' },
+      { id: 'NNFB-spfUBQ', title: 'Anúncio da Morte de Ayrton Senna - Rede Globo (1994)' },
+      { id: 'c7vsbBJFQ5A', title: 'Jornal Nacional - Morte de Ayrton Senna (02/05/1994)' },
+      { id: 'suE0kDUSQS0', title: 'Brasil Tetracampeão Mundial - Galvão Bueno (1994)' },
+      { id: '2NRclvjBgCM', title: 'Plantão da Globo - Morte da Princesa Diana (1997)' },
+      { id: 'sqavUQto31k', title: 'Plantão 11 de Setembro - Carlos Nascimento (2001)' },
+      { id: 'ni5dZ11a_g4', title: 'Brasil Pentacampeão Mundial - Final Copa 2002' },
+      { id: 'v8B6WQd0jUs', title: 'Memória Globo - Morte do Papa João Paulo II (2005)' },
+      { id: '_l-qswkZomU', title: 'Jornal Nacional - Morte de Michael Jackson (2009)' },
+      { id: 'RZ7MAQ4aBGM', title: 'Plantão da Globo - Morte de Nelson Mandela (2013)' },
+      { id: 'FGh0NHW7AHo', title: 'Plantão da Globo - Morte da Rainha Elizabeth II (2022)' },
+      { id: 'g9-cxHdJG6k', title: 'Plantão da Globo - Morte de Pelé (2022)' }
     ]
   }
 ];

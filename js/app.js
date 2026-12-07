@@ -40,7 +40,7 @@ const I18N = {
     videosCount: 'vídeo(s)',
     errTapeName: 'Digite um nome para a fita VHS.',
     errTapeLinks: 'Cole pelo menos um link ou ID válido do YouTube.',
-    shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Canal</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Espaço</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> Fitas VHS</span><span><kbd>M</kbd> Mudo</span><span><kbd>1</kbd>–<kbd>7</kbd> Canal direto</span>'
+    shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Canal</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Espaço</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> Fitas VHS</span><span><kbd>M</kbd> Mudo</span><span><kbd>1</kbd>–<kbd>8</kbd> Canal direto</span>'
   },
   en: {
     startupHint: 'Press <strong>POWER</strong> on the VCR<span class="desktop-only"> (<kbd>P</kbd>)</span> to turn on',
@@ -76,7 +76,7 @@ const I18N = {
     videosCount: 'video(s)',
     errTapeName: 'Please enter a name for the VHS tape.',
     errTapeLinks: 'Paste at least one valid YouTube link or ID.',
-    shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Channel</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Space</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> VHS Tapes</span><span><kbd>M</kbd> Mute</span><span><kbd>1</kbd>–<kbd>7</kbd> Direct channel</span>'
+    shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Channel</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Space</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> VHS Tapes</span><span><kbd>M</kbd> Mute</span><span><kbd>1</kbd>–<kbd>8</kbd> Direct channel</span>'
   }
 };
 
@@ -128,7 +128,6 @@ const el = {
   indTv: document.getElementById('ind-tv'),
   indSp: document.getElementById('ind-sp'),
   tvLedDigits: document.getElementById('tv-led-digits'),
-  cabinetTapes: document.getElementById('cabinet-tapes'),
   dockMute: document.getElementById('dock-mute'),
   dockVolume: document.getElementById('dock-volume'),
   dockTapes: document.getElementById('dock-tapes'),
@@ -445,7 +444,7 @@ function updateDisplays() {
   el.toggleLive.checked = state.liveSync;
   el.selectCrop.value = state.cropMode;
 
-  renderCabinetTapes();
+  renderTapeHotspots();
   renderSettingsChannels();
   if (!el.vhsModal.classList.contains('hidden')) {
     renderTapeGrid();
@@ -782,28 +781,10 @@ function switchVhsTab(tabName) {
   document.getElementById('tab-record').classList.toggle('active', tabName === 'record');
 }
 
-function renderCabinetTapes() {
-  const tapes = getAllTapes().slice(0, 4);
-  el.cabinetTapes.innerHTML = '';
-  tapes.forEach((tape) => {
-    const isActive = state.powered && state.mode === 'VCR' && state.tapeId === tape.id;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `vhs-cassette${isActive ? ' active' : ''}`;
-    btn.style.setProperty('--tape-accent', tape.accent || '#c93b2b');
-    btn.title = `${tape.label} (${tape.brand})`;
-
-    const code = tape.code || (tape.custom ? 'REC' : 'VHS');
-    btn.innerHTML = `
-      <span class="vhs-brand-stripe">${isActive ? '▶' : 'VHS'}</span>
-      <span class="vhs-paper-label">
-        <span class="vhs-title">${escapeHtml(tape.label)}</span>
-        <span class="vhs-code">${escapeHtml(code)}</span>
-      </span>
-      <span class="vhs-grip" aria-hidden="true"></span>
-    `;
-    btn.addEventListener('click', () => insertTape(tape.id));
-    el.cabinetTapes.appendChild(btn);
+function renderTapeHotspots() {
+  document.querySelectorAll('.hs-tape').forEach((btn) => {
+    const isActive = state.powered && state.mode === 'VCR' && btn.dataset.tapeId === state.tapeId;
+    btn.classList.toggle('active', isActive);
   });
 }
 
@@ -844,7 +825,7 @@ function renderTapeGrid() {
         if (state.tapeId === tape.id) state.tapeId = DEFAULT_VHS_TAPES[0].id;
         saveCustomTapes();
         renderTapeGrid();
-        renderCabinetTapes();
+        renderTapeHotspots();
       });
       actions.appendChild(delBtn);
     }
@@ -920,6 +901,10 @@ function bindEvents() {
 
   document.querySelectorAll('.hs-num').forEach((btn) => {
     btn.addEventListener('click', () => handleDigitInput(btn.dataset.digit));
+  });
+
+  document.querySelectorAll('.hs-tape').forEach((btn) => {
+    btn.addEventListener('click', () => insertTape(btn.dataset.tapeId));
   });
 
   // Floating Dock
