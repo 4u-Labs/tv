@@ -1,8 +1,8 @@
 {
-  "version": "2.1.0",
+  "version": "2.1.1",
   "updatedAt": "2026-12-08",
-  "activeUniqueCount": 234,
-  "reserveUniqueCount": 58,
+  "activeUniqueCount": 255,
+  "reserveUniqueCount": 37,
   "records": [
     {
       "id": "xU9wy5il7iU",
@@ -1005,11 +1005,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1023,11 +1023,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1041,11 +1041,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1059,11 +1059,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1077,11 +1077,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1095,11 +1095,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1239,11 +1239,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1311,11 +1311,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1329,11 +1329,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1347,11 +1347,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1365,11 +1365,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1419,11 +1419,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1491,11 +1491,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1509,11 +1509,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1527,11 +1527,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1545,11 +1545,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1563,11 +1563,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1671,11 +1671,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1779,11 +1779,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1797,11 +1797,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {
@@ -1815,11 +1815,11 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "clipe",
-      "status": "pendente (reserva EN fora da grade ativa)",
+      "status": "aprovado",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
-      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": "Áudio em inglês sem legenda PT verificada — movido para reserva",
+      "evidence": "PLAYING=1, getCurrentTime() t2 > t1; exceção autorizada pelo usuário para videoclipes musicais no idioma original",
+      "rejectionReason": null,
       "replacementId": null
     },
     {

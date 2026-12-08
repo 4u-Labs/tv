@@ -246,3 +246,11 @@ Registro estruturado completo disponível em [docs/curadoria-registro.json](cura
 - **Fita 8 (`HISTÓRIA, POLÍTICA & MUNDO`):** `LMlp7dy1g5M` (Guerra no Golfo 1991 Plantão Globo).
 - **Fita 9 (`CASOS & REPERCUSSÃO`):** `I1wBnsDe7fY` (Caso Isabella Nardoni JN 18/04/2008), `P7Th38wufo0` (Sequestro do ônibus 174, 2000, Jornal da Record).
 - **Fita 10 (`INTERNET & TECNOLOGIA`):** `AJr0No21Ibk` (Início da Internet no Brasil 1996), `AA_A7KeZn24` (TK-85 anos 80), `mWtCyENIezg` (Microcomputadores anos 80).
+
+---
+
+## 5. Adendo `v2.1.1` — Retorno dos Clipes Musicais Internacionais (`2026-12-08`)
+
+- **Exceção autorizada pelo usuário:** videoclipes musicais clássicos dos anos 80 e 90 no idioma original (`lang: "music-en"`) não precisam de legenda em português e retornam à programação ativa.
+- **Clipes restaurados (`21` IDs):** movidos de `vhs-musica.reserveVideos` para `vhs-musica.videos` (`65` clipes ativos), `CH 03` (`MTV ANOS 80`, `36` itens) e `CH 04` (`MTV 90s & ROCK BR`, `27` itens), com correção de década (`"80"` → `"90"`) para os `6` clipes de 1991–1995 (`hTWKbfoikeg`, `6hzrDeceEKc`, `xwtdhWltSIg`, `CxKWTzr-k6s`, `GLvohMXgcBo`, `n6P0SitRwy8`).
+- **Totais atualizados (`v2.1.1`):** **`255` IDs únicos ativos** (`PT`, `pt-sub`, `silent` e `music-en`) e **`37` IDs únicos opcionais em `reserveVideos`** (apenas conteúdos falados em inglês fora da música).

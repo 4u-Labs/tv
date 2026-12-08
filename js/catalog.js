@@ -1,7 +1,7 @@
 /**
- * Verified embeddable YouTube catalog for TV Retrô (v2.1.0).
+ * Verified embeddable YouTube catalog for TV Retrô (v2.1.1).
  * Organized into 10 thematic VHS tapes + 9 independent TV channels.
- * Active editorial programming contains only PT, verified PT-subtitled, or silent items.
+ * Active editorial programming contains PT, verified PT-subtitled, silent, and user-authorized international music clips (music-en).
  */
 
 export const VIDEO_META = {
@@ -394,42 +394,42 @@ export const VIDEO_META = {
     "title": "Cyndi Lauper - Girls Just Want To Have Fun",
     "kind": "clipe",
     "decade": "80",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "sOnqjkJTMaA": {
     "title": "Michael Jackson - Thriller",
     "kind": "clipe",
     "decade": "80",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "lDK9QqIzhwk": {
     "title": "Bon Jovi - Livin' On A Prayer",
     "kind": "clipe",
     "decade": "80",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "1w7OgIMMRc4": {
     "title": "Guns N' Roses - Sweet Child O' Mine",
     "kind": "clipe",
     "decade": "80",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "f4Mc-NYPHaQ": {
     "title": "Queen - I Want To Break Free",
     "kind": "clipe",
     "decade": "80",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "k2C5TjS2sh4": {
     "title": "Roxette - It Must Have Been Love",
     "kind": "clipe",
     "decade": "80",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "aGSKrC7dGcY": {
@@ -485,7 +485,7 @@ export const VIDEO_META = {
     "title": "Queen - Love Of My Life (Rock in Rio 1985)",
     "kind": "clipe",
     "decade": "80",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "LMp7JRcuxXA": {
@@ -513,28 +513,28 @@ export const VIDEO_META = {
     "title": "Madonna - Like A Virgin (1984)",
     "kind": "clipe",
     "decade": "80",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "6p-lDYPR2P8": {
     "title": "Madonna - Material Girl (1985)",
     "kind": "clipe",
     "decade": "80",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "GaJcBJQi7bY": {
     "title": "Prince & The Revolution - Purple Rain (1984)",
     "kind": "clipe",
     "decade": "80",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "qeMFqkcPYcg": {
     "title": "Eurythmics - Sweet Dreams (Are Made Of This) (1983)",
     "kind": "clipe",
     "decade": "80",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "wTP2RUD_cL0": {
@@ -555,7 +555,7 @@ export const VIDEO_META = {
     "title": "David Bowie - Let's Dance (1983)",
     "kind": "clipe",
     "decade": "80",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "MDkU8dYHCwk": {
@@ -582,36 +582,36 @@ export const VIDEO_META = {
   "hTWKbfoikeg": {
     "title": "Nirvana - Smells Like Teen Spirit",
     "kind": "clipe",
-    "decade": "80",
-    "lang": "en-reserve",
+    "decade": "90",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "6hzrDeceEKc": {
     "title": "Oasis - Wonderwall",
     "kind": "clipe",
-    "decade": "80",
-    "lang": "en-reserve",
+    "decade": "90",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "xwtdhWltSIg": {
     "title": "R.E.M. - Losing My Religion",
     "kind": "clipe",
-    "decade": "80",
-    "lang": "en-reserve",
+    "decade": "90",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "CxKWTzr-k6s": {
     "title": "Pearl Jam - Even Flow",
     "kind": "clipe",
-    "decade": "80",
-    "lang": "en-reserve",
+    "decade": "90",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "GLvohMXgcBo": {
     "title": "Red Hot Chili Peppers - Under The Bridge",
     "kind": "clipe",
-    "decade": "80",
-    "lang": "en-reserve",
+    "decade": "90",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "DjPtwYunRq4": {
@@ -652,8 +652,8 @@ export const VIDEO_META = {
   "n6P0SitRwy8": {
     "title": "Nirvana - Heart-Shaped Box",
     "kind": "clipe",
-    "decade": "80",
-    "lang": "en-reserve",
+    "decade": "90",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "tI9kSZgMLsc": {
@@ -695,21 +695,21 @@ export const VIDEO_META = {
     "title": "Metallica - Enter Sandman (1991)",
     "kind": "clipe",
     "decade": "90",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "6Ejga4kJUts": {
     "title": "The Cranberries - Zombie (1994)",
     "kind": "clipe",
     "decade": "90",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "XFkzRNyygfk": {
     "title": "Radiohead - Creep (1992/1993)",
     "kind": "clipe",
     "decade": "90",
-    "lang": "en-reserve",
+    "lang": "music-en",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "vF1Ad3hrdzY": {
@@ -2087,13 +2087,13 @@ export const TV_CHANNELS = [
     number: "03",
     name: "MTV ANOS 80",
     short: "MTV 80s",
-    videos: ["djV11Xbc914", "aGCdLKXNF3w", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "wTP2RUD_cL0", "OMOGaugKpzs", "MDkU8dYHCwk", "47ZKNyqn2RU", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "ITg7bmIsi7s", "3IIeLgFXFGc", "QhoFgl8ov4Y", "tdtmU6WAWvM", "aZfhZ1wVTV0"].map(v)
+    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "ITg7bmIsi7s", "3IIeLgFXFGc", "QhoFgl8ov4Y", "tdtmU6WAWvM", "aZfhZ1wVTV0"].map(v)
   },
   {
     number: "04",
     name: "MTV 90s & ROCK BR",
     short: "MTV 90s",
-    videos: ["qHJ8CIM4jCw", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "kiyvRs7JEAU", "vKMblxgqdaU", "DyO7vCWmTWI", "Rora-tWsEsE"].map(v)
+    videos: ["qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "kiyvRs7JEAU", "vKMblxgqdaU", "DyO7vCWmTWI", "Rora-tWsEsE"].map(v)
   },
   {
     number: "05",
@@ -2145,14 +2145,14 @@ export const DEFAULT_VHS_TAPES = [
     id: "vhs-musica",
     label: "MÚSICA & CLIPES",
     labelEn: "MUSIC & CLIPS",
-    description: "Rock e MPB brasileiros, Rock in Rio 1985, TV musical e clipes legendados em PT.",
-    descriptionEn: "Brazilian rock & MPB, Rock in Rio 1985, TV music shows and PT-subtitled hits.",
+    description: "Clipes internacionais e nacionais dos anos 80 e 90, MPB, Rock in Rio 1985 e TV musical.",
+    descriptionEn: "80s & 90s international and Brazilian music videos, MPB, Rock in Rio 1985 & TV music.",
     brand: "TDK T-120",
     code: "T-120",
     accent: "#e6b822",
     custom: false,
-    videos: ["djV11Xbc914", "aGCdLKXNF3w", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "wTP2RUD_cL0", "OMOGaugKpzs", "MDkU8dYHCwk", "47ZKNyqn2RU", "qHJ8CIM4jCw", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "Rora-tWsEsE", "vKMblxgqdaU", "DyO7vCWmTWI", "tdtmU6WAWvM", "WopxDvNGv8I", "aZfhZ1wVTV0", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "wzXWlWPPHU0", "ITg7bmIsi7s", "3IIeLgFXFGc", "kiyvRs7JEAU", "QhoFgl8ov4Y"].map(v),
-    reserveVideos: ["PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "Rauz5mvzVyo", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "VbD_kBJc_gI", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "n6P0SitRwy8", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk"].map(v)
+    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU", "qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "Rora-tWsEsE", "vKMblxgqdaU", "DyO7vCWmTWI", "tdtmU6WAWvM", "WopxDvNGv8I", "aZfhZ1wVTV0", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "wzXWlWPPHU0", "ITg7bmIsi7s", "3IIeLgFXFGc", "kiyvRs7JEAU", "QhoFgl8ov4Y"].map(v),
+    reserveVideos: [].map(v)
   },
   {
     id: "vhs-humor",

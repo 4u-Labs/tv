@@ -48,17 +48,28 @@ test('catalog enforces maximum 10 official thematic tapes and preserves 9 indepe
       assert.match(v.id, /^[a-zA-Z0-9_-]{11}$/);
       assert.ok(v.title.trim().length > 0);
     }
-    // Active editorial lists must contain ONLY pt, verified pt-sub, or silent (zero music-en / en-reserve)
+    // Active editorial lists allow PT, verified pt-sub, silent, or user-authorized music-en (strictly for kind === 'clipe')
     for (const v of tape.videos) {
-      assert.ok(['pt', 'pt-sub', 'silent'].includes(v.lang), `Non-PT video ${v.id} (${v.lang}) in active tape ${tape.id}`);
+      const allowed = ['pt', 'pt-sub', 'silent'].includes(v.lang) || (v.lang === 'music-en' && v.kind === 'clipe');
+      assert.ok(allowed, `Non-PT non-music video ${v.id} (${v.lang}, ${v.kind}) in active tape ${tape.id}`);
     }
   }
+
+  const musicTape = DEFAULT_VHS_TAPES.find((t) => t.id === 'vhs-musica');
+  assert.equal((musicTape.reserveVideos || []).length, 0);
+  assert.equal(musicTape.videos.length, 65);
+
+  const activeIds = new Set(DEFAULT_VHS_TAPES.flatMap((t) => t.videos.map((v) => v.id)));
+  const reserveIds = new Set(DEFAULT_VHS_TAPES.flatMap((t) => (t.reserveVideos || []).map((v) => v.id)));
+  assert.equal(activeIds.size, 255);
+  assert.equal(reserveIds.size, 37);
 
   for (const ch of TV_CHANNELS) {
     const ids = ch.videos.map((v) => v.id);
     assert.equal(new Set(ids).size, ids.length, `Duplicate video ID inside channel ${ch.number}`);
     for (const v of ch.videos) {
-      assert.ok(['pt', 'pt-sub', 'silent'].includes(v.lang), `Non-PT video ${v.id} (${v.lang}) in active channel ${ch.number}`);
+      const allowed = ['pt', 'pt-sub', 'silent'].includes(v.lang) || (v.lang === 'music-en' && v.kind === 'clipe');
+      assert.ok(allowed, `Non-PT non-music video ${v.id} (${v.lang}, ${v.kind}) in active channel ${ch.number}`);
     }
   }
 });
