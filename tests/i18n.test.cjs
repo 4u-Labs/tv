@@ -23,6 +23,8 @@ test('PT and EN dictionaries have identical keys and non-empty strings', async (
 
   assert.equal(tr('en', 'osdPrevVideoErr', { code: 150 }), 'Error 150 on previous video');
   assert.equal(tr('pt', 'osdPrevVideoErr', { code: 150 }), 'Erro 150 no vídeo anterior');
+  assert.match(I18N.pt.shortcutsHtml, /<kbd>1<\/kbd>–<kbd>9<\/kbd>/);
+  assert.match(I18N.en.shortcutsHtml, /<kbd>1<\/kbd>–<kbd>9<\/kbd>/);
 });
 
 test('app.js uses centralized tr() instead of hardcoded Portuguese handler strings', () => {
@@ -42,10 +44,12 @@ test('app.js uses centralized tr() instead of hardcoded Portuguese handler strin
   }
 });
 
-test('index.html preserves PT | EN selector, all 14 official 4u-Labs links, and PayPal button', () => {
+test('index.html preserves PT | EN selector, 1-9 shortcuts, dynamic year, 14 4u-Labs links, and PayPal', () => {
   const html = fs.readFileSync(path.join(APP_DIR, 'index.html'), 'utf8');
   assert.match(html, /id="lang-pt"/);
   assert.match(html, /id="lang-en"/);
+  assert.match(html, /<kbd>1<\/kbd>–<kbd>9<\/kbd>/);
+  assert.match(html, /id="hub-year"/);
 
   const requiredLinks = [
     'https://4u.ia.br/',

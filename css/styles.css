@@ -1195,6 +1195,14 @@ select:focus-visible {
   filter: brightness(1.1);
 }
 
+.hub-copyright {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 0.72rem;
+  color: rgba(242, 233, 220, 0.55);
+  letter-spacing: 0.04em;
+}
+
 /* =========================================
    COMPACT RETRO REMOTE CONTROL
    ========================================= */

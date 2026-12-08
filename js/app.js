@@ -1,8 +1,8 @@
-import { TV_CHANNELS, DEFAULT_VHS_TAPES, parseYouTubeId } from './catalog.js?v=1.1.3';
-import { soundFX } from './audio.js?v=1.1.3';
-import { I18N, tr } from './i18n.js?v=1.1.3';
-import { createModalManager } from './modal-a11y.js?v=1.1.3';
-import { createPwaInstallController } from './pwa.js?v=1.1.3';
+import { TV_CHANNELS, DEFAULT_VHS_TAPES, parseYouTubeId } from './catalog.js?v=1.2.0';
+import { soundFX } from './audio.js?v=1.2.0';
+import { I18N, tr } from './i18n.js?v=1.2.0';
+import { createModalManager } from './modal-a11y.js?v=1.2.0';
+import { createPwaInstallController } from './pwa.js?v=1.2.0';
 
 const STORAGE_TAPES_KEY = 'retrotv_custom_tapes_v1';
 const STORAGE_PREFS_KEY = 'retrotv_prefs_v1';
@@ -1339,6 +1339,9 @@ applyLanguage();
 syncInstallUi(pwaController.getState());
 updateDisplays();
 initYouTubeAPI();
+
+const hubYearEl = document.getElementById('hub-year');
+if (hubYearEl) hubYearEl.textContent = String(new Date().getFullYear());
 
 if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
   navigator.serviceWorker

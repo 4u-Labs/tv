@@ -154,7 +154,7 @@ export const I18N = {
     optCrop169: 'Original 16:9 (Widescreen)',
     lblChannels: 'Canais de TV Sintonizados',
     lblShortcuts: 'Atalhos de Teclado',
-    shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Canal</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Espaço</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> Fitas VHS</span><span><kbd>M</kbd> Mudo</span><span><kbd>1</kbd>–<kbd>8</kbd> Canal direto</span>',
+    shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Canal</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Espaço</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> Fitas VHS</span><span><kbd>M</kbd> Mudo</span><span><kbd>1</kbd>–<kbd>9</kbd> Canal direto</span>',
     offlineNoticeSettings: '<strong>Offline e YouTube:</strong> A interface e os controles podem funcionar offline pelo cache local do app, mas assistir aos vídeos do YouTube exige conexão com a internet.',
 
     // Install PWA Modal
@@ -353,7 +353,7 @@ export const I18N = {
     optCrop169: 'Original 16:9 (Widescreen)',
     lblChannels: 'Tuned TV Channels',
     lblShortcuts: 'Keyboard Shortcuts',
-    shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Channel</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Space</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> VHS Tapes</span><span><kbd>M</kbd> Mute</span><span><kbd>1</kbd>–<kbd>8</kbd> Direct channel</span>',
+    shortcutsHtml: '<span><kbd>P</kbd> Power</span><span><kbd>↑</kbd>/<kbd>↓</kbd> Channel</span><span><kbd>←</kbd>/<kbd>→</kbd> Volume</span><span><kbd>Space</kbd> Play/Pause</span><span><kbd>V</kbd> VCR / TV</span><span><kbd>E</kbd> VHS Tapes</span><span><kbd>M</kbd> Mute</span><span><kbd>1</kbd>–<kbd>9</kbd> Direct channel</span>',
     offlineNoticeSettings: '<strong>Offline & YouTube:</strong> The app interface and controls can work offline via local cache, but watching YouTube videos requires an internet connection.',
 
     // Install PWA Modal
