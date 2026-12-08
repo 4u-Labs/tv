@@ -57,11 +57,11 @@ test('catalog enforces maximum 10 official thematic tapes and preserves 9 indepe
 
   const musicTape = DEFAULT_VHS_TAPES.find((t) => t.id === 'vhs-musica');
   assert.equal((musicTape.reserveVideos || []).length, 0);
-  assert.equal(musicTape.videos.length, 77);
+  assert.equal(musicTape.videos.length, 87);
 
   const activeIds = new Set(DEFAULT_VHS_TAPES.flatMap((t) => t.videos.map((v) => v.id)));
   const reserveIds = new Set(DEFAULT_VHS_TAPES.flatMap((t) => (t.reserveVideos || []).map((v) => v.id)));
-  assert.equal(activeIds.size, 285);
+  assert.equal(activeIds.size, 387);
   assert.equal(reserveIds.size, 37);
 
   for (const ch of TV_CHANNELS) {
@@ -115,7 +115,7 @@ test('catalog maintains 100% consistent titles and metadata across channels and 
     }
   }
 
-  assert.ok(seen.size >= 322, `Expected >= 322 total VIDEO_META IDs (active + reserve), got ${seen.size}`);
+  assert.ok(seen.size >= 424, `Expected >= 424 total VIDEO_META IDs (active + reserve), got ${seen.size}`);
 });
 
 test('searchCatalogItems supports accent-insensitive search, common typos and decade/kind/reserve filters', async () => {
@@ -142,6 +142,13 @@ test('searchCatalogItems supports accent-insensitive search, common typos and de
   assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'joao gordo').some((h) => h.item.id === '3voTni5vJm4'));
   assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'bolsonaro').some((h) => h.item.id === 'RsgjuLfvk1s'));
   assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'trump').some((h) => h.item.id === 'DL5YUGtQLUo'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'kenedy').some((h) => h.item.id === 'dMRoh_cosjw'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'datena').some((h) => h.item.id === '2ZlFPxjE2HE'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'anderson silva').some((h) => h.item.id === 'G8E-NdeXeUg'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'tyson').some((h) => h.item.id === 'VMfXbFlRlWM'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'apollo 11').some((h) => h.item.id === 'oZTlnZWfyY8'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'cyber truck').some((h) => h.item.id === 'Ylh3jw6F0Zc'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'carro voador').some((h) => h.item.id === 'GzMUUEiocTE'));
 });
 
 test('CH 06 MIX RETRÔ excludes Fita 9 crime reports and never places 3 long interviews consecutively', async () => {

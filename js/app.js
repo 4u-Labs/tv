@@ -1,8 +1,8 @@
-import { TV_CHANNELS, DEFAULT_VHS_TAPES, resolveTapeId, searchCatalogItems, parseYouTubeId } from './catalog.js?v=2.2.0';
-import { soundFX } from './audio.js?v=2.2.0';
-import { I18N, tr } from './i18n.js?v=2.2.0';
-import { createModalManager } from './modal-a11y.js?v=2.2.0';
-import { createPwaInstallController } from './pwa.js?v=2.2.0';
+import { TV_CHANNELS, DEFAULT_VHS_TAPES, resolveTapeId, searchCatalogItems, parseYouTubeId } from './catalog.js?v=2.3.0';
+import { soundFX } from './audio.js?v=2.3.0';
+import { I18N, tr } from './i18n.js?v=2.3.0';
+import { createModalManager } from './modal-a11y.js?v=2.3.0';
+import { createPwaInstallController } from './pwa.js?v=2.3.0';
 
 const STORAGE_TAPES_KEY = 'retrotv_custom_tapes_v1';
 const STORAGE_PREFS_KEY = 'retrotv_prefs_v1';

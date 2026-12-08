@@ -1,5 +1,5 @@
 /**
- * Verified embeddable YouTube catalog for TV Retrô (v2.2.0).
+ * Verified embeddable YouTube catalog for TV Retrô (v2.3.0).
  * Organized into 10 thematic VHS tapes + 9 independent TV channels.
  * Active editorial programming contains PT, verified PT-subtitled, silent, and user-authorized international music clips (music-en).
  */
@@ -2258,6 +2258,720 @@ export const VIDEO_META = {
     "decade": "2000+",
     "lang": "pt",
     "tags": "donald trump atentado pensilvania butler 2024 fantastico g1 eua mundo"
+  },
+  "atxqCSFXKcg": {
+    "title": "Rede Globo — Vinheta de Fim de Ano 'Um Novo Tempo' (1994/1995, reupload)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "globo um novo tempo hoje e um novo dia fim de ano vinheta jingle"
+  },
+  "7sGPOrE-fMk": {
+    "title": "Embratel — Comercial Clássico DDD (anos 80, reupload)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "embratel ddd orelhao telefone comercial anos 80"
+  },
+  "X0wLA-P7C0Q": {
+    "title": "C&A — Sebastian 'Abuse e Use' (1992, reupload)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "c&a sebastian abuse e use comercial anos 90"
+  },
+  "nDUf3FfsGKA": {
+    "title": "Nestlé — Comercial Chocolate Surpresa (1983, reupload)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "chocolate surpresa nestle cartoes animais comercial 1983"
+  },
+  "UvOh7c9TuQ4": {
+    "title": "Estrela — Jogo Genius com Chico Anysio (anos 80, reupload)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "estrela genius brinquedo chico anysio comercial anos 80"
+  },
+  "WQmoV3B3whM": {
+    "title": "Havaianas — 'As Legítimas' com Chico Anysio (1985, reupload)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "havaianas as legitimas chico anysio comercial 1985"
+  },
+  "w661TrhR0j0": {
+    "title": "Cerveja Kaiser — O Baixinho da Kaiser (comercial clássico do avião, reupload)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "baixinho da kaiser jose valien cerveja comercial classico"
+  },
+  "Bh62xO2gRQY": {
+    "title": "Nescau — 'Energia que dá gosto' (Nestlé, 1999, reupload)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "nescau nestle energia que da gosto comercial 1999"
+  },
+  "yx2oanqFnns": {
+    "title": "Grendene — Botinha da Xuxa (1987, reupload)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "grendene botinha sandalia xuxa comercial 1987"
+  },
+  "RvrDGKW31qQ": {
+    "title": "Dolly Guaraná — 'Dollynho, seu amiguinho!' (canal oficial)",
+    "kind": "comercial",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "dolly guarana dollynho seu amiguinho comercial classico"
+  },
+  "3hrzWWY7wKg": {
+    "title": "Trem da Alegria — Uni, Duni, Tê (Os Trapalhões, 1985, reupload)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "trem da alegria uni duni te trapalhoes 1985 musica infancia"
+  },
+  "iyLdoQGBchQ": {
+    "title": "Kaoma — Chorando se Foi / Lambada (Clipe Oficial, 1989)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "kaoma chorando se foi lambada 1989 clipe"
+  },
+  "QUZ_Dnyv2Zs": {
+    "title": "Especial Menudo no Brasil (1985 — TVS e TV Bandeirantes, reupload)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "menudo brasil 1985 especial tvs bandeirantes musica"
+  },
+  "sFNcrCGCMSA": {
+    "title": "Xuxa — Ilariê no Xou da Xuxa (1990, reupload)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "xuxa ilarie xou da xuxa 1990 musica infancia"
+  },
+  "ZENJc6mG6pQ": {
+    "title": "Angélica — Vou de Táxi (Clipe 1988, reupload)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "angelica vou de taxi 1988 clipe anos 80"
+  },
+  "ePjtnSPFWK8": {
+    "title": "Chitãozinho & Xororó — Evidências (Clipe Oficial, 1990)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "chitaozinho xororo evidencias 1990 sertanejo hino"
+  },
+  "xL6ZHzTvm3g": {
+    "title": "Sidney Magal — Sandra Rosa Madalena (TV, arquivo)",
+    "kind": "clipe",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "sidney magal sandra rosa madalena musica tv"
+  },
+  "3IGX7z6OG9g": {
+    "title": "Wando — Fogo e Paixão no Domingão do Faustão (1990, reupload)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "wando fogo e paixao domingao faustao 1990 musica"
+  },
+  "QNJL6nfu__Q": {
+    "title": "Michael Jackson — They Don't Care About Us (Versão Brasil / Pelourinho e Dona Marta, 1996)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "music-en",
+    "tags": "michael jackson they dont care about us brasil pelourinho olodum dona marta 1996"
+  },
+  "JzByVhWju88": {
+    "title": "Jorge Ben Jor — País Tropical (oficial)",
+    "kind": "clipe",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "jorge ben jor pais tropical mpb musica brasileira"
+  },
+  "zotSjxA0r0s": {
+    "title": "Sérgio Mallandro — Porta dos Desesperados no Oradukapeta (tbtSBT oficial)",
+    "kind": "humor",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "sergio mallandro porta dos desesperados oradukapeta sbt glu glu ie ie"
+  },
+  "KXFUq4JJyOs": {
+    "title": "Casseta & Planeta — Especial Organizações Tabajara (canal oficial)",
+    "kind": "humor",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "casseta e planeta organizacoes tabajara seu creysson humor globo"
+  },
+  "p8QoB2W9xnE": {
+    "title": "Programa Silvio Santos — Câmera Escondida clássica: Derrubar Caldo de Cana (SBT oficial)",
+    "kind": "humor",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "camera escondida ivo holanda silvio santos pegadinha sbt humor"
+  },
+  "1o1pds6AujU": {
+    "title": "Chapolin Colorado — Hotéis Limpos que Limpam Até Carteira (1976, dublagem SBT, reupload)",
+    "kind": "humor",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "chapolin colorado chespirito sbt dublado humor classico"
+  },
+  "LTf4yFCzx5I": {
+    "title": "Viva o Gordo — Jô Soares como Zé da Galera ('Bota ponta, Telê!', 1982, reupload)",
+    "kind": "humor",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "jo soares viva o gordo ze da galera bota ponta tele 1982 globo"
+  },
+  "9nPznUBY32M": {
+    "title": "Ronald Golias — Bronco em A Praça É Nossa (Especial 25 Anos, SBT oficial)",
+    "kind": "humor",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "ronald golias bronco a praca e nossa sbt humor"
+  },
+  "vkXr5bRkxsM": {
+    "title": "Tom Cavalcante — Talk do João Canabrava (canal oficial)",
+    "kind": "humor",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "tom cavalcante joao canabrava humor imitacao"
+  },
+  "nZq-x4C84eU": {
+    "title": "Mussum e Zacarias — Melhores momentos em Os Trapalhões (anos 70 e 80, reupload)",
+    "kind": "humor",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mussum zacarias os trapalhoes melhores momentos humor anos 80"
+  },
+  "r9_437wlU3M": {
+    "title": "Pânico na TV — Vesgo e Silvio: Sandálias da Humildade com Luana Piovani (reupload)",
+    "kind": "humor",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "panico na tv vesgo silvio sandalias da humildade luana piovani"
+  },
+  "ze52SPl3fDQ": {
+    "title": "CQC — Top Five da TV Brasileira (TV Bandeirantes, reupload)",
+    "kind": "humor",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "cqc top five band gafes tv brasileira humor"
+  },
+  "_sMXh18xsJE": {
+    "title": "Domingão do Faustão — Churrasqueira Controle Remoto ('Tá pegando fogo, bicho!', 1994, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "faustao churrasqueira controle remoto ta pegando fogo bicho 1994 meme"
+  },
+  "u1Uuubtn79c": {
+    "title": "Silvio Santos cai no Tanque de Água — Topa Tudo por Dinheiro (16/08/1992, canal oficial)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "silvio santos tanque agua topa tudo por dinheiro 1992 sbt"
+  },
+  "QlJAWAOjS4o": {
+    "title": "Especial 30 Anos Domingo Legal — Banheira do Gugu (canal oficial SBT)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "banheira do gugu domingo legal sbt anos 90 auditorio"
+  },
+  "AJJO8n-1W7I": {
+    "title": "Programa do Ratinho — Teste de DNA completo (canal oficial SBT)",
+    "kind": "programa",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "programa do ratinho teste de dna xaropinho sbt auditorio"
+  },
+  "oKD_SGOL-Ys": {
+    "title": "Cassino do Chacrinha — Trecho clássico na TV Globo (1984, reupload)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "chacrinha cassino bacalhau buzina calouros globo 1984"
+  },
+  "f9s58rzQIpM": {
+    "title": "Fofão no Balão Mágico — 'Mundo Novo' (anos 80, reupload)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "fofao balao magico mundo novo infancia anos 80 tv"
+  },
+  "OsBa5cvjSlg": {
+    "title": "Provocações — Entrevista com Clodovil Hernandes (TV Cultura oficial)",
+    "kind": "programa",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "clodovil hernandes provocacoes antonio abujamra tv cultura entrevista"
+  },
+  "Q1nEzJqrVW0": {
+    "title": "Hebe Camargo — Os famosos selinhos no Programa da Hebe (reupload)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "hebe camargo selinho sbt programa da hebe auditorio"
+  },
+  "oaMmhgTToPQ": {
+    "title": "Glub-Glub — Abertura original (TV Cultura, 1991, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "glub glub abertura tv cultura 1991 infancia anos 90"
+  },
+  "ZA3w7BA405M": {
+    "title": "Zebrinha do Fantástico — Loteria Esportiva (1986, reupload)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "zebrinha do fantastico loteria esportiva 1986 globo domingo"
+  },
+  "hfth1z2rHB8": {
+    "title": "Pantanal (1990) — Abertura original da novela (Rede Manchete, reupload)",
+    "kind": "novela",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "pantanal 1990 abertura novela rede manchete"
+  },
+  "MFPZCRaiXjo": {
+    "title": "Tieta (1989) — Abertura clássica da novela (reupload)",
+    "kind": "novela",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tieta 1989 abertura novela luiz caldas globo"
+  },
+  "U5Q72EJ2ke0": {
+    "title": "Senhora do Destino (2004) — Nazaré Tedesco confusa e memes clássicos (TV Globo oficial)",
+    "kind": "novela",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "senhora do destino nazare tedesco confusa meme novela tv globo"
+  },
+  "-SijSYoE7Xk": {
+    "title": "Avenida Brasil (2012) — Abertura original 'Oi, Oi, Oi' (TV Globo oficial)",
+    "kind": "novela",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "avenida brasil carminha nina abertura oi oi oi novela globo"
+  },
+  "eAS0XDyI_M8": {
+    "title": "O Clone (2001) — Abertura original da novela (TV Globo oficial)",
+    "kind": "novela",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "o clone 2001 abertura novela dona jura tv globo"
+  },
+  "ZJ-7ZafN6QM": {
+    "title": "Carrossel (1991) — Abertura original brasileira no SBT (reupload)",
+    "kind": "novela",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "carrossel 1991 abertura novela infantil sbt"
+  },
+  "fZJUKixyeXM": {
+    "title": "Cidade de Deus (2002) — Trailer Oficial (O2 Filmes)",
+    "kind": "trailer",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "cidade de deus 2002 trailer filme cinema brasileiro o2 filmes"
+  },
+  "uZBiNJQxtGw": {
+    "title": "Tropa de Elite (2007) — Trailer Oficial brasileiro (reupload)",
+    "kind": "trailer",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "tropa de elite 2007 capitao nascimento trailer filme cinema brasileiro"
+  },
+  "FkT-LM8JxCs": {
+    "title": "E.T. — O Extraterrestre (1982) — Trailer Oficial Legendado em PT (Universal Pictures)",
+    "kind": "trailer",
+    "decade": "80",
+    "lang": "pt-sub",
+    "tags": "et o extraterrestre 1982 spielberg trailer legendado cinema"
+  },
+  "YC-3Cil8sPg": {
+    "title": "Os Saltimbancos Trapalhões (1981) — História de uma Gata (cinema nacional, reupload)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "os saltimbancos trapalhoes 1981 filme cinema brasileiro"
+  },
+  "G8E-NdeXeUg": {
+    "title": "Anderson Silva — Fratura na perna contra Chris Weidman (Esporte Espetacular, 05/01/2014, reupload)",
+    "kind": "esporte",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "anderson silva perna quebrada fratura ufc 168 weidman mma esporte"
+  },
+  "VMfXbFlRlWM": {
+    "title": "Mike Tyson vs. Buster Douglas (Tóquio, 1990) — A 1ª derrota da carreira de Tyson (PT)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mike tyson buster douglas 1990 primeira derrota boxe zebra historia"
+  },
+  "-CgzM8AMK34": {
+    "title": "Brasil 1 × 7 Alemanha (Copa 2014) — Pós-jogo na Globo com Galvão Bueno (08/07/2014, reupload)",
+    "kind": "esporte",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "brasil 7x1 alemanha copa 2014 galvao bueno globo futebol"
+  },
+  "4qb3Tts4xlo": {
+    "title": "Especial Ayrton Senna — Esporte Espetacular (TV Globo, reupload)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "ayrton senna especial esporte espetacular formula 1 f1 brasil"
+  },
+  "xsuGz43nRH0": {
+    "title": "Vanderlei Cordeiro de Lima e o invasor na Maratona de Atenas (2004, retrospectiva PT)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "vanderlei cordeiro de lima maratona atenas 2004 olimpiadas"
+  },
+  "OeAqY92_HZI": {
+    "title": "Daiane dos Santos — Ouro Mundial na Ginástica ao som de 'Brasileirinho' (2003, reupload)",
+    "kind": "esporte",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "daiane dos santos brasileirinho ginastica ouro mundial 2003"
+  },
+  "a3lXLlBbDks": {
+    "title": "Zinedine Zidane — A cabeçada em Materazzi na Final da Copa de 2006 (PELEJA, PT)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "zidane cabecada materazzi final copa 2006 futebol"
+  },
+  "S8dvxbNxoeo": {
+    "title": "Diego Maradona — 'La Mano de Dios' e o Gol do Século (Copa 1986, PT)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "maradona mao de deus gol do seculo copa 1986 argentina inglaterra"
+  },
+  "G0IGFFwdtpw": {
+    "title": "Maguila × Evander Holyfield (1989) — Luta completa com narração de Luciano do Valle (Esporte na Band)",
+    "kind": "esporte",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "maguila holyfield boxe luta luciano do valle band 1989"
+  },
+  "usWov__lh-4": {
+    "title": "Ronaldinho Gaúcho — Gol de falta contra a Inglaterra (Copa de 2002, reupload)",
+    "kind": "esporte",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "ronaldinho gaucho gol falta inglaterra copa 2002 penta"
+  },
+  "oZTlnZWfyY8": {
+    "title": "Apollo 11 (20/07/1969) — A primeira caminhada humana na Lua (BBC News Brasil)",
+    "kind": "ciencia",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "apollo 11 lua primeira caminhada neil armstrong 1969 espaco nasa"
+  },
+  "mOsNUPti4R0": {
+    "title": "Acidente Radioativo do Césio-137 em Goiânia (1987) — Reportagens históricas (reupload)",
+    "kind": "reportagem",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "cesio 137 goiania 1987 acidente radioativo ciencia reportagem"
+  },
+  "CyfgD-7wzrw": {
+    "title": "Passagem do Cometa Halley (1986) — Memória Band (Band Jornalismo)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "cometa halley 1986 astronomia memoria band"
+  },
+  "HWj5yr2pASQ": {
+    "title": "Repórter Especial: AIDS no Brasil (TV Cultura, anos 90, reupload)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "hiv aids brasil anos 90 tv cultura medicina saude"
+  },
+  "pgRxIJm1wCg": {
+    "title": "1ª Foto Real de um Buraco Negro (2019) — Como os cientistas conseguiram (BBC News Brasil)",
+    "kind": "ciencia",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "buraco negro primeira foto 2019 astronomia ciencia bbc brasil"
+  },
+  "0X57Hg7WX_E": {
+    "title": "Telescópio Espacial James Webb — As primeiras imagens do universo (2022, Ciência Todo Dia)",
+    "kind": "ciencia",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "james webb telescopio espacial primeiras imagens 2022 nasa ciencia"
+  },
+  "D0yhZ0ZhRjo": {
+    "title": "SpaceX Falcon Heavy (2018) — Pouso simultâneo dos foguetes reutilizáveis (PT)",
+    "kind": "ciencia",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "spacex falcon heavy pouso foguete reutilizavel 2018 elon musk"
+  },
+  "Xytey_divG4": {
+    "title": "A História do Instituto Butantan — Vacinas e soros no Brasil (PT)",
+    "kind": "ciencia",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "instituto butantan vital brazil oswaldo cruz vacinas medicina brasil"
+  },
+  "q3TECE2wzCw": {
+    "title": "Acidente do foguete VLS-1 na Base de Alcântara (2003) — Jornal Nacional (reupload)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "base de alcantara vls 1 acidente 2003 programa espacial brasileiro jn"
+  },
+  "QdsTg1xstug": {
+    "title": "Mônica Calazans — A primeira vacinada contra a Covid-19 no Brasil (17/01/2021, CNN Brasil)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "monica calazans primeira vacinada covid 19 brasil 2021 vacina butantan"
+  },
+  "dMRoh_cosjw": {
+    "title": "Assassinato de John F. Kennedy em Dallas (22/11/1963) — Grandes Mistérios da História (History Brasil)",
+    "kind": "retrospectiva",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "john f kennedy jfk assassinato dallas 1963 eua historia"
+  },
+  "2ZlFPxjE2HE": {
+    "title": "Cadeirada de José Luiz Datena em Pablo Marçal no debate da TV Cultura (15/09/2024, Terra Brasil)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "datena cadeirada pablo marcal debate tv cultura 2024 eleicoes sao paulo"
+  },
+  "rJ3rudZ2odA": {
+    "title": "Debate Lula × Collor (1989) — A polêmica edição do Jornal Nacional (reupload)",
+    "kind": "reportagem",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "debate lula collor 1989 edicao jornal nacional globo politica"
+  },
+  "ZF304Nnb8n8": {
+    "title": "Tragédia da Boate Kiss em Santa Maria — Abertura do Jornal Nacional (28/01/2013, reupload)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "boate kiss santa maria 2013 tragedia jornal nacional"
+  },
+  "95qgPa2CcQQ": {
+    "title": "Acidente do Voo TAM 3054 em Congonhas — Jornal Nacional no dia seguinte (18/07/2007, reupload)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "tam 3054 congonhas acidente aereo 2007 jornal nacional"
+  },
+  "xSmjaP1cUAk": {
+    "title": "Rompimento da Barragem de Brumadinho (MG) — Cobertura Jornal Nacional (01/02/2019, reupload)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "brumadinho barragem rompimento 2019 minas gerais jornal nacional"
+  },
+  "X85SrzmlH-c": {
+    "title": "Manifestações de Junho de 2013 — Os protestos que transformaram o Brasil (O TEMPO)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "junho 2013 protestos manifestacoes 20 centavos brasil politica"
+  },
+  "gAl3ZQTDhJc": {
+    "title": "Greve dos Caminhoneiros (maio de 2018) — Cobertura SBT Notícias (25/05/2018)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "greve caminhoneiros 2018 desabastecimento brasil sbt noticias"
+  },
+  "gIlnjRuRfbo": {
+    "title": "Início da Pandemia de Covid-19 — 1ª morte confirmada no Brasil (Jornal Nacional, 17/03/2020, reupload)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "covid 19 pandemia quarentena brasil marco 2020 jornal nacional"
+  },
+  "EYkav3G72Go": {
+    "title": "Praça da Paz Celestial (1989) — O 'Homem dos Tanques' na China (BBC News Brasil)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "praca da paz celestial tiananmen homem dos tanques china 1989 historia"
+  },
+  "9H22TgJZc_4": {
+    "title": "ET de Varginha (1996) — Reportagem clássica do Fantástico (reupload)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "et de varginha 1996 fantastico ufologia minas gerais caso"
+  },
+  "SVpZoNGb4t4": {
+    "title": "Grávida de Taubaté (2012) — Reportagem no Hoje em Dia (reupload)",
+    "kind": "tv",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "gravida de taubate 2012 hoje em dia record farsa caso repercussao"
+  },
+  "MSYuTNJIzYs": {
+    "title": "Caso Eloá Pimentel (2008) — 10 anos depois (Câmera Record oficial)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "caso eloa pimentel 2008 santo andre sequestro camera record"
+  },
+  "QyqeUmi6pPg": {
+    "title": "Caso Daniella Perez (1992) — Cobertura histórica na TV (reupload)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "caso daniella perez 1992 gloria perez novela cobertura tv"
+  },
+  "vXOXeRKqixQ": {
+    "title": "Maníaco do Parque (05/08/1998) — Prisão em Itaqui no Jornal Nacional (reupload)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "maniaco do parque 1998 jornal nacional prisao itaqui"
+  },
+  "uTnD7GkiSQs": {
+    "title": "Caso Tim Lopes (2002) — Cobertura do Jornal Nacional (reupload)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "tim lopes 2002 jornalista globo jornal nacional imprensa"
+  },
+  "URFfB3W2klc": {
+    "title": "Caso PC Farias (1996) — Cobertura televisiva no dia da morte (reupload)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "pc farias 1996 alagoas globo cobertura politica caso"
+  },
+  "JzGSj6IiD-o": {
+    "title": "Caso Evandro e as 'Bruxas de Guaratuba' (1992) — A reviravolta histórica (PT)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "caso evandro guaratuba 1992 parana investigacao podcast"
+  },
+  "JbJr3sVNL8s": {
+    "title": "Caso Lázaro Barbosa (2021) — A caçada de 20 dias na TV (SBT News)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "lazaro barbosa 2021 goias cacada cobertura tv sbt news"
+  },
+  "PR9zHCOe31k": {
+    "title": "10 Anos da Operação Lava Jato — Retrospectiva jornalística (Metrópoles)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "operacao lava jato curitiba 2014 retrospectiva metropoles politica"
+  },
+  "7pvLYHwQFdM": {
+    "title": "Da Internet Discada (Modem 56k) à Fibra — A história da internet no Brasil (PT)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "internet discada modem 56k pulso unico historia brasil"
+  },
+  "0Fjwg6q_cfI": {
+    "title": "A História do Windows — Do Windows 95 e 98 aos dias atuais (TecMundo, PT)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "windows 95 windows 98 bill gates tela azul microsoft tecmundo"
+  },
+  "xQgqudtWJSs": {
+    "title": "Bug do Milênio (Y2K) — Reportagem do Fantástico (26/12/1999, reupload)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "bug do milenio y2k 1999 2000 fantastico computadores"
+  },
+  "IGEl7geEUcc": {
+    "title": "A História do Mega Drive e dos Consoles Clássicos no Brasil (Tectoy, PT)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mega drive master system atari super nintendo tectoy videogame anos 90"
+  },
+  "eA0_dNs_ZMg": {
+    "title": "As Lan Houses dos Anos 2000 e as Jogatinas de Counter-Strike no Brasil (PT)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "lan house anos 2000 counter strike cs tibia ragnarok nostalgia"
+  },
+  "vJDtX51NCoI": {
+    "title": "A Evolução dos Celulares Antigos — Do Tijolão ao Nokia 3310 (PT)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "evolucao celulares antigos tijolao nokia 3310 motorola v3 nostalgia"
+  },
+  "taTmpYQ_3jk": {
+    "title": "Steve Jobs apresenta o 1º iPhone (2007 — Legendado em PT)",
+    "kind": "tv",
+    "decade": "2000+",
+    "lang": "pt-sub",
+    "tags": "steve jobs iphone 2007 apple lancamento smartphone legendado"
+  },
+  "AkrSZ1uGnco": {
+    "title": "Deep Blue × Garry Kasparov (1997) — A história do duelo de xadrez com a IA (PT)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "deep blue kasparov 1997 ibm inteligencia artificial xadrez"
+  },
+  "rMTsdvHZYAA": {
+    "title": "Os Primeiros Memes e Virais do YouTube Brasil (retrospectiva PT)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "primeiros memes youtube brasil virais tapa na pantera para nossa alegria"
+  },
+  "rNHW0IssbzI": {
+    "title": "Por que as Locadoras de VHS e DVD acabaram no Brasil? (retrospectiva PT)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "locadoras vhs dvd blockbuster nostalgia anos 90 pirataria streaming"
+  },
+  "Ylh3jw6F0Zc": {
+    "title": "Tesla Cybertruck (2019) — Vidro 'indestrutível' quebra ao vivo na apresentação de Elon Musk (BBC News Brasil)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "tesla cybertruck vidro quebrando elon musk demonstracao 2019 bbc brasil"
+  },
+  "GzMUUEiocTE": {
+    "title": "Novo Tesla Roadster (out/2026) — Elon Musk apresenta carro capaz de 'voar' e fazer manobras no ar (Jornal da Band)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "tesla roadster carro voador voa elon musk spacex 2026 jornal da band"
   }
 };
 
@@ -2285,31 +2999,31 @@ export const TV_CHANNELS = [
     number: "01",
     name: "COMERCIAIS 80s",
     short: "COM 80s",
-    videos: ["xU9wy5il7iU", "VvSWkpIGzYs", "erlxsT1Ucp8", "ZiFnwyFw3vw", "0YhClMIo0LY", "ZZ7w8RIKt6M", "4RzDteXyaA8", "E-8__DZ6pow", "Gn9bdgUyklw", "Z96cQX-5Y48", "-t2J630DyE4", "foXx_SKLe3k", "HgwXMPxI-BM", "YhzpKfMQzbg", "xehmV7XdmbA", "STM2QhYif7Y", "rbfd7cso91E", "1vPrGev3uz4", "tUYJsnKSptw", "WyNSh1e7vIc", "JHrtKoJKErA", "Q5M63fGbuIk", "ISwJdVBJ_wE", "Q5Rq2fcTkBQ", "iGaWpvvzGvA"].map(v)
+    videos: ["xU9wy5il7iU", "VvSWkpIGzYs", "erlxsT1Ucp8", "ZiFnwyFw3vw", "0YhClMIo0LY", "ZZ7w8RIKt6M", "4RzDteXyaA8", "E-8__DZ6pow", "Gn9bdgUyklw", "Z96cQX-5Y48", "-t2J630DyE4", "foXx_SKLe3k", "HgwXMPxI-BM", "YhzpKfMQzbg", "xehmV7XdmbA", "STM2QhYif7Y", "rbfd7cso91E", "1vPrGev3uz4", "tUYJsnKSptw", "WyNSh1e7vIc", "JHrtKoJKErA", "Q5M63fGbuIk", "ISwJdVBJ_wE", "Q5Rq2fcTkBQ", "iGaWpvvzGvA", "7sGPOrE-fMk", "nDUf3FfsGKA", "UvOh7c9TuQ4", "WQmoV3B3whM", "w661TrhR0j0", "yx2oanqFnns"].map(v)
   },
   {
     number: "02",
     name: "COMERCIAIS 90s",
     short: "COM 90s",
-    videos: ["8xKIPZZSX9s", "iDocol3-GaM", "cUEdhzzyB6Q", "NnLjj2G0hx4", "K3ISt2ziLkI", "9sZl4o7zKrg", "lmX2WY5XNVg", "jAJIdC9YRmk", "hE3RPxhxMtg", "IrLBE55tJvc", "lT-_bpNWg0Q", "uwzGpbOq2Fc", "053BPWEtdIU", "OF6ukeRkhnM", "PEbcnbjQQUg", "sbSbatnF3hU", "tbzi3C6v_1c", "P5Kradn6gS0", "oHMQpDutpvw", "WwgzMnHCkVA", "ZIcaePmRvtU", "YUhVnmZ4qE0", "5Uyadzv2UBA", "B00StChRw1M", "WyVHfEZEoYs", "oIq_l3BQv_s", "lE8HUZhc6zE", "2nO1wekYB2A"].map(v)
+    videos: ["8xKIPZZSX9s", "iDocol3-GaM", "cUEdhzzyB6Q", "NnLjj2G0hx4", "K3ISt2ziLkI", "9sZl4o7zKrg", "lmX2WY5XNVg", "jAJIdC9YRmk", "hE3RPxhxMtg", "IrLBE55tJvc", "lT-_bpNWg0Q", "uwzGpbOq2Fc", "053BPWEtdIU", "OF6ukeRkhnM", "PEbcnbjQQUg", "sbSbatnF3hU", "tbzi3C6v_1c", "P5Kradn6gS0", "oHMQpDutpvw", "WwgzMnHCkVA", "ZIcaePmRvtU", "YUhVnmZ4qE0", "5Uyadzv2UBA", "B00StChRw1M", "WyVHfEZEoYs", "oIq_l3BQv_s", "lE8HUZhc6zE", "2nO1wekYB2A", "atxqCSFXKcg", "X0wLA-P7C0Q", "Bh62xO2gRQY", "RvrDGKW31qQ"].map(v)
   },
   {
     number: "03",
     name: "MTV ANOS 80",
     short: "MTV 80s",
-    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "ITg7bmIsi7s", "3IIeLgFXFGc", "QhoFgl8ov4Y", "tdtmU6WAWvM", "aZfhZ1wVTV0"].map(v)
+    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "ITg7bmIsi7s", "3IIeLgFXFGc", "QhoFgl8ov4Y", "tdtmU6WAWvM", "aZfhZ1wVTV0", "3hrzWWY7wKg", "iyLdoQGBchQ", "QUZ_Dnyv2Zs", "ZENJc6mG6pQ", "xL6ZHzTvm3g", "3IGX7z6OG9g", "JzByVhWju88"].map(v)
   },
   {
     number: "04",
     name: "MTV 90s & ROCK BR",
     short: "MTV 90s",
-    videos: ["qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "kiyvRs7JEAU", "vKMblxgqdaU", "DyO7vCWmTWI", "Rora-tWsEsE", "3voTni5vJm4", "wEYCpfJBE6E", "kgbUt-rkByw", "gh1InVSR_oA", "MqDQGzgO1YI", "rJXRERTeSco", "uP061WtlPsk", "0BOleHflcT4", "iurCtqJfinw", "LMrVMKlmDco", "df3ytUaQJy0", "6aXnl_Lpn3U"].map(v)
+    videos: ["qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "kiyvRs7JEAU", "vKMblxgqdaU", "DyO7vCWmTWI", "Rora-tWsEsE", "3voTni5vJm4", "wEYCpfJBE6E", "kgbUt-rkByw", "gh1InVSR_oA", "MqDQGzgO1YI", "rJXRERTeSco", "uP061WtlPsk", "0BOleHflcT4", "iurCtqJfinw", "LMrVMKlmDco", "df3ytUaQJy0", "6aXnl_Lpn3U", "sFNcrCGCMSA", "ePjtnSPFWK8", "QNJL6nfu__Q"].map(v)
   },
   {
     number: "05",
     name: "ARQUIVO TV BRASIL",
     short: "TV BR",
-    videos: ["Z0jO4QIRYyo", "PzmqkQx-0w8", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "gpPUsXyqh3s", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "pKDzO72xRKU", "bbXPDvR9kNw", "YvE09tDb_Ls", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "MhUYojQfCYA", "jmnFa9lAXHg", "jafojDhGEfM", "8zA7DFpplZY", "GdvrjQ5zLSU", "kEuFIQhJvVA", "bFKZEgM1j90", "fUWyQb7y5DU", "m1Nd6QOPuVE", "KfsmDmN7Hy8", "HJsZhcJHh9E", "tps5LOd009o", "bAt5vWdX0YM", "BOpI1oavSKY", "O6BliZJIb5Q", "m7CGm2qPtBo", "WISxeY0vYI8", "pkknnbkhWj0", "fDlLB98tah4", "8UhZE2-SCrI", "n-TR1vI-Ud0", "nCpfNwChiWU", "8S9NMUF7eCY", "go7T_YKomWs", "EJVNU8GXOmA", "gwanzvIPGpM", "cv1l6sZvA4M"].map(v)
+    videos: ["Z0jO4QIRYyo", "PzmqkQx-0w8", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "gpPUsXyqh3s", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "pKDzO72xRKU", "bbXPDvR9kNw", "YvE09tDb_Ls", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "MhUYojQfCYA", "jmnFa9lAXHg", "jafojDhGEfM", "8zA7DFpplZY", "GdvrjQ5zLSU", "kEuFIQhJvVA", "bFKZEgM1j90", "fUWyQb7y5DU", "m1Nd6QOPuVE", "KfsmDmN7Hy8", "HJsZhcJHh9E", "tps5LOd009o", "bAt5vWdX0YM", "BOpI1oavSKY", "O6BliZJIb5Q", "m7CGm2qPtBo", "WISxeY0vYI8", "pkknnbkhWj0", "fDlLB98tah4", "8UhZE2-SCrI", "n-TR1vI-Ud0", "nCpfNwChiWU", "8S9NMUF7eCY", "go7T_YKomWs", "EJVNU8GXOmA", "gwanzvIPGpM", "cv1l6sZvA4M", "zotSjxA0r0s", "KXFUq4JJyOs", "p8QoB2W9xnE", "1o1pds6AujU", "LTf4yFCzx5I", "9nPznUBY32M", "vkXr5bRkxsM", "nZq-x4C84eU", "r9_437wlU3M", "ze52SPl3fDQ", "_sMXh18xsJE", "u1Uuubtn79c", "QlJAWAOjS4o", "AJJO8n-1W7I", "oKD_SGOL-Ys", "f9s58rzQIpM", "OsBa5cvjSlg", "Q1nEzJqrVW0", "oaMmhgTToPQ", "ZA3w7BA405M"].map(v)
   },
   {
     number: "06",
@@ -2321,19 +3035,19 @@ export const TV_CHANNELS = [
     number: "07",
     name: "POLÍTICA BRASIL",
     short: "POLÍTICA",
-    videos: ["jBx-kZ16T5A", "WFi8eO8ObrI", "ShYYB1ABwbk", "XywPfKnZL4E", "7wiNlnLBNCI", "QoZ5J0P6bNc", "rZbelf6512c", "4CsINDcIeG4", "57rC45Xen8A", "De2NpaBMhwc", "szjVZ1SQ4iI", "HlyD32kPFCY", "Wli6rmU2MK4", "Wxq6WbD8tw4", "L_HbmkdxmvE", "Igg170gb_ZI", "AnztkujyG6Q", "HDM6QGz07pM", "dQwbg5YfE7I", "l7poldHF6lw", "AYRo5TxjmqE", "YVK06yjAAkI", "nHSDx1ZLpxQ", "QGL9uYoCFOo", "QySRA-vYnPU", "OZ1g0G_F9Mo", "0g2xt7LVPjM", "ildN6lyXDNE", "b9E5xUGj8qc", "RsgjuLfvk1s"].map(v)
+    videos: ["jBx-kZ16T5A", "WFi8eO8ObrI", "ShYYB1ABwbk", "XywPfKnZL4E", "7wiNlnLBNCI", "QoZ5J0P6bNc", "rZbelf6512c", "4CsINDcIeG4", "57rC45Xen8A", "De2NpaBMhwc", "szjVZ1SQ4iI", "HlyD32kPFCY", "Wli6rmU2MK4", "Wxq6WbD8tw4", "L_HbmkdxmvE", "Igg170gb_ZI", "AnztkujyG6Q", "HDM6QGz07pM", "dQwbg5YfE7I", "l7poldHF6lw", "AYRo5TxjmqE", "YVK06yjAAkI", "nHSDx1ZLpxQ", "QGL9uYoCFOo", "QySRA-vYnPU", "OZ1g0G_F9Mo", "0g2xt7LVPjM", "ildN6lyXDNE", "b9E5xUGj8qc", "RsgjuLfvk1s", "2ZlFPxjE2HE", "rJ3rudZ2odA", "ZF304Nnb8n8", "95qgPa2CcQQ", "xSmjaP1cUAk", "X85SrzmlH-c", "gAl3ZQTDhJc", "gIlnjRuRfbo"].map(v)
   },
   {
     number: "08",
     name: "GIRO PELO MUNDO",
     short: "MUNDO",
-    videos: ["PZHx4unEvzU", "b6Gguu9TsO8", "NNFB-spfUBQ", "c7vsbBJFQ5A", "suE0kDUSQS0", "2NRclvjBgCM", "sqavUQto31k", "ni5dZ11a_g4", "v8B6WQd0jUs", "_l-qswkZomU", "RZ7MAQ4aBGM", "FGh0NHW7AHo", "g9-cxHdJG6k", "uzJytEuCQ78", "g0-yCZ4NqQg", "O690taLv5Yc", "dwvKE9-4jc8", "4_tiv9v964k", "Z5oIcZGnXps", "nZYKDTenTIE", "iY8ulbAO6pE", "AGNOOz5dzno", "BWqIL4-RJ70", "NVkJA5difuk", "LMlp7dy1g5M", "HIBXtZkc3KA", "2lRTPtpk67g", "DL5YUGtQLUo"].map(v)
+    videos: ["PZHx4unEvzU", "b6Gguu9TsO8", "NNFB-spfUBQ", "c7vsbBJFQ5A", "suE0kDUSQS0", "2NRclvjBgCM", "sqavUQto31k", "ni5dZ11a_g4", "v8B6WQd0jUs", "_l-qswkZomU", "RZ7MAQ4aBGM", "FGh0NHW7AHo", "g9-cxHdJG6k", "uzJytEuCQ78", "g0-yCZ4NqQg", "O690taLv5Yc", "dwvKE9-4jc8", "4_tiv9v964k", "Z5oIcZGnXps", "nZYKDTenTIE", "iY8ulbAO6pE", "AGNOOz5dzno", "BWqIL4-RJ70", "NVkJA5difuk", "LMlp7dy1g5M", "HIBXtZkc3KA", "2lRTPtpk67g", "DL5YUGtQLUo", "G8E-NdeXeUg", "VMfXbFlRlWM", "-CgzM8AMK34", "4qb3Tts4xlo", "xsuGz43nRH0", "OeAqY92_HZI", "a3lXLlBbDks", "S8dvxbNxoeo", "G0IGFFwdtpw", "usWov__lh-4", "oZTlnZWfyY8", "mOsNUPti4R0", "CyfgD-7wzrw", "HWj5yr2pASQ", "pgRxIJm1wCg", "0X57Hg7WX_E", "D0yhZ0ZhRjo", "Xytey_divG4", "q3TECE2wzCw", "QdsTg1xstug", "dMRoh_cosjw", "EYkav3G72Go"].map(v)
   },
   {
     number: "09",
     name: "NOVELAS & CINEMA",
     short: "CINEMA",
-    videos: ["MJ5S5GIESdY", "8Lbj2Ij4yTs", "LIvxtftrlxA", "8Btq9PuwSxc", "ezbkl0oafVg", "D4lmusKvbHc", "fLDR-YYK7jQ", "mPYfd6PCmYY", "IH6_CA_ocqY", "E9pJa7GIR1Y", "kbwG-40uxWg", "VADMqDK9W9k", "Bw1WBruxjDE", "JSWgOhRjJmo", "XPuMu_ENzlg", "StJQRYRSy90", "7noQL2oXpZw"].map(v)
+    videos: ["MJ5S5GIESdY", "8Lbj2Ij4yTs", "LIvxtftrlxA", "8Btq9PuwSxc", "ezbkl0oafVg", "D4lmusKvbHc", "fLDR-YYK7jQ", "mPYfd6PCmYY", "IH6_CA_ocqY", "E9pJa7GIR1Y", "kbwG-40uxWg", "VADMqDK9W9k", "Bw1WBruxjDE", "JSWgOhRjJmo", "XPuMu_ENzlg", "StJQRYRSy90", "7noQL2oXpZw", "hfth1z2rHB8", "MFPZCRaiXjo", "U5Q72EJ2ke0", "-SijSYoE7Xk", "eAS0XDyI_M8", "ZJ-7ZafN6QM", "fZJUKixyeXM", "uZBiNJQxtGw", "FkT-LM8JxCs", "YC-3Cil8sPg"].map(v)
   },
 ];
 
@@ -2348,7 +3062,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "E-180",
     accent: "#c93b2b",
     custom: false,
-    videos: ["xU9wy5il7iU", "VvSWkpIGzYs", "erlxsT1Ucp8", "ZiFnwyFw3vw", "0YhClMIo0LY", "ZZ7w8RIKt6M", "4RzDteXyaA8", "E-8__DZ6pow", "Gn9bdgUyklw", "Z96cQX-5Y48", "-t2J630DyE4", "foXx_SKLe3k", "HgwXMPxI-BM", "YhzpKfMQzbg", "xehmV7XdmbA", "STM2QhYif7Y", "rbfd7cso91E", "1vPrGev3uz4", "tUYJsnKSptw", "WyNSh1e7vIc", "JHrtKoJKErA", "Q5M63fGbuIk", "ISwJdVBJ_wE", "Q5Rq2fcTkBQ", "iGaWpvvzGvA", "8xKIPZZSX9s", "iDocol3-GaM", "cUEdhzzyB6Q", "NnLjj2G0hx4", "K3ISt2ziLkI", "9sZl4o7zKrg", "lmX2WY5XNVg", "jAJIdC9YRmk", "hE3RPxhxMtg", "IrLBE55tJvc", "lT-_bpNWg0Q", "uwzGpbOq2Fc", "053BPWEtdIU", "OF6ukeRkhnM", "PEbcnbjQQUg", "sbSbatnF3hU", "tbzi3C6v_1c", "P5Kradn6gS0", "oHMQpDutpvw", "WwgzMnHCkVA", "ZIcaePmRvtU", "YUhVnmZ4qE0", "5Uyadzv2UBA", "B00StChRw1M", "WyVHfEZEoYs", "oIq_l3BQv_s", "lE8HUZhc6zE", "2nO1wekYB2A"].map(v),
+    videos: ["xU9wy5il7iU", "VvSWkpIGzYs", "erlxsT1Ucp8", "ZiFnwyFw3vw", "0YhClMIo0LY", "ZZ7w8RIKt6M", "4RzDteXyaA8", "E-8__DZ6pow", "Gn9bdgUyklw", "Z96cQX-5Y48", "-t2J630DyE4", "foXx_SKLe3k", "HgwXMPxI-BM", "YhzpKfMQzbg", "xehmV7XdmbA", "STM2QhYif7Y", "rbfd7cso91E", "1vPrGev3uz4", "tUYJsnKSptw", "WyNSh1e7vIc", "JHrtKoJKErA", "Q5M63fGbuIk", "ISwJdVBJ_wE", "Q5Rq2fcTkBQ", "iGaWpvvzGvA", "8xKIPZZSX9s", "iDocol3-GaM", "cUEdhzzyB6Q", "NnLjj2G0hx4", "K3ISt2ziLkI", "9sZl4o7zKrg", "lmX2WY5XNVg", "jAJIdC9YRmk", "hE3RPxhxMtg", "IrLBE55tJvc", "lT-_bpNWg0Q", "uwzGpbOq2Fc", "053BPWEtdIU", "OF6ukeRkhnM", "PEbcnbjQQUg", "sbSbatnF3hU", "tbzi3C6v_1c", "P5Kradn6gS0", "oHMQpDutpvw", "WwgzMnHCkVA", "ZIcaePmRvtU", "YUhVnmZ4qE0", "5Uyadzv2UBA", "B00StChRw1M", "WyVHfEZEoYs", "oIq_l3BQv_s", "lE8HUZhc6zE", "2nO1wekYB2A", "atxqCSFXKcg", "7sGPOrE-fMk", "X0wLA-P7C0Q", "nDUf3FfsGKA", "UvOh7c9TuQ4", "WQmoV3B3whM", "w661TrhR0j0", "Bh62xO2gRQY", "yx2oanqFnns", "RvrDGKW31qQ"].map(v),
     reserveVideos: [].map(v)
   },
   {
@@ -2361,7 +3075,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-120",
     accent: "#e6b822",
     custom: false,
-    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU", "qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "Rora-tWsEsE", "vKMblxgqdaU", "DyO7vCWmTWI", "tdtmU6WAWvM", "WopxDvNGv8I", "aZfhZ1wVTV0", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "wzXWlWPPHU0", "ITg7bmIsi7s", "3IIeLgFXFGc", "kiyvRs7JEAU", "QhoFgl8ov4Y", "3voTni5vJm4", "wEYCpfJBE6E", "kgbUt-rkByw", "gh1InVSR_oA", "MqDQGzgO1YI", "rJXRERTeSco", "uP061WtlPsk", "0BOleHflcT4", "iurCtqJfinw", "LMrVMKlmDco", "df3ytUaQJy0", "6aXnl_Lpn3U"].map(v),
+    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU", "qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "Rora-tWsEsE", "vKMblxgqdaU", "DyO7vCWmTWI", "tdtmU6WAWvM", "WopxDvNGv8I", "aZfhZ1wVTV0", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "wzXWlWPPHU0", "ITg7bmIsi7s", "3IIeLgFXFGc", "kiyvRs7JEAU", "QhoFgl8ov4Y", "3voTni5vJm4", "wEYCpfJBE6E", "kgbUt-rkByw", "gh1InVSR_oA", "MqDQGzgO1YI", "rJXRERTeSco", "uP061WtlPsk", "0BOleHflcT4", "iurCtqJfinw", "LMrVMKlmDco", "df3ytUaQJy0", "6aXnl_Lpn3U", "3hrzWWY7wKg", "iyLdoQGBchQ", "QUZ_Dnyv2Zs", "sFNcrCGCMSA", "ZENJc6mG6pQ", "ePjtnSPFWK8", "xL6ZHzTvm3g", "3IGX7z6OG9g", "QNJL6nfu__Q", "JzByVhWju88"].map(v),
     reserveVideos: [].map(v)
   },
   {
@@ -2374,7 +3088,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "HG-120",
     accent: "#2684d4",
     custom: false,
-    videos: ["N8ejlvWLxzI", "xu7P9MXqV2A", "ywqUVs4Ntao", "1OUHVBhzb54", "vvGZuUjCIvE", "rHLcRS35yvs", "KfsmDmN7Hy8", "HJsZhcJHh9E", "SdIEOvyGfHs", "BOpI1oavSKY", "O6BliZJIb5Q", "m7CGm2qPtBo"].map(v),
+    videos: ["N8ejlvWLxzI", "xu7P9MXqV2A", "ywqUVs4Ntao", "1OUHVBhzb54", "vvGZuUjCIvE", "rHLcRS35yvs", "KfsmDmN7Hy8", "HJsZhcJHh9E", "SdIEOvyGfHs", "BOpI1oavSKY", "O6BliZJIb5Q", "m7CGm2qPtBo", "zotSjxA0r0s", "KXFUq4JJyOs", "p8QoB2W9xnE", "1o1pds6AujU", "LTf4yFCzx5I", "9nPznUBY32M", "vkXr5bRkxsM", "nZq-x4C84eU", "r9_437wlU3M", "ze52SPl3fDQ"].map(v),
     reserveVideos: ["bewXLpN8wxc"].map(v)
   },
   {
@@ -2387,7 +3101,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-120",
     accent: "#8055c9",
     custom: false,
-    videos: ["bAt5vWdX0YM", "TOuiKWKhrzY", "522LAo6dgYI", "bHCIrJRzv0o", "gpPUsXyqh3s", "TrO6VNxLbZI", "ImtAUe9RV4s", "bvEnM4HvIl0", "tps5LOd009o", "wXoIjmei8k8", "LKaoYR8GKjk", "Z0jO4QIRYyo", "PzmqkQx-0w8", "YvE09tDb_Ls", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "jafojDhGEfM", "pKDzO72xRKU", "bbXPDvR9kNw", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "m1Nd6QOPuVE", "eBRf_Eqeo-g", "WISxeY0vYI8", "pkknnbkhWj0", "fDlLB98tah4", "8UhZE2-SCrI", "n-TR1vI-Ud0", "nCpfNwChiWU", "8S9NMUF7eCY", "go7T_YKomWs", "EJVNU8GXOmA", "gwanzvIPGpM", "cv1l6sZvA4M"].map(v),
+    videos: ["bAt5vWdX0YM", "TOuiKWKhrzY", "522LAo6dgYI", "bHCIrJRzv0o", "gpPUsXyqh3s", "TrO6VNxLbZI", "ImtAUe9RV4s", "bvEnM4HvIl0", "tps5LOd009o", "wXoIjmei8k8", "LKaoYR8GKjk", "Z0jO4QIRYyo", "PzmqkQx-0w8", "YvE09tDb_Ls", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "jafojDhGEfM", "pKDzO72xRKU", "bbXPDvR9kNw", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "m1Nd6QOPuVE", "eBRf_Eqeo-g", "WISxeY0vYI8", "pkknnbkhWj0", "fDlLB98tah4", "8UhZE2-SCrI", "n-TR1vI-Ud0", "nCpfNwChiWU", "8S9NMUF7eCY", "go7T_YKomWs", "EJVNU8GXOmA", "gwanzvIPGpM", "cv1l6sZvA4M", "_sMXh18xsJE", "u1Uuubtn79c", "QlJAWAOjS4o", "AJJO8n-1W7I", "oKD_SGOL-Ys", "f9s58rzQIpM", "OsBa5cvjSlg", "Q1nEzJqrVW0", "oaMmhgTToPQ", "ZA3w7BA405M"].map(v),
     reserveVideos: [].map(v)
   },
   {
@@ -2400,7 +3114,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-160",
     accent: "#1fa65a",
     custom: false,
-    videos: ["MJ5S5GIESdY", "8Lbj2Ij4yTs", "LIvxtftrlxA", "8Btq9PuwSxc", "ezbkl0oafVg", "D4lmusKvbHc", "fLDR-YYK7jQ", "mPYfd6PCmYY", "IH6_CA_ocqY", "E9pJa7GIR1Y", "kbwG-40uxWg", "VADMqDK9W9k", "Bw1WBruxjDE", "JSWgOhRjJmo", "XPuMu_ENzlg", "StJQRYRSy90", "7noQL2oXpZw"].map(v),
+    videos: ["MJ5S5GIESdY", "8Lbj2Ij4yTs", "LIvxtftrlxA", "8Btq9PuwSxc", "ezbkl0oafVg", "D4lmusKvbHc", "fLDR-YYK7jQ", "mPYfd6PCmYY", "IH6_CA_ocqY", "E9pJa7GIR1Y", "kbwG-40uxWg", "VADMqDK9W9k", "Bw1WBruxjDE", "JSWgOhRjJmo", "XPuMu_ENzlg", "StJQRYRSy90", "7noQL2oXpZw", "hfth1z2rHB8", "MFPZCRaiXjo", "U5Q72EJ2ke0", "-SijSYoE7Xk", "eAS0XDyI_M8", "ZJ-7ZafN6QM", "fZJUKixyeXM", "uZBiNJQxtGw", "FkT-LM8JxCs", "YC-3Cil8sPg"].map(v),
     reserveVideos: ["nGrW-OR2uDk", "BuBD2s2NmEM", "ez6WQ7IX72U", "g24fYA3pXKI", "wZNInG8kSiA", "D4eJx-0g3Do", "oHY7D7K58BM", "-Hk-LYcavrw", "4qjV0bB2V0Q", "5PSNL1qE6VY", "8r01mk6F_Pk", "AfUgRg4tjSY", "SJp8Csbm5AY"].map(v)
   },
   {
@@ -2413,7 +3127,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "E-180",
     accent: "#e07b24",
     custom: false,
-    videos: ["MhUYojQfCYA", "jmnFa9lAXHg", "bFKZEgM1j90", "fUWyQb7y5DU", "NNFB-spfUBQ", "c7vsbBJFQ5A", "suE0kDUSQS0", "ni5dZ11a_g4", "HIBXtZkc3KA", "2lRTPtpk67g"].map(v),
+    videos: ["MhUYojQfCYA", "jmnFa9lAXHg", "bFKZEgM1j90", "fUWyQb7y5DU", "NNFB-spfUBQ", "c7vsbBJFQ5A", "suE0kDUSQS0", "ni5dZ11a_g4", "HIBXtZkc3KA", "2lRTPtpk67g", "G8E-NdeXeUg", "VMfXbFlRlWM", "-CgzM8AMK34", "4qb3Tts4xlo", "xsuGz43nRH0", "OeAqY92_HZI", "a3lXLlBbDks", "S8dvxbNxoeo", "G0IGFFwdtpw", "usWov__lh-4"].map(v),
     reserveVideos: ["Yi_5xbd5xdE", "VlbC8q4VkL4", "o-urnlaJpOA"].map(v)
   },
   {
@@ -2426,7 +3140,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "E-180",
     accent: "#1ab6c9",
     custom: false,
-    videos: ["8zA7DFpplZY", "GdvrjQ5zLSU", "kEuFIQhJvVA", "AGNOOz5dzno", "uzJytEuCQ78", "g0-yCZ4NqQg", "dwvKE9-4jc8", "O690taLv5Yc", "4_tiv9v964k", "Z5oIcZGnXps", "nZYKDTenTIE", "iY8ulbAO6pE", "BWqIL4-RJ70", "NVkJA5difuk"].map(v),
+    videos: ["8zA7DFpplZY", "GdvrjQ5zLSU", "kEuFIQhJvVA", "AGNOOz5dzno", "uzJytEuCQ78", "g0-yCZ4NqQg", "dwvKE9-4jc8", "O690taLv5Yc", "4_tiv9v964k", "Z5oIcZGnXps", "nZYKDTenTIE", "iY8ulbAO6pE", "BWqIL4-RJ70", "NVkJA5difuk", "oZTlnZWfyY8", "mOsNUPti4R0", "CyfgD-7wzrw", "HWj5yr2pASQ", "pgRxIJm1wCg", "0X57Hg7WX_E", "D0yhZ0ZhRjo", "Xytey_divG4", "q3TECE2wzCw", "QdsTg1xstug"].map(v),
     reserveVideos: ["xW5-CrIAwjs", "EXk6I2F8FIo", "T23-2gVyvws", "-Qry1gYYDCA", "freX6WB8Cag", "lk1UZSObwjs", "nt2kbjjkC1o", "dMKG6OhQfF8", "hgA4HUfpyF4", "-euNiLdcu_I", "2X0Hghl3SYk", "Gr_AF_AB1AU", "XvVOgS9jWn0", "aty-PMtS7Dc", "bVDu_i5GSoU"].map(v)
   },
   {
@@ -2439,7 +3153,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-120",
     accent: "#3a6fd8",
     custom: false,
-    videos: ["jBx-kZ16T5A", "WFi8eO8ObrI", "ShYYB1ABwbk", "XywPfKnZL4E", "7wiNlnLBNCI", "QoZ5J0P6bNc", "rZbelf6512c", "4CsINDcIeG4", "57rC45Xen8A", "De2NpaBMhwc", "szjVZ1SQ4iI", "HlyD32kPFCY", "Wli6rmU2MK4", "Wxq6WbD8tw4", "L_HbmkdxmvE", "Igg170gb_ZI", "AnztkujyG6Q", "HDM6QGz07pM", "dQwbg5YfE7I", "l7poldHF6lw", "AYRo5TxjmqE", "YVK06yjAAkI", "nHSDx1ZLpxQ", "QGL9uYoCFOo", "QySRA-vYnPU", "OZ1g0G_F9Mo", "0g2xt7LVPjM", "ildN6lyXDNE", "b9E5xUGj8qc", "PZHx4unEvzU", "b6Gguu9TsO8", "2NRclvjBgCM", "sqavUQto31k", "v8B6WQd0jUs", "_l-qswkZomU", "RZ7MAQ4aBGM", "FGh0NHW7AHo", "g9-cxHdJG6k", "LMlp7dy1g5M", "RsgjuLfvk1s", "DL5YUGtQLUo"].map(v),
+    videos: ["jBx-kZ16T5A", "WFi8eO8ObrI", "ShYYB1ABwbk", "XywPfKnZL4E", "7wiNlnLBNCI", "QoZ5J0P6bNc", "rZbelf6512c", "4CsINDcIeG4", "57rC45Xen8A", "De2NpaBMhwc", "szjVZ1SQ4iI", "HlyD32kPFCY", "Wli6rmU2MK4", "Wxq6WbD8tw4", "L_HbmkdxmvE", "Igg170gb_ZI", "AnztkujyG6Q", "HDM6QGz07pM", "dQwbg5YfE7I", "l7poldHF6lw", "AYRo5TxjmqE", "YVK06yjAAkI", "nHSDx1ZLpxQ", "QGL9uYoCFOo", "QySRA-vYnPU", "OZ1g0G_F9Mo", "0g2xt7LVPjM", "ildN6lyXDNE", "b9E5xUGj8qc", "PZHx4unEvzU", "b6Gguu9TsO8", "2NRclvjBgCM", "sqavUQto31k", "v8B6WQd0jUs", "_l-qswkZomU", "RZ7MAQ4aBGM", "FGh0NHW7AHo", "g9-cxHdJG6k", "LMlp7dy1g5M", "RsgjuLfvk1s", "DL5YUGtQLUo", "dMRoh_cosjw", "2ZlFPxjE2HE", "rJ3rudZ2odA", "ZF304Nnb8n8", "95qgPa2CcQQ", "xSmjaP1cUAk", "X85SrzmlH-c", "gAl3ZQTDhJc", "gIlnjRuRfbo", "EYkav3G72Go"].map(v),
     reserveVideos: [].map(v)
   },
   {
@@ -2452,7 +3166,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-120",
     accent: "#d13b72",
     custom: false,
-    videos: ["-AxIzuJt6Yo", "aFYQQ4pfYJo", "n-BhbMPXZrY", "sDNGGjUIPcI", "nQP8dfOPtj8", "vGRIuXESqco", "I1wBnsDe7fY", "P7Th38wufo0"].map(v),
+    videos: ["-AxIzuJt6Yo", "aFYQQ4pfYJo", "n-BhbMPXZrY", "sDNGGjUIPcI", "nQP8dfOPtj8", "vGRIuXESqco", "I1wBnsDe7fY", "P7Th38wufo0", "9H22TgJZc_4", "SVpZoNGb4t4", "MSYuTNJIzYs", "QyqeUmi6pPg", "vXOXeRKqixQ", "uTnD7GkiSQs", "URFfB3W2klc", "JzGSj6IiD-o", "JbJr3sVNL8s", "PR9zHCOe31k"].map(v),
     reserveVideos: [].map(v)
   },
   {
@@ -2465,7 +3179,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-120",
     accent: "#8b95a5",
     custom: false,
-    videos: ["0_yLS5mB5-k", "SkX6MKU9gAQ", "OKOhEd7nDdk", "xHC2m3Ii3_M", "P9hitC7Szfo", "ZfDw5l4gvDs", "ZJLHdQ6VqAg", "AJr0No21Ibk", "AA_A7KeZn24", "mWtCyENIezg"].map(v),
+    videos: ["0_yLS5mB5-k", "SkX6MKU9gAQ", "OKOhEd7nDdk", "xHC2m3Ii3_M", "P9hitC7Szfo", "ZfDw5l4gvDs", "ZJLHdQ6VqAg", "AJr0No21Ibk", "AA_A7KeZn24", "mWtCyENIezg", "7pvLYHwQFdM", "0Fjwg6q_cfI", "xQgqudtWJSs", "IGEl7geEUcc", "eA0_dNs_ZMg", "vJDtX51NCoI", "taTmpYQ_3jk", "AkrSZ1uGnco", "rMTsdvHZYAA", "rNHW0IssbzI", "Ylh3jw6F0Zc", "GzMUUEiocTE"].map(v),
     reserveVideos: ["KFSVZlkHHmM", "NGZx5GAUPys", "qoinGjj60Fo", "WXuK6gekU1Y", "g_cXa7_RQrM"].map(v)
   },
 ];
@@ -2476,6 +3190,8 @@ const SEARCH_SYNONYMS = [
   [/\bxacrinha\b/g, 'chacrinha'],
   [/\btrapalhoes\b/g, 'trapalhoes'],
   [/\btamy\b/g, 'thammy'],
+  [/\bkenedy\b/g, 'kennedy'],
+  [/\bcibertruck\b|\bcyber truck\b/g, 'cybertruck'],
   [/\bia\b/g, 'inteligencia artificial']
 ];
 
