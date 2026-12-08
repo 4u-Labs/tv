@@ -56,11 +56,11 @@ test('catalog enforces maximum 10 official thematic tapes and preserves 9 indepe
 
   const musicTape = DEFAULT_VHS_TAPES.find((t) => t.id === 'vhs-musica');
   assert.equal((musicTape.reserveVideos || []).length, 0);
-  assert.equal(musicTape.videos.length, 97);
+  assert.equal(musicTape.videos.length, 98);
 
   const activeIds = new Set(DEFAULT_VHS_TAPES.flatMap((t) => t.videos.map((v) => v.id)));
   const reserveIds = new Set(DEFAULT_VHS_TAPES.flatMap((t) => (t.reserveVideos || []).map((v) => v.id)));
-  assert.equal(activeIds.size, 493);
+  assert.equal(activeIds.size, 500);
   assert.equal(reserveIds.size, 37);
 
   for (const ch of TV_CHANNELS) {
@@ -160,6 +160,11 @@ test('searchCatalogItems supports accent-insensitive search, common typos and de
   assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'macbook air').some((h) => h.item.id === 'Uo9LL0-zTCg'));
   assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'gisele').some((h) => h.item.id === 'cAHc0hPRKAA'));
   assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'prisao de lula').some((h) => h.item.id === 'QVKhQhk0RIY'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'cocktail miele').some((h) => h.item.id === '-lkR_oeE8_A'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'casa dos artistas').some((h) => h.item.id === 'UEcCuG_DfKw'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'marcelo vips').some((h) => h.item.id === 'wfJ3OXwSfDU'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'sempre livre').some((h) => h.item.id === 'j2TvZn_F0-M'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'shoptime').some((h) => h.item.id === 'E9mXAwwcq0k'));
 });
 
 test('CH 06 MIX RETRÔ excludes Fita 9 crime reports and never places 3 long interviews consecutively', async () => {

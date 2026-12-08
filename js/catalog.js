@@ -3714,6 +3714,55 @@ export const VIDEO_META = {
     "decade": "2000+",
     "lang": "pt",
     "tags": "prisao de lula 2018 sao bernardo policia federal lava jato curitiba jornal o globo politica"
+  },
+  "-lkR_oeE8_A": {
+    "title": "Programa Cocktail com Luís Carlos Miele no SBT (1991, #tbtSBT oficial)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "programa cocktail luis carlos miele sbt 1991 auditorio tv nostalgia"
+  },
+  "UEcCuG_DfKw": {
+    "title": "Casa dos Artistas 1 (SBT, 2001) — O início do primeiro reality show do Brasil (arquivo)",
+    "kind": "tv",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "casa dos artistas sbt 2001 silvio santos supla barbara paz alexandre frota reality show"
+  },
+  "wfJ3OXwSfDU": {
+    "title": "Amaury Jr. entrevista o falso dono da Gol no Recifolia — Marcelo Nascimento da Rocha (Marcelo VIPs, arquivo)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "amaury jr falso dono da gol marcelo vips marcelo nascimento da rocha recifolia entrevista caso"
+  },
+  "V6dZrFQSOBs": {
+    "title": "Amaury Jr. reencontra Marcelo VIPs, o falso dono da Gol: 'Era tudo uma brincadeira' (canal oficial Amaury Jr.)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "amaury jr marcelo vips falso dono da gol marcelo nascimento da rocha entrevista caso"
+  },
+  "j2TvZn_F0-M": {
+    "title": "Sempre Livre — Esse Seu Jeito Sexy de Ser (1984, clipe anos 80)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "sempre livre grupo feminino esse seu jeito sexy de ser pop rock nacional anos 80 clipe"
+  },
+  "E9mXAwwcq0k": {
+    "title": "Shoptime com Ciro Bottini — 'Compre! Compre!' (30/09/2000, arquivo TV)",
+    "kind": "comercial",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "shoptime ciro bottini compre televendas comercial nostalgia anos 90 2000"
+  },
+  "_tixyg5RUWE": {
+    "title": "Shoptime — Grill George Foreman Família Estufa Azul (canal oficial Shoptime)",
+    "kind": "comercial",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "shoptime grill george foreman televendas comercial classico nostalgia"
   }
 };
 
@@ -3747,13 +3796,13 @@ export const TV_CHANNELS = [
     number: "02",
     name: "COMERCIAIS 90s",
     short: "COM 90s",
-    videos: ["8xKIPZZSX9s", "iDocol3-GaM", "cUEdhzzyB6Q", "NnLjj2G0hx4", "K3ISt2ziLkI", "9sZl4o7zKrg", "lmX2WY5XNVg", "jAJIdC9YRmk", "hE3RPxhxMtg", "IrLBE55tJvc", "lT-_bpNWg0Q", "uwzGpbOq2Fc", "053BPWEtdIU", "OF6ukeRkhnM", "PEbcnbjQQUg", "sbSbatnF3hU", "tbzi3C6v_1c", "P5Kradn6gS0", "oHMQpDutpvw", "WwgzMnHCkVA", "ZIcaePmRvtU", "YUhVnmZ4qE0", "5Uyadzv2UBA", "B00StChRw1M", "WyVHfEZEoYs", "oIq_l3BQv_s", "lE8HUZhc6zE", "2nO1wekYB2A", "atxqCSFXKcg", "X0wLA-P7C0Q", "Bh62xO2gRQY", "RvrDGKW31qQ", "f9g6VX2xvns", "p6-sq0US-Kk", "0ewKX4Dg-cI", "kc3KDge8O_A", "wXkkbZhZePY"].map(v)
+    videos: ["8xKIPZZSX9s", "iDocol3-GaM", "cUEdhzzyB6Q", "NnLjj2G0hx4", "K3ISt2ziLkI", "9sZl4o7zKrg", "lmX2WY5XNVg", "jAJIdC9YRmk", "hE3RPxhxMtg", "IrLBE55tJvc", "lT-_bpNWg0Q", "uwzGpbOq2Fc", "053BPWEtdIU", "OF6ukeRkhnM", "PEbcnbjQQUg", "sbSbatnF3hU", "tbzi3C6v_1c", "P5Kradn6gS0", "oHMQpDutpvw", "WwgzMnHCkVA", "ZIcaePmRvtU", "YUhVnmZ4qE0", "5Uyadzv2UBA", "B00StChRw1M", "WyVHfEZEoYs", "oIq_l3BQv_s", "lE8HUZhc6zE", "2nO1wekYB2A", "atxqCSFXKcg", "X0wLA-P7C0Q", "Bh62xO2gRQY", "RvrDGKW31qQ", "f9g6VX2xvns", "p6-sq0US-Kk", "0ewKX4Dg-cI", "kc3KDge8O_A", "wXkkbZhZePY", "E9mXAwwcq0k", "_tixyg5RUWE"].map(v)
   },
   {
     number: "03",
     name: "MTV ANOS 80",
     short: "MTV 80s",
-    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "ITg7bmIsi7s", "3IIeLgFXFGc", "QhoFgl8ov4Y", "tdtmU6WAWvM", "aZfhZ1wVTV0", "3hrzWWY7wKg", "iyLdoQGBchQ", "QUZ_Dnyv2Zs", "ZENJc6mG6pQ", "xL6ZHzTvm3g", "3IGX7z6OG9g", "JzByVhWju88", "o5SirywdwaE", "vbhYxhV1YrA", "H8YwK_xEkws", "NgJbNxJ4Vrw", "HVy6fSdOzpw", "lxfZ4RErOuQ", "otu8OAaH9O4", "zCH1zujiwpI", "frdBb9Slu1A"].map(v)
+    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "ITg7bmIsi7s", "3IIeLgFXFGc", "QhoFgl8ov4Y", "tdtmU6WAWvM", "aZfhZ1wVTV0", "3hrzWWY7wKg", "iyLdoQGBchQ", "QUZ_Dnyv2Zs", "ZENJc6mG6pQ", "xL6ZHzTvm3g", "3IGX7z6OG9g", "JzByVhWju88", "o5SirywdwaE", "vbhYxhV1YrA", "H8YwK_xEkws", "NgJbNxJ4Vrw", "HVy6fSdOzpw", "lxfZ4RErOuQ", "otu8OAaH9O4", "zCH1zujiwpI", "frdBb9Slu1A", "j2TvZn_F0-M"].map(v)
   },
   {
     number: "04",
@@ -3765,7 +3814,7 @@ export const TV_CHANNELS = [
     number: "05",
     name: "ARQUIVO TV BRASIL",
     short: "TV BR",
-    videos: ["Z0jO4QIRYyo", "PzmqkQx-0w8", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "gpPUsXyqh3s", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "pKDzO72xRKU", "bbXPDvR9kNw", "YvE09tDb_Ls", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "MhUYojQfCYA", "jmnFa9lAXHg", "jafojDhGEfM", "8zA7DFpplZY", "GdvrjQ5zLSU", "kEuFIQhJvVA", "bFKZEgM1j90", "fUWyQb7y5DU", "m1Nd6QOPuVE", "KfsmDmN7Hy8", "HJsZhcJHh9E", "tps5LOd009o", "bAt5vWdX0YM", "BOpI1oavSKY", "O6BliZJIb5Q", "m7CGm2qPtBo", "WISxeY0vYI8", "pkknnbkhWj0", "fDlLB98tah4", "8UhZE2-SCrI", "n-TR1vI-Ud0", "nCpfNwChiWU", "8S9NMUF7eCY", "go7T_YKomWs", "EJVNU8GXOmA", "gwanzvIPGpM", "cv1l6sZvA4M", "zotSjxA0r0s", "KXFUq4JJyOs", "p8QoB2W9xnE", "1o1pds6AujU", "LTf4yFCzx5I", "9nPznUBY32M", "vkXr5bRkxsM", "nZq-x4C84eU", "r9_437wlU3M", "ze52SPl3fDQ", "_sMXh18xsJE", "u1Uuubtn79c", "QlJAWAOjS4o", "AJJO8n-1W7I", "oKD_SGOL-Ys", "f9s58rzQIpM", "OsBa5cvjSlg", "Q1nEzJqrVW0", "oaMmhgTToPQ", "ZA3w7BA405M", "6n9ESFJTnHs", "mB84jigEb78", "Ewa0D3BNWoY", "lsE_sd78ng0", "Y02p-ux2W_g", "Wd6xm2bvTIU", "L49TxIUl_yI", "9LhLjpsstPY", "Un4r52t-cuk", "PnUm89Cp72k", "U3XNnQW-WI8", "lMDl65Cw5gg", "3vQ3_ILk9to", "bj5dxUppohI", "JrowXWTdNTw", "Hod6umDiJyg", "F0Ofe6A099s", "zmcsahEQJss", "4F5zxsg_IPg", "CiSt8fFsoKM", "Buh5bBtmnPM", "cAHc0hPRKAA"].map(v)
+    videos: ["Z0jO4QIRYyo", "PzmqkQx-0w8", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "gpPUsXyqh3s", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "pKDzO72xRKU", "bbXPDvR9kNw", "YvE09tDb_Ls", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "MhUYojQfCYA", "jmnFa9lAXHg", "jafojDhGEfM", "8zA7DFpplZY", "GdvrjQ5zLSU", "kEuFIQhJvVA", "bFKZEgM1j90", "fUWyQb7y5DU", "m1Nd6QOPuVE", "KfsmDmN7Hy8", "HJsZhcJHh9E", "tps5LOd009o", "bAt5vWdX0YM", "BOpI1oavSKY", "O6BliZJIb5Q", "m7CGm2qPtBo", "WISxeY0vYI8", "pkknnbkhWj0", "fDlLB98tah4", "8UhZE2-SCrI", "n-TR1vI-Ud0", "nCpfNwChiWU", "8S9NMUF7eCY", "go7T_YKomWs", "EJVNU8GXOmA", "gwanzvIPGpM", "cv1l6sZvA4M", "zotSjxA0r0s", "KXFUq4JJyOs", "p8QoB2W9xnE", "1o1pds6AujU", "LTf4yFCzx5I", "9nPznUBY32M", "vkXr5bRkxsM", "nZq-x4C84eU", "r9_437wlU3M", "ze52SPl3fDQ", "_sMXh18xsJE", "u1Uuubtn79c", "QlJAWAOjS4o", "AJJO8n-1W7I", "oKD_SGOL-Ys", "f9s58rzQIpM", "OsBa5cvjSlg", "Q1nEzJqrVW0", "oaMmhgTToPQ", "ZA3w7BA405M", "6n9ESFJTnHs", "mB84jigEb78", "Ewa0D3BNWoY", "lsE_sd78ng0", "Y02p-ux2W_g", "Wd6xm2bvTIU", "L49TxIUl_yI", "9LhLjpsstPY", "Un4r52t-cuk", "PnUm89Cp72k", "U3XNnQW-WI8", "lMDl65Cw5gg", "3vQ3_ILk9to", "bj5dxUppohI", "JrowXWTdNTw", "Hod6umDiJyg", "F0Ofe6A099s", "zmcsahEQJss", "4F5zxsg_IPg", "CiSt8fFsoKM", "Buh5bBtmnPM", "cAHc0hPRKAA", "-lkR_oeE8_A", "UEcCuG_DfKw"].map(v)
   },
   {
     number: "06",
@@ -3804,7 +3853,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "E-180",
     accent: "#c93b2b",
     custom: false,
-    videos: ["xU9wy5il7iU", "VvSWkpIGzYs", "erlxsT1Ucp8", "ZiFnwyFw3vw", "0YhClMIo0LY", "ZZ7w8RIKt6M", "4RzDteXyaA8", "E-8__DZ6pow", "Gn9bdgUyklw", "Z96cQX-5Y48", "-t2J630DyE4", "foXx_SKLe3k", "HgwXMPxI-BM", "YhzpKfMQzbg", "xehmV7XdmbA", "STM2QhYif7Y", "rbfd7cso91E", "1vPrGev3uz4", "tUYJsnKSptw", "WyNSh1e7vIc", "JHrtKoJKErA", "Q5M63fGbuIk", "ISwJdVBJ_wE", "Q5Rq2fcTkBQ", "iGaWpvvzGvA", "8xKIPZZSX9s", "iDocol3-GaM", "cUEdhzzyB6Q", "NnLjj2G0hx4", "K3ISt2ziLkI", "9sZl4o7zKrg", "lmX2WY5XNVg", "jAJIdC9YRmk", "hE3RPxhxMtg", "IrLBE55tJvc", "lT-_bpNWg0Q", "uwzGpbOq2Fc", "053BPWEtdIU", "OF6ukeRkhnM", "PEbcnbjQQUg", "sbSbatnF3hU", "tbzi3C6v_1c", "P5Kradn6gS0", "oHMQpDutpvw", "WwgzMnHCkVA", "ZIcaePmRvtU", "YUhVnmZ4qE0", "5Uyadzv2UBA", "B00StChRw1M", "WyVHfEZEoYs", "oIq_l3BQv_s", "lE8HUZhc6zE", "2nO1wekYB2A", "atxqCSFXKcg", "7sGPOrE-fMk", "X0wLA-P7C0Q", "nDUf3FfsGKA", "UvOh7c9TuQ4", "WQmoV3B3whM", "w661TrhR0j0", "Bh62xO2gRQY", "yx2oanqFnns", "RvrDGKW31qQ", "pY4FCKlQISA", "KGUKYy4r7jY", "f9g6VX2xvns", "p6-sq0US-Kk", "0ewKX4Dg-cI", "_g0hm6TeD0s", "kc3KDge8O_A", "wXkkbZhZePY", "tenHL16e-vk", "ShWHbILNpU4"].map(v),
+    videos: ["xU9wy5il7iU", "VvSWkpIGzYs", "erlxsT1Ucp8", "ZiFnwyFw3vw", "0YhClMIo0LY", "ZZ7w8RIKt6M", "4RzDteXyaA8", "E-8__DZ6pow", "Gn9bdgUyklw", "Z96cQX-5Y48", "-t2J630DyE4", "foXx_SKLe3k", "HgwXMPxI-BM", "YhzpKfMQzbg", "xehmV7XdmbA", "STM2QhYif7Y", "rbfd7cso91E", "1vPrGev3uz4", "tUYJsnKSptw", "WyNSh1e7vIc", "JHrtKoJKErA", "Q5M63fGbuIk", "ISwJdVBJ_wE", "Q5Rq2fcTkBQ", "iGaWpvvzGvA", "8xKIPZZSX9s", "iDocol3-GaM", "cUEdhzzyB6Q", "NnLjj2G0hx4", "K3ISt2ziLkI", "9sZl4o7zKrg", "lmX2WY5XNVg", "jAJIdC9YRmk", "hE3RPxhxMtg", "IrLBE55tJvc", "lT-_bpNWg0Q", "uwzGpbOq2Fc", "053BPWEtdIU", "OF6ukeRkhnM", "PEbcnbjQQUg", "sbSbatnF3hU", "tbzi3C6v_1c", "P5Kradn6gS0", "oHMQpDutpvw", "WwgzMnHCkVA", "ZIcaePmRvtU", "YUhVnmZ4qE0", "5Uyadzv2UBA", "B00StChRw1M", "WyVHfEZEoYs", "oIq_l3BQv_s", "lE8HUZhc6zE", "2nO1wekYB2A", "atxqCSFXKcg", "7sGPOrE-fMk", "X0wLA-P7C0Q", "nDUf3FfsGKA", "UvOh7c9TuQ4", "WQmoV3B3whM", "w661TrhR0j0", "Bh62xO2gRQY", "yx2oanqFnns", "RvrDGKW31qQ", "pY4FCKlQISA", "KGUKYy4r7jY", "f9g6VX2xvns", "p6-sq0US-Kk", "0ewKX4Dg-cI", "_g0hm6TeD0s", "kc3KDge8O_A", "wXkkbZhZePY", "tenHL16e-vk", "ShWHbILNpU4", "E9mXAwwcq0k", "_tixyg5RUWE"].map(v),
     reserveVideos: [].map(v)
   },
   {
@@ -3817,7 +3866,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-120",
     accent: "#e6b822",
     custom: false,
-    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU", "qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "Rora-tWsEsE", "vKMblxgqdaU", "DyO7vCWmTWI", "tdtmU6WAWvM", "WopxDvNGv8I", "aZfhZ1wVTV0", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "wzXWlWPPHU0", "ITg7bmIsi7s", "3IIeLgFXFGc", "kiyvRs7JEAU", "QhoFgl8ov4Y", "3voTni5vJm4", "wEYCpfJBE6E", "kgbUt-rkByw", "gh1InVSR_oA", "MqDQGzgO1YI", "rJXRERTeSco", "uP061WtlPsk", "0BOleHflcT4", "iurCtqJfinw", "LMrVMKlmDco", "df3ytUaQJy0", "6aXnl_Lpn3U", "3hrzWWY7wKg", "iyLdoQGBchQ", "QUZ_Dnyv2Zs", "sFNcrCGCMSA", "ZENJc6mG6pQ", "ePjtnSPFWK8", "xL6ZHzTvm3g", "3IGX7z6OG9g", "QNJL6nfu__Q", "JzByVhWju88", "o5SirywdwaE", "vbhYxhV1YrA", "H8YwK_xEkws", "NgJbNxJ4Vrw", "HVy6fSdOzpw", "lxfZ4RErOuQ", "IbN2a7ixYyo", "otu8OAaH9O4", "zCH1zujiwpI", "frdBb9Slu1A"].map(v),
+    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU", "qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "Rora-tWsEsE", "vKMblxgqdaU", "DyO7vCWmTWI", "tdtmU6WAWvM", "WopxDvNGv8I", "aZfhZ1wVTV0", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "wzXWlWPPHU0", "ITg7bmIsi7s", "3IIeLgFXFGc", "kiyvRs7JEAU", "QhoFgl8ov4Y", "3voTni5vJm4", "wEYCpfJBE6E", "kgbUt-rkByw", "gh1InVSR_oA", "MqDQGzgO1YI", "rJXRERTeSco", "uP061WtlPsk", "0BOleHflcT4", "iurCtqJfinw", "LMrVMKlmDco", "df3ytUaQJy0", "6aXnl_Lpn3U", "3hrzWWY7wKg", "iyLdoQGBchQ", "QUZ_Dnyv2Zs", "sFNcrCGCMSA", "ZENJc6mG6pQ", "ePjtnSPFWK8", "xL6ZHzTvm3g", "3IGX7z6OG9g", "QNJL6nfu__Q", "JzByVhWju88", "o5SirywdwaE", "vbhYxhV1YrA", "H8YwK_xEkws", "NgJbNxJ4Vrw", "HVy6fSdOzpw", "lxfZ4RErOuQ", "IbN2a7ixYyo", "otu8OAaH9O4", "zCH1zujiwpI", "frdBb9Slu1A", "j2TvZn_F0-M"].map(v),
     reserveVideos: [].map(v)
   },
   {
@@ -3843,7 +3892,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-120",
     accent: "#8055c9",
     custom: false,
-    videos: ["bAt5vWdX0YM", "TOuiKWKhrzY", "522LAo6dgYI", "bHCIrJRzv0o", "gpPUsXyqh3s", "TrO6VNxLbZI", "ImtAUe9RV4s", "bvEnM4HvIl0", "tps5LOd009o", "wXoIjmei8k8", "LKaoYR8GKjk", "Z0jO4QIRYyo", "PzmqkQx-0w8", "YvE09tDb_Ls", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "jafojDhGEfM", "pKDzO72xRKU", "bbXPDvR9kNw", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "m1Nd6QOPuVE", "eBRf_Eqeo-g", "WISxeY0vYI8", "pkknnbkhWj0", "fDlLB98tah4", "8UhZE2-SCrI", "n-TR1vI-Ud0", "nCpfNwChiWU", "8S9NMUF7eCY", "go7T_YKomWs", "EJVNU8GXOmA", "gwanzvIPGpM", "cv1l6sZvA4M", "_sMXh18xsJE", "u1Uuubtn79c", "QlJAWAOjS4o", "AJJO8n-1W7I", "oKD_SGOL-Ys", "f9s58rzQIpM", "OsBa5cvjSlg", "Q1nEzJqrVW0", "oaMmhgTToPQ", "ZA3w7BA405M", "U3XNnQW-WI8", "lMDl65Cw5gg", "3vQ3_ILk9to", "bj5dxUppohI", "JrowXWTdNTw", "Hod6umDiJyg", "F0Ofe6A099s", "zmcsahEQJss", "4F5zxsg_IPg", "CiSt8fFsoKM", "Buh5bBtmnPM", "cAHc0hPRKAA"].map(v),
+    videos: ["bAt5vWdX0YM", "TOuiKWKhrzY", "522LAo6dgYI", "bHCIrJRzv0o", "gpPUsXyqh3s", "TrO6VNxLbZI", "ImtAUe9RV4s", "bvEnM4HvIl0", "tps5LOd009o", "wXoIjmei8k8", "LKaoYR8GKjk", "Z0jO4QIRYyo", "PzmqkQx-0w8", "YvE09tDb_Ls", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "jafojDhGEfM", "pKDzO72xRKU", "bbXPDvR9kNw", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "m1Nd6QOPuVE", "eBRf_Eqeo-g", "WISxeY0vYI8", "pkknnbkhWj0", "fDlLB98tah4", "8UhZE2-SCrI", "n-TR1vI-Ud0", "nCpfNwChiWU", "8S9NMUF7eCY", "go7T_YKomWs", "EJVNU8GXOmA", "gwanzvIPGpM", "cv1l6sZvA4M", "_sMXh18xsJE", "u1Uuubtn79c", "QlJAWAOjS4o", "AJJO8n-1W7I", "oKD_SGOL-Ys", "f9s58rzQIpM", "OsBa5cvjSlg", "Q1nEzJqrVW0", "oaMmhgTToPQ", "ZA3w7BA405M", "U3XNnQW-WI8", "lMDl65Cw5gg", "3vQ3_ILk9to", "bj5dxUppohI", "JrowXWTdNTw", "Hod6umDiJyg", "F0Ofe6A099s", "zmcsahEQJss", "4F5zxsg_IPg", "CiSt8fFsoKM", "Buh5bBtmnPM", "cAHc0hPRKAA", "-lkR_oeE8_A", "UEcCuG_DfKw"].map(v),
     reserveVideos: [].map(v)
   },
   {
@@ -3908,7 +3957,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-120",
     accent: "#d13b72",
     custom: false,
-    videos: ["-AxIzuJt6Yo", "aFYQQ4pfYJo", "n-BhbMPXZrY", "sDNGGjUIPcI", "nQP8dfOPtj8", "vGRIuXESqco", "I1wBnsDe7fY", "P7Th38wufo0", "9H22TgJZc_4", "SVpZoNGb4t4", "MSYuTNJIzYs", "QyqeUmi6pPg", "vXOXeRKqixQ", "uTnD7GkiSQs", "URFfB3W2klc", "JzGSj6IiD-o", "JbJr3sVNL8s", "PR9zHCOe31k", "HK4ea52uATU", "gFiEOeP2WYU", "po1xSxRPaQ4", "iOn2ipfbUz4", "Zoj5CmfFF6Y", "JiqmsMJFvdQ", "Ar2GZm4chjY", "-uSjvlzXzeY", "tF4ZF2sbU2g", "R6j-TWx_D4g"].map(v),
+    videos: ["-AxIzuJt6Yo", "aFYQQ4pfYJo", "n-BhbMPXZrY", "sDNGGjUIPcI", "nQP8dfOPtj8", "vGRIuXESqco", "I1wBnsDe7fY", "P7Th38wufo0", "9H22TgJZc_4", "SVpZoNGb4t4", "MSYuTNJIzYs", "QyqeUmi6pPg", "vXOXeRKqixQ", "uTnD7GkiSQs", "URFfB3W2klc", "JzGSj6IiD-o", "JbJr3sVNL8s", "PR9zHCOe31k", "HK4ea52uATU", "gFiEOeP2WYU", "po1xSxRPaQ4", "iOn2ipfbUz4", "Zoj5CmfFF6Y", "JiqmsMJFvdQ", "Ar2GZm4chjY", "-uSjvlzXzeY", "tF4ZF2sbU2g", "R6j-TWx_D4g", "wfJ3OXwSfDU", "V6dZrFQSOBs"].map(v),
     reserveVideos: [].map(v)
   },
   {
