@@ -8,7 +8,7 @@ const APP_SHELL = [
   './index.html',
   './landing.html',
   './css/styles.css?v=2.5.1',
-  './css/landing.css?v=2.5.1',
+  './css/landing.css?v=2.5.2',
   './js/app.js?v=2.5.1',
   './js/i18n.js?v=2.5.1',
   './js/modal-a11y.js?v=2.5.1',
