@@ -1,582 +1,2203 @@
 /**
- * Verified embeddable YouTube catalog for RetroTV 80s/90s.
+ * Verified embeddable YouTube catalog for TV Retrô (v2.0.0).
+ * Organized into 10 thematic VHS tapes + 9 independent TV channels.
  * Every video ID was verified in real embedded YT.Player playback.
  */
 
+export const VIDEO_META = {
+  "xU9wy5il7iU": {
+    "title": "Não esqueça a minha Caloi",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "VvSWkpIGzYs": {
+    "title": "Brinquedos Estrela (Anos 80)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "erlxsT1Ucp8": {
+    "title": "Comercial Chambinho - Chambourcy (Anos 80)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "ZiFnwyFw3vw": {
+    "title": "Poupança Bamerindus - O Tempo Passa, O Tempo Voa",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "0YhClMIo0LY": {
+    "title": "Comercial Caloi - Turma da Mônica (1981)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "ZZ7w8RIKt6M": {
+    "title": "Danoninho - Me dá, me dá (1989)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "4RzDteXyaA8": {
+    "title": "Coca-Cola - É Isso Aí (1987)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "E-8__DZ6pow": {
+    "title": "Bombril - Carlos Moreno (1978)",
+    "kind": "comercial",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "Gn9bdgUyklw": {
+    "title": "Café Seleto - Depois de um sono bom",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "Z96cQX-5Y48": {
+    "title": "DDDrin - Comercial Clássico",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "-t2J630DyE4": {
+    "title": "Guaraná Taí - Propaganda (Anos 80)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "foXx_SKLe3k": {
+    "title": "Cotonetes Johnson & Johnson - Banheira (1978)",
+    "kind": "comercial",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "HgwXMPxI-BM": {
+    "title": "Festival de Comerciais dos Anos 80",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "YhzpKfMQzbg": {
+    "title": "Sadia - \"Tá querendo me enganar, é?\" (1984)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "xehmV7XdmbA": {
+    "title": "Valisère - O Primeiro Sutiã (1987)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "STM2QhYif7Y": {
+    "title": "Mappin - Comercial Clássico (1984)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "rbfd7cso91E": {
+    "title": "Neston - Comercial Globo (1986)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "1vPrGev3uz4": {
+    "title": "Sadia (1989) - Antônio Fagundes, Ana Moser e Regina Duarte",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "tUYJsnKSptw": {
+    "title": "Sadia - Comercial Clássico (Anos 80)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "WyNSh1e7vIc": {
+    "title": "Faber-Castell — Lápis de cor Aquarela (1983, reupload)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "JHrtKoJKErA": {
+    "title": "Duchas Corona — Comercial (1980, Arquivo Nacional)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "Q5M63fGbuIk": {
+    "title": "Tec Toy — Pense Bem (1989, reupload)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "ISwJdVBJ_wE": {
+    "title": "Nestlé Suflair — Comercial (1985, reupload)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "Q5Rq2fcTkBQ": {
+    "title": "Banco Nacional — Comercial de Natal (1987, reupload)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "iGaWpvvzGvA": {
+    "title": "Omo — Comercial Clássico (Anos 80, reupload)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 80"
+  },
+  "8xKIPZZSX9s": {
+    "title": "Parmalat - Mamíferos (1996)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "iDocol3-GaM": {
+    "title": "Guaraná Antarctica - Pipoca com Guaraná (1991)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "cUEdhzzyB6Q": {
+    "title": "Garoto - Compre Baton (1996)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "NnLjj2G0hx4": {
+    "title": "Não é assim uma Brastemp (1991)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "K3ISt2ziLkI": {
+    "title": "Bombril - Carlos Moreno \"Piada Suja\" (1997)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "9sZl4o7zKrg": {
+    "title": "Tio da Sukita (Anos 90)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "lmX2WY5XNVg": {
+    "title": "Banco Nacional - Ayrton Senna (1991)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "jAJIdC9YRmk": {
+    "title": "Brahma - Tartarugas (Anos 90)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "hE3RPxhxMtg": {
+    "title": "Parmalat - Mamíferos Crescidos",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "IrLBE55tJvc": {
+    "title": "Intervalo Comercial - Rede Globo (1992)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "lT-_bpNWg0Q": {
+    "title": "Intervalo Comercial - SBT (1990)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "uwzGpbOq2Fc": {
+    "title": "Intervalos - Rede Manchete (1993)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "053BPWEtdIU": {
+    "title": "Comerciais Antigos - 1989 e 1990",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "OF6ukeRkhnM": {
+    "title": "Comerciais Antigos Anos 70, 80 & 90",
+    "kind": "comercial",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "PEbcnbjQQUg": {
+    "title": "Jingles Antigos de Rádio & TV",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "sbSbatnF3hU": {
+    "title": "Varig - Comercial de Fim de Ano (Anos 90)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "tbzi3C6v_1c": {
+    "title": "Varig - Jingle Clássico (Meninas Cantoras de Petrópolis)",
+    "kind": "comercial",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "P5Kradn6gS0": {
+    "title": "Mappin - Liquidação (1992)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "oHMQpDutpvw": {
+    "title": "Mesbla - Natal (1997)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "WwgzMnHCkVA": {
+    "title": "C&A - Oferta Férias (1993)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "ZIcaePmRvtU": {
+    "title": "Leite Moça - Comercial Clássico (Anos 90)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "YUhVnmZ4qE0": {
+    "title": "Biotônico Fontoura - Angélica (1996)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "5Uyadzv2UBA": {
+    "title": "Guaraná Antarctica — Pizza com Guaraná (1991, reupload)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "B00StChRw1M": {
+    "title": "Gelol — Comercial Clássico (1990, reupload)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "WyVHfEZEoYs": {
+    "title": "Honda — Na Cama com Pijama (1994, reupload)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "oIq_l3BQv_s": {
+    "title": "Casas Bahia — Antonio Casale (1995, reupload)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "lE8HUZhc6zE": {
+    "title": "Banco Itaú — Comercial Clássico (Anos 90, reupload)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "2nO1wekYB2A": {
+    "title": "Mundial — Tesourinha Mickey e Minnie (1992, reupload)",
+    "kind": "comercial",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "comercial propaganda anos 90 jingle"
+  },
+  "djV11Xbc914": {
+    "title": "a-ha - Take On Me",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "aGCdLKXNF3w": {
+    "title": "Tears For Fears - Everybody Wants To Rule The World",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "PIb6AZdTr-A": {
+    "title": "Cyndi Lauper - Girls Just Want To Have Fun",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "sOnqjkJTMaA": {
+    "title": "Michael Jackson - Thriller",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "lDK9QqIzhwk": {
+    "title": "Bon Jovi - Livin' On A Prayer",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "1w7OgIMMRc4": {
+    "title": "Guns N' Roses - Sweet Child O' Mine",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "f4Mc-NYPHaQ": {
+    "title": "Queen - I Want To Break Free",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "k2C5TjS2sh4": {
+    "title": "Roxette - It Must Have Been Love",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "aGSKrC7dGcY": {
+    "title": "Depeche Mode - Enjoy the Silence",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "dQw4w9WgXcQ": {
+    "title": "Rick Astley - Never Gonna Give You Up",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "yPYZpwSpKmA": {
+    "title": "Rick Astley - Together Forever",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "C2xel6q0yao": {
+    "title": "Rick Astley - Cry for Help",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "dudY4xABKcQ": {
+    "title": "RPM - Olhar 43 (Mixto Quente)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "2hEYNRn7rRo": {
+    "title": "Os Paralamas do Sucesso - Meu Erro",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "OUs-0m4pTAI": {
+    "title": "Engenheiros do Hawaii - Infinita Highway",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "Rauz5mvzVyo": {
+    "title": "Queen - Love Of My Life (Rock in Rio 1985)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "LMp7JRcuxXA": {
+    "title": "Os Paralamas do Sucesso - Óculos (Rock in Rio 1985)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "2khOoaB5gUo": {
+    "title": "Barão Vermelho - Pro Dia Nascer Feliz (Rock in Rio 1985)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "8ba97Hi0yUc": {
+    "title": "Rita Lee - Rock in Rio (1985)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "s__rX_WL100": {
+    "title": "Madonna - Like A Virgin (1984)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "6p-lDYPR2P8": {
+    "title": "Madonna - Material Girl (1985)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "GaJcBJQi7bY": {
+    "title": "Prince & The Revolution - Purple Rain (1984)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "qeMFqkcPYcg": {
+    "title": "Eurythmics - Sweet Dreams (Are Made Of This) (1983)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "wTP2RUD_cL0": {
+    "title": "Dire Straits - Money For Nothing (1985)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "OMOGaugKpzs": {
+    "title": "The Police - Every Breath You Take (1983)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "VbD_kBJc_gI": {
+    "title": "David Bowie - Let's Dance (1983)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "MDkU8dYHCwk": {
+    "title": "Lulu Santos - Tempos Modernos (1982, reupload)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "47ZKNyqn2RU": {
+    "title": "Cazuza - Exagerado (1985, Vídeo Oficial)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 80 rock"
+  },
+  "qHJ8CIM4jCw": {
+    "title": "Legião Urbana - Tempo Perdido",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "hTWKbfoikeg": {
+    "title": "Nirvana - Smells Like Teen Spirit",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "6hzrDeceEKc": {
+    "title": "Oasis - Wonderwall",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "xwtdhWltSIg": {
+    "title": "R.E.M. - Losing My Religion",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "CxKWTzr-k6s": {
+    "title": "Pearl Jam - Even Flow",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "GLvohMXgcBo": {
+    "title": "Red Hot Chili Peppers - Under The Bridge",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "DjPtwYunRq4": {
+    "title": "Skank - Garota Nacional",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "FkXWfreN2QA": {
+    "title": "Raimundos - Mulher de Fases",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "cvznde5nc_s": {
+    "title": "Titãs - Epitáfio",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "HzbOhR_b0XM": {
+    "title": "Charlie Brown Jr. - Zóio de Lula",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "nU1XBt54DLM": {
+    "title": "Cássia Eller - Malandragem",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "n6P0SitRwy8": {
+    "title": "Nirvana - Heart-Shaped Box",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "iB_fwzOE4_Q": {
+    "title": "Legião Urbana - Tempo Perdido (Clipe 1986 HQ)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "tI9kSZgMLsc": {
+    "title": "Legião Urbana - Tempo Perdido (Ao Vivo)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "QdAzG8d6hjI": {
+    "title": "Astrid Fontenelle abrindo a MTV Brasil (20/10/1990)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "B2-kmXOeiNw": {
+    "title": "Reportagens: Michael Jackson no Brasil (1996, arquivo)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "l4KK7ec16XA": {
+    "title": "Rock in Rio 1985 - Reportagem de Paulo Sisinno",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "Z6giPh_qD9k": {
+    "title": "Sala de Som - Reportagem Rock in Rio (1985)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "ftPdUVeAp-c": {
+    "title": "O primeiro Rock in Rio (1985) - Histórias do Acervo O Globo (retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "CD-E-LDc384": {
+    "title": "Metallica - Enter Sandman (1991)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "6Ejga4kJUts": {
+    "title": "The Cranberries - Zombie (1994)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "XFkzRNyygfk": {
+    "title": "Radiohead - Creep (1992/1993)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "music-en",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "vF1Ad3hrdzY": {
+    "title": "O Rappa - Minha Alma (A Paz Que Eu Não Quero) (1999)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "2AcgAJZ5MvA": {
+    "title": "Cidade Negra - Onde Você Mora (1994, reupload)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "UVab41Zn7Yc": {
+    "title": "Chico Science & Nação Zumbi - A Cidade (1994, reupload)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mtv musica clipe anos 90 rock br"
+  },
+  "Z0jO4QIRYyo": {
+    "title": "Fantástico - Abertura Clássica Anos 80",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "PzmqkQx-0w8": {
+    "title": "TV Colosso - Abertura Original (1993)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "Vrf4mdnOi10": {
+    "title": "Castelo Rá-Tim-Bum - Abertura",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "T2_KNPT-TNg": {
+    "title": "Mundo da Lua — Abertura, TV Cultura (1991, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "wZER3S_cd8Q": {
+    "title": "Rá-Tim-Bum — Abertura, TV Cultura (1990, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "obYU3ZMpNhg": {
+    "title": "Xou da Xuxa - Abertura Clássica",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "gpPUsXyqh3s": {
+    "title": "Roda Viva — Ayrton Senna (1986, TV Cultura)",
+    "kind": "programa",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "f-hXS8tOfQc": {
+    "title": "Vinhetas Rede Globo 1990–1999",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "nhFvNXub8eM": {
+    "title": "Vinhetas Rede Manchete (1983–1999)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "wIJ6McvHGVg": {
+    "title": "Vídeo Show - Abertura (1990–1996)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "GTgp5m6Y3ps": {
+    "title": "Abertura Globo Repórter Anos 80 e 90",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "pKDzO72xRKU": {
+    "title": "Vinheta Sessão da Tarde (1999)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "bbXPDvR9kNw": {
+    "title": "Cronologia de Vinhetas da Tela Quente",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "YvE09tDb_Ls": {
+    "title": "Roda Viva Retrô — Hebe Camargo (1987, TV Cultura)",
+    "kind": "programa",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "o8ogvGP2-QI": {
+    "title": "Jornal Nacional - Escalada (1989)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "7DYomde2YEc": {
+    "title": "Vinheta Plantão da Globo",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "hGj29N6CP1M": {
+    "title": "Vinheta TV Record - Anos 80",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "QETexLdMYQk": {
+    "title": "Vinhetas Clássicas da TV",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "bbiBbm57u50": {
+    "title": "Vinhetas Jovem Pan 2 Clássicas",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "MhUYojQfCYA": {
+    "title": "Gustavo Kuerten campeão de Roland-Garros (1997)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "jmnFa9lAXHg": {
+    "title": "\"O Guga\" - Vitória em Roland-Garros 1997 (retrospectiva oficial)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "jafojDhGEfM": {
+    "title": "Roda Viva — Dercy Gonçalves (06/04/1987, TV Cultura)",
+    "kind": "programa",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "8zA7DFpplZY": {
+    "title": "Fertilização in vitro: 45 anos — Louise Brown (1978) e Brasil (1984) (retrospectiva SBT Brasil)",
+    "kind": "retrospectiva",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "GdvrjQ5zLSU": {
+    "title": "Anna Paula Caldeira (1984): 1º bebê de proveta do Brasil — São José dos Pinhais (retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "tGACrYf63w8": {
+    "title": "Técnica do bebê de proveta completa 40 anos — Band Jornalismo (retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "kEuFIQhJvVA": {
+    "title": "1º transplante de coração no Brasil (1968, Dr. Zerbini) — 50 anos REDEVIDA (retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "bFKZEgM1j90": {
+    "title": "Oscar Schmidt (46 pts) — Brasil x EUA, Final Pan-Americano de Basquete (1987)",
+    "kind": "esporte",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "fUWyQb7y5DU": {
+    "title": "Vôlei Masculino: Brasil x Holanda — Final Ouro em Barcelona (1992)",
+    "kind": "esporte",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "m1Nd6QOPuVE": {
+    "title": "Estreia da MTV Brasil na TV (1990)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "tv brasil abertura vinheta arquivo"
+  },
+  "jBx-kZ16T5A": {
+    "title": "Diretas Já em SP - Jornal Nacional (1984)",
+    "kind": "reportagem",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "WFi8eO8ObrI": {
+    "title": "Morte de Tancredo Neves - Fantástico (1985)",
+    "kind": "reportagem",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "ShYYB1ABwbk": {
+    "title": "A agonia de Tancredo Neves - Jornal Nacional (1985)",
+    "kind": "reportagem",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "XywPfKnZL4E": {
+    "title": "Promulgação da Constituição de 1988 - TV Senado",
+    "kind": "reportagem",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "7wiNlnLBNCI": {
+    "title": "Discurso de Ulysses Guimarães na Assinatura da Constituição (1988)",
+    "kind": "reportagem",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "QoZ5J0P6bNc": {
+    "title": "\"Ódio e Nojo à Ditadura\" - Ulysses Guimarães na Constituinte (1988)",
+    "kind": "reportagem",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "rZbelf6512c": {
+    "title": "Plano Cruzado e os Fiscais do Sarney - Jornal Nacional (1986)",
+    "kind": "reportagem",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "4CsINDcIeG4": {
+    "title": "Debate Presidencial na Band - 1º Turno (17/07/1989)",
+    "kind": "reportagem",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "57rC45Xen8A": {
+    "title": "Posse de Fernando Collor - Globo (1990)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "De2NpaBMhwc": {
+    "title": "Anúncio do Plano Collor - Jornal Nacional (1990)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "szjVZ1SQ4iI": {
+    "title": "Impeachment de Collor - Jornal Nacional Especial (1992)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "HlyD32kPFCY": {
+    "title": "Plantão Globo - Desaparecimento de Ulysses Guimarães (12/10/1992)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "Wli6rmU2MK4": {
+    "title": "Plebiscito de 1993 - Forma e Sistema de Governo",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "Wxq6WbD8tw4": {
+    "title": "Lançamento do Plano Real - TV Globo (1994)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "L_HbmkdxmvE": {
+    "title": "Posse de Fernando Henrique Cardoso (1995)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "Igg170gb_ZI": {
+    "title": "Posse de Lula - Jornal Nacional (2003)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "AnztkujyG6Q": {
+    "title": "Posse de Dilma Rousseff - Jornal Nacional (2011)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "HDM6QGz07pM": {
+    "title": "Impeachment de Dilma Rousseff - Jornal Nacional (2016)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "dQwbg5YfE7I": {
+    "title": "Posse de Jair Bolsonaro - Faixa Presidencial (2019)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "l7poldHF6lw": {
+    "title": "Posse de Lula - Faixa na Rampa (2023)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "AYRo5TxjmqE": {
+    "title": "Atos de 8 de Janeiro em Brasília - Cobertura (2023)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "YVK06yjAAkI": {
+    "title": "Diretas Já: O Grito das Ruas - TV Senado (retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "nHSDx1ZLpxQ": {
+    "title": "Ditadura Militar, Diretas Já e a Constituinte de 1988 - Câmara dos Deputados (retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "QGL9uYoCFOo": {
+    "title": "Roda Viva — Ulysses Guimarães sobre o sistema eleitoral (1989, TV Cultura)",
+    "kind": "reportagem",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "QySRA-vYnPU": {
+    "title": "Lei da Anistia (1979) — Sessão no Congresso Nacional (Senado Federal, retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "OZ1g0G_F9Mo": {
+    "title": "Plano Real: 25 anos — Capítulo 1 (Câmara dos Deputados, retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "0g2xt7LVPjM": {
+    "title": "Roda Viva Retrô — Paulo Brossard (1986, TV Cultura)",
+    "kind": "reportagem",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "ildN6lyXDNE": {
+    "title": "Discurso de Ailton Krenak na Assembleia Nacional Constituinte (1987, reupload)",
+    "kind": "reportagem",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "b9E5xUGj8qc": {
+    "title": "Senado 200 anos: Processos de Impeachment na história (TV Senado, retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "politica brasil historia constituicao diretas"
+  },
+  "PZHx4unEvzU": {
+    "title": "Queda do Muro de Berlim - Jornal Nacional (1989)",
+    "kind": "reportagem",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "b6Gguu9TsO8": {
+    "title": "Libertação de Nelson Mandela - Jornal Nacional (1990)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "NNFB-spfUBQ": {
+    "title": "Anúncio da Morte de Ayrton Senna - Rede Globo (1994)",
+    "kind": "esporte",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "c7vsbBJFQ5A": {
+    "title": "Jornal Nacional - Morte de Ayrton Senna (02/05/1994)",
+    "kind": "esporte",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "suE0kDUSQS0": {
+    "title": "Brasil Tetracampeão Mundial - Galvão Bueno (1994)",
+    "kind": "esporte",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "2NRclvjBgCM": {
+    "title": "Plantão da Globo - Morte da Princesa Diana (1997)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "sqavUQto31k": {
+    "title": "Plantão 11 de Setembro - Carlos Nascimento (2001)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "ni5dZ11a_g4": {
+    "title": "Brasil Pentacampeão Mundial - Final Copa 2002",
+    "kind": "esporte",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "v8B6WQd0jUs": {
+    "title": "Memória Globo - Morte do Papa João Paulo II (2005)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "_l-qswkZomU": {
+    "title": "Jornal Nacional - Morte de Michael Jackson (2009)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "RZ7MAQ4aBGM": {
+    "title": "Plantão da Globo - Morte de Nelson Mandela (2013)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "FGh0NHW7AHo": {
+    "title": "Plantão da Globo - Morte da Rainha Elizabeth II (2022)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "g9-cxHdJG6k": {
+    "title": "Plantão da Globo - Morte de Pelé (2022)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "xW5-CrIAwjs": {
+    "title": "Louise Brown (1978), 1º bebê de proveta do mundo — 40 anos, TODAY (retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "60-70",
+    "lang": "en-reserve",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "EXk6I2F8FIo": {
+    "title": "Louise Brown (1978): a história do 1º bebê de proveta do mundo — Retro Report (retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "60-70",
+    "lang": "en-reserve",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "T23-2gVyvws": {
+    "title": "Ovelha Dolly (nascida 1996, anunciada 1997): 1º mamífero clonado de célula somática adulta — British Pathé",
+    "kind": "ciencia",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "bVDu_i5GSoU": {
+    "title": "Ovelha Dolly (24/02/1997): 1º mamífero clonado de célula somática adulta (arquivo)",
+    "kind": "ciencia",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "-Qry1gYYDCA": {
+    "title": "Dolly the Sheep (24/02/1997) — ABC News (arquivo)",
+    "kind": "ciencia",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "uzJytEuCQ78": {
+    "title": "Ovelha Dolly (1996/1997): 1º mamífero clonado de célula adulta — Metrópoles (retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "dMKG6OhQfF8": {
+    "title": "Lançamento do Telescópio Espacial Hubble (1990) — CBS News (arquivo)",
+    "kind": "ciencia",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "g0-yCZ4NqQg": {
+    "title": "Acidente do Ônibus Espacial Challenger (1986, arquivo)",
+    "kind": "ciencia",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "O690taLv5Yc": {
+    "title": "Acidente Nuclear de Chernobyl (1986) — Cobertura TV Globo (arquivo)",
+    "kind": "ciencia",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "Yi_5xbd5xdE": {
+    "title": "Nadia Comaneci — Primeiro \"10 Perfeito\" em Montreal (1976 — Olympic Games)",
+    "kind": "esporte",
+    "decade": "60-70",
+    "lang": "music-en",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "VlbC8q4VkL4": {
+    "title": "Michael Jordan — Último jogo pelos Bulls, Finais da NBA (1998 — NBA)",
+    "kind": "esporte",
+    "decade": "90",
+    "lang": "music-en",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "o-urnlaJpOA": {
+    "title": "Usain Bolt — Recorde Mundial dos 100m (9s69) em Pequim (2008 — Olympic Games)",
+    "kind": "esporte",
+    "decade": "2000+",
+    "lang": "music-en",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "freX6WB8Cag": {
+    "title": "Erradicação da varíola (marco 1980) — 40 anos, OMS (2020, retrospectiva histórica)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "en-reserve",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "lk1UZSObwjs": {
+    "title": "HIV/AIDS — 36 anos depois, CBS Sunday Morning (2017, retrospectiva histórica)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "en-reserve",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "nt2kbjjkC1o": {
+    "title": "Barney Clark (1982): 1º paciente com coração artificial permanente — ABC Nightline (1983, arquivo)",
+    "kind": "ciencia",
+    "decade": "80",
+    "lang": "en-reserve",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "XvVOgS9jWn0": {
+    "title": "Mars Pathfinder (1997) — Especial 20 anos, NASA JPL (2017, retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "aty-PMtS7Dc": {
+    "title": "Voyager (1990): \"Retrato de Família\" e o Pálido Ponto Azul — NASA JPL (arquivo)",
+    "kind": "ciencia",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "hgA4HUfpyF4": {
+    "title": "Acidente do Ônibus Espacial Challenger (1986) — CBS News (arquivo)",
+    "kind": "ciencia",
+    "decade": "80",
+    "lang": "en-reserve",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "-euNiLdcu_I": {
+    "title": "Acidente do Ônibus Espacial Columbia (01/02/2003, reentrada) — ABC News (arquivo)",
+    "kind": "ciencia",
+    "decade": "2000+",
+    "lang": "en-reserve",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "dwvKE9-4jc8": {
+    "title": "Acidente do Ônibus Espacial Columbia (2003, reentrada) — Jornal Nacional (Globo, arquivo)",
+    "kind": "ciencia",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "2X0Hghl3SYk": {
+    "title": "Telescópio Hubble: 1ª Missão de Manutenção (1993) — NASA Goddard (retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "Gr_AF_AB1AU": {
+    "title": "Telescópio Hubble: Hubble Deep Field (1995) — NASA Goddard (retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "mundo historia ciencia espaco esporte"
+  },
+  "nGrW-OR2uDk": {
+    "title": "O Exterminador do Futuro (1984) — Trailer oficial (MGM)",
+    "kind": "trailer",
+    "decade": "80",
+    "lang": "en-reserve",
+    "tags": "cinema trailer hollywood"
+  },
+  "BuBD2s2NmEM": {
+    "title": "O Exterminador do Futuro 2 (1991) — Trailer comemorativo de 35 anos (STUDIOCANAL)",
+    "kind": "trailer",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "cinema trailer hollywood"
+  },
+  "ez6WQ7IX72U": {
+    "title": "De Volta para o Futuro (1985) — Trailer comemorativo de 40 anos (Universal Pictures)",
+    "kind": "trailer",
+    "decade": "80",
+    "lang": "en-reserve",
+    "tags": "cinema trailer hollywood"
+  },
+  "g24fYA3pXKI": {
+    "title": "Jurassic Park (1993) — Trailer original (Universal Pictures)",
+    "kind": "trailer",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "cinema trailer hollywood"
+  },
+  "wZNInG8kSiA": {
+    "title": "E.T. — O Extraterrestre (1982) — Trailer oficial (Universal Pictures)",
+    "kind": "trailer",
+    "decade": "80",
+    "lang": "en-reserve",
+    "tags": "cinema trailer hollywood"
+  },
+  "D4eJx-0g3Do": {
+    "title": "Matrix (1999) — Trailer original de cinema (Warner Bros.)",
+    "kind": "trailer",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "cinema trailer hollywood"
+  },
+  "oHY7D7K58BM": {
+    "title": "Titanic (1997) — Trailer comemorativo de 25 anos (Paramount Pictures)",
+    "kind": "trailer",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "cinema trailer hollywood"
+  },
+  "-Hk-LYcavrw": {
+    "title": "Rocky: Um Lutador (1976, pré-anos 80) — Trailer oficial (MGM)",
+    "kind": "trailer",
+    "decade": "60-70",
+    "lang": "en-reserve",
+    "tags": "cinema trailer hollywood"
+  },
+  "4qjV0bB2V0Q": {
+    "title": "Rocky IV: Rocky vs. Drago (versão remontada 2021) — Trailer oficial (MGM)",
+    "kind": "trailer",
+    "decade": "80",
+    "lang": "en-reserve",
+    "tags": "cinema trailer hollywood"
+  },
+  "5PSNL1qE6VY": {
+    "title": "Avatar (2009, pós-anos 80/90) — Trailer oficial HD (20th Century Studios)",
+    "kind": "trailer",
+    "decade": "80",
+    "lang": "en-reserve",
+    "tags": "cinema trailer hollywood"
+  },
+  "8r01mk6F_Pk": {
+    "title": "Jurassic Park (1993) — Bastidores: Criando os Dinossauros (documentário/making-of)",
+    "kind": "bastidores",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "cinema trailer hollywood"
+  },
+  "AfUgRg4tjSY": {
+    "title": "O Exterminador do Futuro 2 (1991) — Bastidores e efeitos visuais (making-of)",
+    "kind": "bastidores",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "cinema trailer hollywood"
+  },
+  "SJp8Csbm5AY": {
+    "title": "Titanic (1997) — Bastidores das filmagens (making-of)",
+    "kind": "bastidores",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "cinema trailer hollywood"
+  },
+  "Rora-tWsEsE": {
+    "title": "Fábio Jr. — Sem Limites Pra Sonhar (ao vivo, upload 2012; data de gravação não confirmada)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "fabio jr musica ao vivo globo"
+  },
+  "vKMblxgqdaU": {
+    "title": "Fábio Jr. canta \"Pai\" no Domingão do Faustão (1997, reupload)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "fabio jr pai domingao faustao musica"
+  },
+  "DyO7vCWmTWI": {
+    "title": "Fábio Jr. — Alma Gêmea no Estação Globo (2006, reupload)",
+    "kind": "clipe",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "fabio jr alma gemea estacao globo musica"
+  },
+  "tdtmU6WAWvM": {
+    "title": "Gretchen — Freak le Boom Boom no Programa Raul Gil (TV Tupi, 1980, Arquivo Nacional)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "gretchen raul gil tv tupi arquivo nacional musica"
+  },
+  "WopxDvNGv8I": {
+    "title": "Gretchen — Conga Conga Conga no Globo de Ouro (Anos 80, reupload)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "gretchen conga globo de ouro musica"
+  },
+  "aZfhZ1wVTV0": {
+    "title": "Rita Cadillac — É Bom Para o Moral no Programa Vamos Nessa (1984, reupload)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "rita cadillac chacrinha vamos nessa musica"
+  },
+  "rHLcRS35yvs": {
+    "title": "Jerry Lewis — A Máquina de Escrever (Who's Minding the Store?, 1963, cena muda)",
+    "kind": "humor",
+    "decade": "60-70",
+    "lang": "silent",
+    "tags": "jerry lewis gerry lewis maquina de escrever comedia cinema"
+  },
+  "bewXLpN8wxc": {
+    "title": "Jerry Lewis — O Professor Aloprado / The Nutty Professor (1963, trailer EN)",
+    "kind": "trailer",
+    "decade": "60-70",
+    "lang": "en-reserve",
+    "tags": "jerry lewis gerry lewis professor aloprado nutty professor trailer"
+  },
+  "N8ejlvWLxzI": {
+    "title": "Os Trapalhões — Abertura histórica (TV Globo oficial)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "trapalhoes didi dede mussum zacarias abertura globo humor"
+  },
+  "xu7P9MXqV2A": {
+    "title": "Os Trapalhões — Programa completo (18/05/1986, reupload)",
+    "kind": "programa",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "trapalhoes programa completo 1986 humor"
+  },
+  "ywqUVs4Ntao": {
+    "title": "A Praça É Nossa — Túnel do Tempo (30/08/1990, canal oficial)",
+    "kind": "programa",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "praca e nossa carlos alberto sbt 1990 humor"
+  },
+  "1OUHVBhzb54": {
+    "title": "Chaves — Um Porquinho de Cada Vez, parte 1 (1974, dublagem SBT, reupload)",
+    "kind": "humor",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "chaves xaves chespirito sbt dublado humor"
+  },
+  "vvGZuUjCIvE": {
+    "title": "Chaves — Remédio Duro de Engolir (1972, dublagem SBT, reupload)",
+    "kind": "humor",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "chaves xaves chespirito sbt dublado humor"
+  },
+  "bAt5vWdX0YM": {
+    "title": "Cassino do Chacrinha — Abertura (1982, reupload)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "chacrinha xacrinha cassino abertura globo auditorio"
+  },
+  "TOuiKWKhrzY": {
+    "title": "Ritchie no Cassino do Chacrinha (28/05/1983, Globo, reupload)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "chacrinha ritchie menina veneno globo auditorio"
+  },
+  "522LAo6dgYI": {
+    "title": "Raul Gil — Arquivo do Raul: Raulzinho (retrospectiva oficial)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "raul gil raulzinho auditorio"
+  },
+  "bHCIrJRzv0o": {
+    "title": "Clube do Bolinha — Abertura na Band (1988, reupload)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "clube do bolinha band abertura auditorio"
+  },
+  "MStynP79uRE": {
+    "title": "Clube do Bolinha — Abertura clássica (Band, reupload)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "clube do bolinha band abertura auditorio"
+  },
+  "TrO6VNxLbZI": {
+    "title": "Domingão do Faustão — Chamada de estreia (04/1989, reupload)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "faustao domingao globo 1989 chamada auditorio"
+  },
+  "ImtAUe9RV4s": {
+    "title": "Faustão — Imagens dos Paralamas no Perdidos na Noite (Band)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "faustao perdidos na noite band paralamas auditorio"
+  },
+  "bvEnM4HvIl0": {
+    "title": "Ira! no Perdidos na Noite com Faustão (Band, 1988, reupload)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "faustao perdidos na noite ira band rock auditorio"
+  },
+  "tps5LOd009o": {
+    "title": "Inauguração do SBT com Silvio Santos (1981, ABERT / Acervo SBT)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "silvio santos sbt 1981 inauguracao auditorio"
+  },
+  "eBRf_Eqeo-g": {
+    "title": "Programa Silvio Santos — Especial 40 anos do SBT (2021, programa integral)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "silvio santos sbt 40 anos documentario programa"
+  },
+  "wXoIjmei8k8": {
+    "title": "Gugu Liberato — Estreia do Domingo Legal (SBT, 1993, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "gugu liberato domingo legal sbt 1993 auditorio"
+  },
+  "LKaoYR8GKjk": {
+    "title": "Gugu — Passa ou Repassa com Beth Guzzo (SBT, 1990, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "gugu passa ou repassa sbt 1990 auditorio"
+  },
+  "MJ5S5GIESdY": {
+    "title": "Roque Santeiro — Abertura original (1985, TV Globo oficial)",
+    "kind": "novela",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "roque santeiro novela 1985 globo abertura"
+  },
+  "8Lbj2Ij4yTs": {
+    "title": "Roque Santeiro — Bastidores: José Wilker cai na risada (Globoplay Novelas)",
+    "kind": "bastidores",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "roque santeiro jose wilker bastidores novela"
+  },
+  "LIvxtftrlxA": {
+    "title": "Roque Santeiro — Regina Duarte conta bastidores da novela",
+    "kind": "bastidores",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "roque santeiro regina duarte bastidores entrevista novela"
+  },
+  "8Btq9PuwSxc": {
+    "title": "O Exterminador do Futuro (1984) — Trailer legendado em português",
+    "kind": "trailer",
+    "decade": "80",
+    "lang": "pt-sub",
+    "tags": "exterminador do futuro terminator 1984 trailer legendado cinema"
+  },
+  "ezbkl0oafVg": {
+    "title": "O Exterminador do Futuro 2 (1991) — Trailer dublado em português",
+    "kind": "trailer",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "exterminador do futuro 2 terminator 1991 trailer dublado cinema"
+  },
+  "D4lmusKvbHc": {
+    "title": "De Volta para o Futuro (1985) — Trailer 40º aniversário legendado em PT",
+    "kind": "trailer",
+    "decade": "80",
+    "lang": "pt-sub",
+    "tags": "de volta para o futuro back to the future 1985 trailer legendado cinema"
+  },
+  "fLDR-YYK7jQ": {
+    "title": "Jurassic Park (1993) — Trailer oficial legendado em português",
+    "kind": "trailer",
+    "decade": "90",
+    "lang": "pt-sub",
+    "tags": "jurassic park 1993 trailer legendado cinema"
+  },
+  "mPYfd6PCmYY": {
+    "title": "Matrix (1999) — Trailer dublado em português",
+    "kind": "trailer",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "matrix 1999 trailer dublado cinema"
+  },
+  "2KnZac176Hs": {
+    "title": "Matrix (1999) — Trailer legendado em português",
+    "kind": "trailer",
+    "decade": "90",
+    "lang": "pt-sub",
+    "tags": "matrix 1999 trailer legendado cinema"
+  },
+  "IH6_CA_ocqY": {
+    "title": "Titanic (1997) — Trailer oficial legendado (20th Century Studios Brasil)",
+    "kind": "trailer",
+    "decade": "90",
+    "lang": "pt-sub",
+    "tags": "titanic 1997 trailer legendado cinema"
+  },
+  "E9pJa7GIR1Y": {
+    "title": "Rocky: Um Lutador (1976, pré-anos 80) — Trailer legendado em português",
+    "kind": "trailer",
+    "decade": "60-70",
+    "lang": "pt-sub",
+    "tags": "rocky 1976 trailer legendado cinema"
+  },
+  "kbwG-40uxWg": {
+    "title": "Avatar (2009, pós-anos 80/90) — Trailer dublado em português",
+    "kind": "trailer",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "avatar 2009 trailer dublado cinema"
+  },
+  "4_tiv9v964k": {
+    "title": "Pálido Ponto Azul (Carl Sagan / Voyager 1990) — Narração de Guilherme Briggs (PT)",
+    "kind": "ciencia",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "voyager palido ponto azul carl sagan guilherme briggs espaco astronomia"
+  },
+  "Z5oIcZGnXps": {
+    "title": "A última foto da Sonda Voyager (1990) — Mistérios do Espaço (PT)",
+    "kind": "ciencia",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "voyager sonda espaco astronomia"
+  },
+  "nZYKDTenTIE": {
+    "title": "Telescópio Espacial Hubble completa 30 anos — Olhar Digital (PT)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "hubble 30 anos astronomia espaco olhar digital"
+  },
+  "w9IVexNZG6E": {
+    "title": "Telescópio Hubble: novas fotos nos 30 anos — Reportagem (PT)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "hubble astronomia espaco nasa"
+  },
+  "iY8ulbAO6pE": {
+    "title": "Mars Pathfinder e Sojourner (1997) — SpaceToday em português",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mars pathfinder sojourner marte spacetoday espaco"
+  },
+  "AGNOOz5dzno": {
+    "title": "História da vacinação e erradicação da varíola no Brasil (documento histórico educativo)",
+    "kind": "ciencia",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "variola vacinacao medicina saude erradicacao brasil"
+  },
+  "-AxIzuJt6Yo": {
+    "title": "Crime da Rua Cuba — Arquivo Vivo Ep. 01 (RECORD, retrospectiva documental 2021)",
+    "kind": "retrospectiva",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "crime da rua cuba caso policia record jornalismo"
+  },
+  "aFYQQ4pfYJo": {
+    "title": "Caso Marcos Matsunaga (executivo da Yoki) — Depoimentos no processo (Jornal da Gazeta, 2013)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "marcos matsunaga yoki elize jornal da gazeta 2013 processo"
+  },
+  "n-BhbMPXZrY": {
+    "title": "Caso Marcos Matsunaga (Yoki) — Polícia divulga detalhes da investigação (Jornal da Gazeta)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "marcos matsunaga yoki investigacao policia jornal da gazeta"
+  },
+  "sDNGGjUIPcI": {
+    "title": "Caso Eliza Samudio — Sentença condenatória de Bruno (Repórter Brasil / TV Brasil, 08/03/2013)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "eliza samudio bruno condenacao 2013 tv brasil jornalismo"
+  },
+  "nQP8dfOPtj8": {
+    "title": "Caso Richthofen (Manfred e Marísia von Richthofen) — SBT Repórter (retrospectiva 2025)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "richthofen suzane cravinhos manfred marisia sbt reporter"
+  },
+  "vGRIuXESqco": {
+    "title": "Escola Base — 20 anos depois: acusações infundadas e erro da imprensa (Caminhos da Reportagem, TV Brasil)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "escola base tv brasil caminhos da reportagem jornalismo"
+  },
+  "ZG2ekHDa9do": {
+    "title": "Escola Base — Chamada do especial Caminhos da Reportagem (TV Brasil oficial)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "escola base tv brasil chamada"
+  },
+  "SkX6MKU9gAQ": {
+    "title": "Evolução da Inteligência Artificial: de Alan Turing à IA atual (BBC News Brasil)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "inteligencia artificial ia alan turing dartmouth bbc brasil tecnologia"
+  },
+  "mvU9-HrnhEM": {
+    "title": "História da Inteligência Artificial — Documentário em português",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "inteligencia artificial ia historia documentario tecnologia"
+  },
+  "0_yLS5mB5-k": {
+    "title": "Fantástico (1995) — O primeiro e-mail do programa no Brasil (MCC, arquivo)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "fantastico 1995 email internet brasil tecnologia"
+  },
+  "P9hitC7Szfo": {
+    "title": "Encerramento do Orkut no Brasil (Jornal da Gazeta, 30/09/2014)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "orkut redes sociais encerramento jornal da gazeta 2014 internet"
+  },
+  "sd6gF7G5aqo": {
+    "title": "Orkut é encerrado após dez anos (TV Brasil, 30/09/2014)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "orkut redes sociais tv brasil 2014 internet"
+  },
+  "ZfDw5l4gvDs": {
+    "title": "Redes sociais: série especial sobre 20 anos de evolução (TV Cultura, 2024)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "redes sociais tv cultura orkut facebook internet"
+  },
+  "OKOhEd7nDdk": {
+    "title": "MSN Messenger, ICQ e mIRC — A história dos mensageiros no Brasil (PT)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "msn icq mirc bate papo chat internet brasil"
+  },
+  "xHC2m3Ii3_M": {
+    "title": "A história do Orkut — TecMundo (PT)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "orkut tecmundo redes sociais internet"
+  },
+  "ZJLHdQ6VqAg": {
+    "title": "Do Orkut ao Facebook no Brasil — História das redes sociais (PT)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "orkut facebook youtube redes sociais internet"
+  },
+  "KFSVZlkHHmM": {
+    "title": "Deep Blue (1997) — Dr. Murray Campbell (IBM Research, retrospectiva 2012, EN)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "en-reserve",
+    "tags": "deep blue ibm xadrez inteligencia artificial ia"
+  },
+  "NGZx5GAUPys": {
+    "title": "Artificial Intelligence — Computer History Museum (2014, EN)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "en-reserve",
+    "tags": "inteligencia artificial ia computer history museum"
+  },
+  "qoinGjj60Fo": {
+    "title": "AlphaGo: 10 anos — Google DeepMind (retrospectiva EN)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "en-reserve",
+    "tags": "alphago deepmind ia inteligencia artificial"
+  },
+  "WXuK6gekU1Y": {
+    "title": "AlphaGo: The Movie — Documentário completo (Google DeepMind, EN)",
+    "kind": "programa",
+    "decade": "2000+",
+    "lang": "en-reserve",
+    "tags": "alphago deepmind documentario ia"
+  },
+  "g_cXa7_RQrM": {
+    "title": "The Weird Story of YouTube's First Videos (2024, EN — reserva)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "en-reserve",
+    "tags": "youtube historia primeiros videos me at the zoo"
+  }
+};
+
+function v(id) {
+  const m = VIDEO_META[id];
+  if (!m) throw new Error(`Missing VIDEO_META for ${id}`);
+  return { id, ...m };
+}
+
+export const LEGACY_TAPE_ID_MAP = {
+  'vhs-comerciais': 'vhs-comerciais',
+  'vhs-mtv': 'vhs-musica',
+  'vhs-vinhetas': 'vhs-auditorio-tv',
+  'vhs-politica-br': 'vhs-historia-mundo',
+  'vhs-giro-mundo': 'vhs-historia-mundo'
+};
+
+export function resolveTapeId(id) {
+  if (!id) return 'vhs-comerciais';
+  return LEGACY_TAPE_ID_MAP[id] || id;
+}
+
 export const TV_CHANNELS = [
   {
-    number: '01',
-    name: 'COMERCIAIS 80s',
-    short: 'COM 80s',
-    videos: [
-      { id: 'xU9wy5il7iU', title: 'Não esqueça a minha Caloi' },
-      { id: 'VvSWkpIGzYs', title: 'Brinquedos Estrela (Anos 80)' },
-      { id: 'erlxsT1Ucp8', title: 'Comercial Chambinho - Chambourcy (Anos 80)' },
-      { id: 'ZiFnwyFw3vw', title: 'Poupança Bamerindus - O Tempo Passa, O Tempo Voa' },
-      { id: '0YhClMIo0LY', title: 'Comercial Caloi - Turma da Mônica (1981)' },
-      { id: 'ZZ7w8RIKt6M', title: 'Danoninho - Me dá, me dá (1989)' },
-      { id: '4RzDteXyaA8', title: 'Coca-Cola - É Isso Aí (1987)' },
-      { id: 'E-8__DZ6pow', title: 'Bombril - Carlos Moreno (1978)' },
-      { id: 'Gn9bdgUyklw', title: 'Café Seleto - Depois de um sono bom' },
-      { id: 'Z96cQX-5Y48', title: 'DDDrin - Comercial Clássico' },
-      { id: '-t2J630DyE4', title: 'Guaraná Taí - Propaganda (Anos 80)' },
-      { id: 'foXx_SKLe3k', title: 'Cotonetes Johnson & Johnson - Banheira (1978)' },
-      { id: 'HgwXMPxI-BM', title: 'Festival de Comerciais dos Anos 80' },
-      { id: 'YhzpKfMQzbg', title: 'Sadia - "Tá querendo me enganar, é?" (1984)' },
-      { id: 'xehmV7XdmbA', title: 'Valisère - O Primeiro Sutiã (1987)' },
-      { id: 'STM2QhYif7Y', title: 'Mappin - Comercial Clássico (1984)' },
-      { id: 'rbfd7cso91E', title: 'Neston - Comercial Globo (1986)' },
-      { id: '1vPrGev3uz4', title: 'Sadia (1989) - Antônio Fagundes, Ana Moser e Regina Duarte' },
-      { id: 'tUYJsnKSptw', title: 'Sadia - Comercial Clássico (Anos 80)' },
-      { id: 'WyNSh1e7vIc', title: 'Faber-Castell — Lápis de cor Aquarela (1983, reupload)' },
-      { id: 'JHrtKoJKErA', title: 'Duchas Corona — Comercial (1980, Arquivo Nacional)' },
-      { id: 'Q5M63fGbuIk', title: 'Tec Toy — Pense Bem (1989, reupload)' },
-      { id: 'ISwJdVBJ_wE', title: 'Nestlé Suflair — Comercial (1985, reupload)' },
-      { id: 'Q5Rq2fcTkBQ', title: 'Banco Nacional — Comercial de Natal (1987, reupload)' },
-      { id: 'iGaWpvvzGvA', title: 'Omo — Comercial Clássico (Anos 80, reupload)' }
-    ]
+    number: "01",
+    name: "COMERCIAIS 80s",
+    short: "COM 80s",
+    videos: ["xU9wy5il7iU", "VvSWkpIGzYs", "erlxsT1Ucp8", "ZiFnwyFw3vw", "0YhClMIo0LY", "ZZ7w8RIKt6M", "4RzDteXyaA8", "E-8__DZ6pow", "Gn9bdgUyklw", "Z96cQX-5Y48", "-t2J630DyE4", "foXx_SKLe3k", "HgwXMPxI-BM", "YhzpKfMQzbg", "xehmV7XdmbA", "STM2QhYif7Y", "rbfd7cso91E", "1vPrGev3uz4", "tUYJsnKSptw", "WyNSh1e7vIc", "JHrtKoJKErA", "Q5M63fGbuIk", "ISwJdVBJ_wE", "Q5Rq2fcTkBQ", "iGaWpvvzGvA"].map(v)
   },
   {
-    number: '02',
-    name: 'COMERCIAIS 90s',
-    short: 'COM 90s',
-    videos: [
-      { id: '8xKIPZZSX9s', title: 'Parmalat - Mamíferos (1996)' },
-      { id: 'iDocol3-GaM', title: 'Guaraná Antarctica - Pipoca com Guaraná (1991)' },
-      { id: 'cUEdhzzyB6Q', title: 'Garoto - Compre Baton (1996)' },
-      { id: 'NnLjj2G0hx4', title: 'Não é assim uma Brastemp (1991)' },
-      { id: 'K3ISt2ziLkI', title: 'Bombril - Carlos Moreno "Piada Suja" (1997)' },
-      { id: '9sZl4o7zKrg', title: 'Tio da Sukita (Anos 90)' },
-      { id: 'lmX2WY5XNVg', title: 'Banco Nacional - Ayrton Senna (1991)' },
-      { id: 'jAJIdC9YRmk', title: 'Brahma - Tartarugas (Anos 90)' },
-      { id: 'hE3RPxhxMtg', title: 'Parmalat - Mamíferos Crescidos' },
-      { id: 'IrLBE55tJvc', title: 'Intervalo Comercial - Rede Globo (1992)' },
-      { id: 'lT-_bpNWg0Q', title: 'Intervalo Comercial - SBT (1990)' },
-      { id: 'uwzGpbOq2Fc', title: 'Intervalos - Rede Manchete (1993)' },
-      { id: '053BPWEtdIU', title: 'Comerciais Antigos - 1989 e 1990' },
-      { id: 'OF6ukeRkhnM', title: 'Comerciais Antigos Anos 70, 80 & 90' },
-      { id: 'PEbcnbjQQUg', title: 'Jingles Antigos de Rádio & TV' },
-      { id: 'sbSbatnF3hU', title: 'Varig - Comercial de Fim de Ano (Anos 90)' },
-      { id: 'tbzi3C6v_1c', title: 'Varig - Jingle Clássico (Meninas Cantoras de Petrópolis)' },
-      { id: 'P5Kradn6gS0', title: 'Mappin - Liquidação (1992)' },
-      { id: 'oHMQpDutpvw', title: 'Mesbla - Natal (1997)' },
-      { id: 'WwgzMnHCkVA', title: 'C&A - Oferta Férias (1993)' },
-      { id: 'ZIcaePmRvtU', title: 'Leite Moça - Comercial Clássico (Anos 90)' },
-      { id: 'YUhVnmZ4qE0', title: 'Biotônico Fontoura - Angélica (1996)' },
-      { id: '5Uyadzv2UBA', title: 'Guaraná Antarctica — Pizza com Guaraná (1991, reupload)' },
-      { id: 'B00StChRw1M', title: 'Gelol — Comercial Clássico (1990, reupload)' },
-      { id: 'WyVHfEZEoYs', title: 'Honda — Na Cama com Pijama (1994, reupload)' },
-      { id: 'oIq_l3BQv_s', title: 'Casas Bahia — Antonio Casale (1995, reupload)' },
-      { id: 'lE8HUZhc6zE', title: 'Banco Itaú — Comercial Clássico (Anos 90, reupload)' },
-      { id: '2nO1wekYB2A', title: 'Mundial — Tesourinha Mickey e Minnie (1992, reupload)' }
-    ]
+    number: "02",
+    name: "COMERCIAIS 90s",
+    short: "COM 90s",
+    videos: ["8xKIPZZSX9s", "iDocol3-GaM", "cUEdhzzyB6Q", "NnLjj2G0hx4", "K3ISt2ziLkI", "9sZl4o7zKrg", "lmX2WY5XNVg", "jAJIdC9YRmk", "hE3RPxhxMtg", "IrLBE55tJvc", "lT-_bpNWg0Q", "uwzGpbOq2Fc", "053BPWEtdIU", "OF6ukeRkhnM", "PEbcnbjQQUg", "sbSbatnF3hU", "tbzi3C6v_1c", "P5Kradn6gS0", "oHMQpDutpvw", "WwgzMnHCkVA", "ZIcaePmRvtU", "YUhVnmZ4qE0", "5Uyadzv2UBA", "B00StChRw1M", "WyVHfEZEoYs", "oIq_l3BQv_s", "lE8HUZhc6zE", "2nO1wekYB2A"].map(v)
   },
   {
-    number: '03',
-    name: 'MTV ANOS 80',
-    short: 'MTV 80s',
-    videos: [
-      { id: 'djV11Xbc914', title: 'a-ha - Take On Me' },
-      { id: 'aGCdLKXNF3w', title: 'Tears For Fears - Everybody Wants To Rule The World' },
-      { id: 'PIb6AZdTr-A', title: 'Cyndi Lauper - Girls Just Want To Have Fun' },
-      { id: 'sOnqjkJTMaA', title: 'Michael Jackson - Thriller' },
-      { id: 'lDK9QqIzhwk', title: 'Bon Jovi - Livin\' On A Prayer' },
-      { id: '1w7OgIMMRc4', title: 'Guns N\' Roses - Sweet Child O\' Mine' },
-      { id: 'f4Mc-NYPHaQ', title: 'Queen - I Want To Break Free' },
-      { id: 'k2C5TjS2sh4', title: 'Roxette - It Must Have Been Love' },
-      { id: 'aGSKrC7dGcY', title: 'Depeche Mode - Enjoy the Silence' },
-      { id: 'dQw4w9WgXcQ', title: 'Rick Astley - Never Gonna Give You Up' },
-      { id: 'yPYZpwSpKmA', title: 'Rick Astley - Together Forever' },
-      { id: 'C2xel6q0yao', title: 'Rick Astley - Cry for Help' },
-      { id: 'dudY4xABKcQ', title: 'RPM - Olhar 43 (Mixto Quente)' },
-      { id: '2hEYNRn7rRo', title: 'Os Paralamas do Sucesso - Meu Erro' },
-      { id: 'OUs-0m4pTAI', title: 'Engenheiros do Hawaii - Infinita Highway' },
-      { id: 'Rauz5mvzVyo', title: 'Queen - Love Of My Life (Rock in Rio 1985)' },
-      { id: 'LMp7JRcuxXA', title: 'Os Paralamas do Sucesso - Óculos (Rock in Rio 1985)' },
-      { id: '2khOoaB5gUo', title: 'Barão Vermelho - Pro Dia Nascer Feliz (Rock in Rio 1985)' },
-      { id: '8ba97Hi0yUc', title: 'Rita Lee - Rock in Rio (1985)' },
-      { id: 's__rX_WL100', title: 'Madonna - Like A Virgin (1984)' },
-      { id: '6p-lDYPR2P8', title: 'Madonna - Material Girl (1985)' },
-      { id: 'GaJcBJQi7bY', title: 'Prince & The Revolution - Purple Rain (1984)' },
-      { id: 'qeMFqkcPYcg', title: 'Eurythmics - Sweet Dreams (Are Made Of This) (1983)' },
-      { id: 'wTP2RUD_cL0', title: 'Dire Straits - Money For Nothing (1985)' },
-      { id: 'OMOGaugKpzs', title: 'The Police - Every Breath You Take (1983)' },
-      { id: 'VbD_kBJc_gI', title: 'David Bowie - Let\'s Dance (1983)' },
-      { id: 'MDkU8dYHCwk', title: 'Lulu Santos - Tempos Modernos (1982, reupload)' },
-      { id: '47ZKNyqn2RU', title: 'Cazuza - Exagerado (1985, Vídeo Oficial)' }
-    ]
+    number: "03",
+    name: "MTV ANOS 80",
+    short: "MTV 80s",
+    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU"].map(v)
   },
   {
-    number: '04',
-    name: 'MTV 90s & ROCK BR',
-    short: 'MTV 90s',
-    videos: [
-      { id: 'qHJ8CIM4jCw', title: 'Legião Urbana - Tempo Perdido' },
-      { id: 'hTWKbfoikeg', title: 'Nirvana - Smells Like Teen Spirit' },
-      { id: '6hzrDeceEKc', title: 'Oasis - Wonderwall' },
-      { id: 'xwtdhWltSIg', title: 'R.E.M. - Losing My Religion' },
-      { id: 'CxKWTzr-k6s', title: 'Pearl Jam - Even Flow' },
-      { id: 'GLvohMXgcBo', title: 'Red Hot Chili Peppers - Under The Bridge' },
-      { id: 'DjPtwYunRq4', title: 'Skank - Garota Nacional' },
-      { id: 'FkXWfreN2QA', title: 'Raimundos - Mulher de Fases' },
-      { id: 'cvznde5nc_s', title: 'Titãs - Epitáfio' },
-      { id: 'HzbOhR_b0XM', title: 'Charlie Brown Jr. - Zóio de Lula' },
-      { id: 'nU1XBt54DLM', title: 'Cássia Eller - Malandragem' },
-      { id: 'n6P0SitRwy8', title: 'Nirvana - Heart-Shaped Box' },
-      { id: 'iB_fwzOE4_Q', title: 'Legião Urbana - Tempo Perdido (Clipe 1986 HQ)' },
-      { id: 'tI9kSZgMLsc', title: 'Legião Urbana - Tempo Perdido (Ao Vivo)' },
-      { id: 'QdAzG8d6hjI', title: 'Astrid Fontenelle abrindo a MTV Brasil (20/10/1990)' },
-      { id: 'B2-kmXOeiNw', title: 'Reportagens: Michael Jackson no Brasil (1996, arquivo)' },
-      { id: 'l4KK7ec16XA', title: 'Rock in Rio 1985 - Reportagem de Paulo Sisinno' },
-      { id: 'Z6giPh_qD9k', title: 'Sala de Som - Reportagem Rock in Rio (1985)' },
-      { id: 'ftPdUVeAp-c', title: 'O primeiro Rock in Rio (1985) - Histórias do Acervo O Globo (retrospectiva)' },
-      { id: 'CD-E-LDc384', title: 'Metallica - Enter Sandman (1991)' },
-      { id: '6Ejga4kJUts', title: 'The Cranberries - Zombie (1994)' },
-      { id: 'XFkzRNyygfk', title: 'Radiohead - Creep (1992/1993)' },
-      { id: 'vF1Ad3hrdzY', title: 'O Rappa - Minha Alma (A Paz Que Eu Não Quero) (1999)' },
-      { id: '2AcgAJZ5MvA', title: 'Cidade Negra - Onde Você Mora (1994, reupload)' },
-      { id: 'UVab41Zn7Yc', title: 'Chico Science & Nação Zumbi - A Cidade (1994, reupload)' }
-    ]
+    number: "04",
+    name: "MTV 90s & ROCK BR",
+    short: "MTV 90s",
+    videos: ["qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "iB_fwzOE4_Q", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "Z6giPh_qD9k", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc"].map(v)
   },
   {
-    number: '05',
-    name: 'ARQUIVO TV BRASIL',
-    short: 'TV BR',
-    videos: [
-      { id: 'Z0jO4QIRYyo', title: 'Fantástico - Abertura Clássica Anos 80' },
-      { id: 'PzmqkQx-0w8', title: 'TV Colosso - Abertura Original (1993)' },
-      { id: 'Vrf4mdnOi10', title: 'Castelo Rá-Tim-Bum - Abertura' },
-      { id: 'T2_KNPT-TNg', title: 'Mundo da Lua — Abertura, TV Cultura (1991, reupload)' },
-      { id: 'wZER3S_cd8Q', title: 'Rá-Tim-Bum — Abertura, TV Cultura (1990, reupload)' },
-      { id: 'obYU3ZMpNhg', title: 'Xou da Xuxa - Abertura Clássica' },
-      { id: 'gpPUsXyqh3s', title: 'Roda Viva — Ayrton Senna (1986, TV Cultura)' },
-      { id: 'f-hXS8tOfQc', title: 'Vinhetas Rede Globo 1990–1999' },
-      { id: 'nhFvNXub8eM', title: 'Vinhetas Rede Manchete (1983–1999)' },
-      { id: 'wIJ6McvHGVg', title: 'Vídeo Show - Abertura (1990–1996)' },
-      { id: 'GTgp5m6Y3ps', title: 'Abertura Globo Repórter Anos 80 e 90' },
-      { id: 'pKDzO72xRKU', title: 'Vinheta Sessão da Tarde (1999)' },
-      { id: 'bbXPDvR9kNw', title: 'Cronologia de Vinhetas da Tela Quente' },
-      { id: 'YvE09tDb_Ls', title: 'Roda Viva Retrô — Hebe Camargo (1987, TV Cultura)' },
-      { id: 'o8ogvGP2-QI', title: 'Jornal Nacional - Escalada (1989)' },
-      { id: '7DYomde2YEc', title: 'Vinheta Plantão da Globo' },
-      { id: 'hGj29N6CP1M', title: 'Vinheta TV Record - Anos 80' },
-      { id: 'QETexLdMYQk', title: 'Vinhetas Clássicas da TV' },
-      { id: 'bbiBbm57u50', title: 'Vinhetas Jovem Pan 2 Clássicas' },
-      { id: 'MhUYojQfCYA', title: 'Gustavo Kuerten campeão de Roland-Garros (1997)' },
-      { id: 'jmnFa9lAXHg', title: '"O Guga" - Vitória em Roland-Garros 1997 (retrospectiva oficial)' },
-      { id: 'jafojDhGEfM', title: 'Roda Viva — Dercy Gonçalves (06/04/1987, TV Cultura)' },
-      { id: '8zA7DFpplZY', title: 'Fertilização in vitro: 45 anos — Louise Brown (1978) e Brasil (1984) (retrospectiva SBT Brasil)' },
-      { id: 'GdvrjQ5zLSU', title: 'Anna Paula Caldeira (1984): 1º bebê de proveta do Brasil — São José dos Pinhais (retrospectiva)' },
-      { id: 'tGACrYf63w8', title: 'Técnica do bebê de proveta completa 40 anos — Band Jornalismo (retrospectiva)' },
-      { id: 'kEuFIQhJvVA', title: '1º transplante de coração no Brasil (1968, Dr. Zerbini) — 50 anos REDEVIDA (retrospectiva)' },
-      { id: 'bFKZEgM1j90', title: 'Oscar Schmidt (46 pts) — Brasil x EUA, Final Pan-Americano de Basquete (1987)' },
-      { id: 'fUWyQb7y5DU', title: 'Vôlei Masculino: Brasil x Holanda — Final Ouro em Barcelona (1992)' },
-      { id: 'm1Nd6QOPuVE', title: 'Estreia da MTV Brasil na TV (1990)' }
-    ]
+    number: "05",
+    name: "ARQUIVO TV BRASIL",
+    short: "TV BR",
+    videos: ["Z0jO4QIRYyo", "PzmqkQx-0w8", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "obYU3ZMpNhg", "gpPUsXyqh3s", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "pKDzO72xRKU", "bbXPDvR9kNw", "YvE09tDb_Ls", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "MhUYojQfCYA", "jmnFa9lAXHg", "jafojDhGEfM", "8zA7DFpplZY", "GdvrjQ5zLSU", "tGACrYf63w8", "kEuFIQhJvVA", "bFKZEgM1j90", "fUWyQb7y5DU", "m1Nd6QOPuVE"].map(v)
   },
   {
-    number: '06',
-    name: 'MIX RETRÔ',
-    short: 'MIX 80/90',
-    videos: [
-      { id: 'djV11Xbc914', title: 'a-ha - Take On Me' },
-      { id: 'xU9wy5il7iU', title: 'Não esqueça a minha Caloi' },
-      { id: 'Z0jO4QIRYyo', title: 'Fantástico - Abertura Clássica Anos 80' },
-      { id: '8xKIPZZSX9s', title: 'Parmalat - Mamíferos (1996)' },
-      { id: 'Rauz5mvzVyo', title: 'Queen - Love Of My Life (Rock in Rio 1985)' },
-      { id: 'YhzpKfMQzbg', title: 'Sadia - "Tá querendo me enganar, é?" (1984)' },
-      { id: 'MhUYojQfCYA', title: 'Gustavo Kuerten campeão de Roland-Garros (1997)' },
-      { id: 'aGCdLKXNF3w', title: 'Tears For Fears - Everybody Wants To Rule The World' },
-      { id: 'iDocol3-GaM', title: 'Guaraná Antarctica - Pipoca com Guaraná (1991)' },
-      { id: 'PzmqkQx-0w8', title: 'TV Colosso - Abertura Original (1993)' },
-      { id: 'qHJ8CIM4jCw', title: 'Legião Urbana - Tempo Perdido' },
-      { id: 'cUEdhzzyB6Q', title: 'Garoto - Compre Baton (1996)' },
-      { id: 'lDK9QqIzhwk', title: 'Bon Jovi - Livin\' On A Prayer' },
-      { id: 'NnLjj2G0hx4', title: 'Não é assim uma Brastemp (1991)' },
-      { id: 'Vrf4mdnOi10', title: 'Castelo Rá-Tim-Bum - Abertura' },
-      { id: 'PIb6AZdTr-A', title: 'Cyndi Lauper - Girls Just Want To Have Fun' },
-      { id: '0YhClMIo0LY', title: 'Comercial Caloi - Turma da Mônica (1981)' },
-      { id: 'hTWKbfoikeg', title: 'Nirvana - Smells Like Teen Spirit' },
-      { id: 'K3ISt2ziLkI', title: 'Bombril - Carlos Moreno "Piada Suja" (1997)' },
-      { id: 'dudY4xABKcQ', title: 'RPM - Olhar 43 (Mixto Quente)' },
-      { id: 'IrLBE55tJvc', title: 'Intervalo Comercial - Rede Globo (1992)' },
-      { id: 'DjPtwYunRq4', title: 'Skank - Garota Nacional' },
-      { id: 'lmX2WY5XNVg', title: 'Banco Nacional - Ayrton Senna (1991)' },
-      { id: 'f4Mc-NYPHaQ', title: 'Queen - I Want To Break Free' },
-      { id: 'qeMFqkcPYcg', title: 'Eurythmics - Sweet Dreams (Are Made Of This) (1983)' },
-      { id: 'g24fYA3pXKI', title: 'Jurassic Park (1993) — Trailer original (Universal Pictures)' },
-      { id: 'WyNSh1e7vIc', title: 'Faber-Castell — Lápis de cor Aquarela (1983, reupload)' },
-      { id: 'T2_KNPT-TNg', title: 'Mundo da Lua — Abertura, TV Cultura (1991, reupload)' },
-      { id: 'CD-E-LDc384', title: 'Metallica - Enter Sandman (1991)' },
-      { id: 'D4eJx-0g3Do', title: 'Matrix (1999) — Trailer original de cinema (Warner Bros.)' },
-      { id: '5Uyadzv2UBA', title: 'Guaraná Antarctica — Pizza com Guaraná (1991, reupload)' },
-      { id: 'Gr_AF_AB1AU', title: 'Telescópio Hubble: Hubble Deep Field (1995) — NASA Goddard (retrospectiva)' },
-      { id: 'nGrW-OR2uDk', title: 'O Exterminador do Futuro (1984) — Trailer oficial (MGM)' }
-    ]
+    number: "06",
+    name: "MIX RETRÔ",
+    short: "MIX 80/90",
+    videos: ["djV11Xbc914", "xU9wy5il7iU", "Z0jO4QIRYyo", "8xKIPZZSX9s", "Rauz5mvzVyo", "YhzpKfMQzbg", "MhUYojQfCYA", "N8ejlvWLxzI", "aGCdLKXNF3w", "iDocol3-GaM", "PzmqkQx-0w8", "qHJ8CIM4jCw", "cUEdhzzyB6Q", "lDK9QqIzhwk", "NnLjj2G0hx4", "Vrf4mdnOi10", "rHLcRS35yvs", "PIb6AZdTr-A", "0YhClMIo0LY", "hTWKbfoikeg", "K3ISt2ziLkI", "dudY4xABKcQ", "tps5LOd009o", "IrLBE55tJvc", "DjPtwYunRq4", "lmX2WY5XNVg", "f4Mc-NYPHaQ", "0_yLS5mB5-k", "fLDR-YYK7jQ", "WyNSh1e7vIc", "T2_KNPT-TNg", "CD-E-LDc384", "mPYfd6PCmYY", "5Uyadzv2UBA", "4_tiv9v964k", "8Btq9PuwSxc"].map(v)
   },
   {
-    number: '07',
-    name: 'POLÍTICA BRASIL',
-    short: 'POLÍTICA',
-    videos: [
-      { id: 'jBx-kZ16T5A', title: 'Diretas Já em SP - Jornal Nacional (1984)' },
-      { id: 'WFi8eO8ObrI', title: 'Morte de Tancredo Neves - Fantástico (1985)' },
-      { id: 'ShYYB1ABwbk', title: 'A agonia de Tancredo Neves - Jornal Nacional (1985)' },
-      { id: 'XywPfKnZL4E', title: 'Promulgação da Constituição de 1988 - TV Senado' },
-      { id: '7wiNlnLBNCI', title: 'Discurso de Ulysses Guimarães na Assinatura da Constituição (1988)' },
-      { id: 'QoZ5J0P6bNc', title: '"Ódio e Nojo à Ditadura" - Ulysses Guimarães na Constituinte (1988)' },
-      { id: 'rZbelf6512c', title: 'Plano Cruzado e os Fiscais do Sarney - Jornal Nacional (1986)' },
-      { id: '4CsINDcIeG4', title: 'Debate Presidencial na Band - 1º Turno (17/07/1989)' },
-      { id: '57rC45Xen8A', title: 'Posse de Fernando Collor - Globo (1990)' },
-      { id: 'De2NpaBMhwc', title: 'Anúncio do Plano Collor - Jornal Nacional (1990)' },
-      { id: 'szjVZ1SQ4iI', title: 'Impeachment de Collor - Jornal Nacional Especial (1992)' },
-      { id: 'HlyD32kPFCY', title: 'Plantão Globo - Desaparecimento de Ulysses Guimarães (12/10/1992)' },
-      { id: 'Wli6rmU2MK4', title: 'Plebiscito de 1993 - Forma e Sistema de Governo' },
-      { id: 'Wxq6WbD8tw4', title: 'Lançamento do Plano Real - TV Globo (1994)' },
-      { id: 'L_HbmkdxmvE', title: 'Posse de Fernando Henrique Cardoso (1995)' },
-      { id: 'Igg170gb_ZI', title: 'Posse de Lula - Jornal Nacional (2003)' },
-      { id: 'AnztkujyG6Q', title: 'Posse de Dilma Rousseff - Jornal Nacional (2011)' },
-      { id: 'HDM6QGz07pM', title: 'Impeachment de Dilma Rousseff - Jornal Nacional (2016)' },
-      { id: 'dQwbg5YfE7I', title: 'Posse de Jair Bolsonaro - Faixa Presidencial (2019)' },
-      { id: 'l7poldHF6lw', title: 'Posse de Lula - Faixa na Rampa (2023)' },
-      { id: 'AYRo5TxjmqE', title: 'Atos de 8 de Janeiro em Brasília - Cobertura (2023)' },
-      { id: 'YVK06yjAAkI', title: 'Diretas Já: O Grito das Ruas - TV Senado (retrospectiva)' },
-      { id: 'nHSDx1ZLpxQ', title: 'Ditadura Militar, Diretas Já e a Constituinte de 1988 - Câmara dos Deputados (retrospectiva)' },
-      { id: 'QGL9uYoCFOo', title: 'Roda Viva — Ulysses Guimarães sobre o sistema eleitoral (1989, TV Cultura)' },
-      { id: 'QySRA-vYnPU', title: 'Lei da Anistia (1979) — Sessão no Congresso Nacional (Senado Federal, retrospectiva)' },
-      { id: 'OZ1g0G_F9Mo', title: 'Plano Real: 25 anos — Capítulo 1 (Câmara dos Deputados, retrospectiva)' },
-      { id: '0g2xt7LVPjM', title: 'Roda Viva Retrô — Paulo Brossard (1986, TV Cultura)' },
-      { id: 'ildN6lyXDNE', title: 'Discurso de Ailton Krenak na Assembleia Nacional Constituinte (1987, reupload)' },
-      { id: 'b9E5xUGj8qc', title: 'Senado 200 anos: Processos de Impeachment na história (TV Senado, retrospectiva)' }
-    ]
+    number: "07",
+    name: "POLÍTICA BRASIL",
+    short: "POLÍTICA",
+    videos: ["jBx-kZ16T5A", "WFi8eO8ObrI", "ShYYB1ABwbk", "XywPfKnZL4E", "7wiNlnLBNCI", "QoZ5J0P6bNc", "rZbelf6512c", "4CsINDcIeG4", "57rC45Xen8A", "De2NpaBMhwc", "szjVZ1SQ4iI", "HlyD32kPFCY", "Wli6rmU2MK4", "Wxq6WbD8tw4", "L_HbmkdxmvE", "Igg170gb_ZI", "AnztkujyG6Q", "HDM6QGz07pM", "dQwbg5YfE7I", "l7poldHF6lw", "AYRo5TxjmqE", "YVK06yjAAkI", "nHSDx1ZLpxQ", "QGL9uYoCFOo", "QySRA-vYnPU", "OZ1g0G_F9Mo", "0g2xt7LVPjM", "ildN6lyXDNE", "b9E5xUGj8qc"].map(v)
   },
   {
-    number: '08',
-    name: 'GIRO PELO MUNDO',
-    short: 'MUNDO',
-    videos: [
-      { id: 'PZHx4unEvzU', title: 'Queda do Muro de Berlim - Jornal Nacional (1989)' },
-      { id: 'b6Gguu9TsO8', title: 'Libertação de Nelson Mandela - Jornal Nacional (1990)' },
-      { id: 'NNFB-spfUBQ', title: 'Anúncio da Morte de Ayrton Senna - Rede Globo (1994)' },
-      { id: 'c7vsbBJFQ5A', title: 'Jornal Nacional - Morte de Ayrton Senna (02/05/1994)' },
-      { id: 'suE0kDUSQS0', title: 'Brasil Tetracampeão Mundial - Galvão Bueno (1994)' },
-      { id: '2NRclvjBgCM', title: 'Plantão da Globo - Morte da Princesa Diana (1997)' },
-      { id: 'sqavUQto31k', title: 'Plantão 11 de Setembro - Carlos Nascimento (2001)' },
-      { id: 'ni5dZ11a_g4', title: 'Brasil Pentacampeão Mundial - Final Copa 2002' },
-      { id: 'v8B6WQd0jUs', title: 'Memória Globo - Morte do Papa João Paulo II (2005)' },
-      { id: '_l-qswkZomU', title: 'Jornal Nacional - Morte de Michael Jackson (2009)' },
-      { id: 'RZ7MAQ4aBGM', title: 'Plantão da Globo - Morte de Nelson Mandela (2013)' },
-      { id: 'FGh0NHW7AHo', title: 'Plantão da Globo - Morte da Rainha Elizabeth II (2022)' },
-      { id: 'g9-cxHdJG6k', title: 'Plantão da Globo - Morte de Pelé (2022)' },
-      { id: 'xW5-CrIAwjs', title: 'Louise Brown (1978), 1º bebê de proveta do mundo — 40 anos, TODAY (retrospectiva)' },
-      { id: 'EXk6I2F8FIo', title: 'Louise Brown (1978): a história do 1º bebê de proveta do mundo — Retro Report (retrospectiva)' },
-      { id: 'T23-2gVyvws', title: 'Ovelha Dolly (nascida 1996, anunciada 1997): 1º mamífero clonado de célula somática adulta — British Pathé' },
-      { id: 'bVDu_i5GSoU', title: 'Ovelha Dolly (24/02/1997): 1º mamífero clonado de célula somática adulta (arquivo)' },
-      { id: '-Qry1gYYDCA', title: 'Dolly the Sheep (24/02/1997) — ABC News (arquivo)' },
-      { id: 'uzJytEuCQ78', title: 'Ovelha Dolly (1996/1997): 1º mamífero clonado de célula adulta — Metrópoles (retrospectiva)' },
-      { id: 'dMKG6OhQfF8', title: 'Lançamento do Telescópio Espacial Hubble (1990) — CBS News (arquivo)' },
-      { id: 'g0-yCZ4NqQg', title: 'Acidente do Ônibus Espacial Challenger (1986, arquivo)' },
-      { id: 'O690taLv5Yc', title: 'Acidente Nuclear de Chernobyl (1986) — Cobertura TV Globo (arquivo)' },
-      { id: 'Yi_5xbd5xdE', title: 'Nadia Comaneci — Primeiro "10 Perfeito" em Montreal (1976 — Olympic Games)' },
-      { id: 'VlbC8q4VkL4', title: 'Michael Jordan — Último jogo pelos Bulls, Finais da NBA (1998 — NBA)' },
-      { id: 'o-urnlaJpOA', title: 'Usain Bolt — Recorde Mundial dos 100m (9s69) em Pequim (2008 — Olympic Games)' },
-      { id: 'freX6WB8Cag', title: 'Erradicação da varíola (marco 1980) — 40 anos, OMS (2020, retrospectiva histórica)' },
-      { id: 'lk1UZSObwjs', title: 'HIV/AIDS — 36 anos depois, CBS Sunday Morning (2017, retrospectiva histórica)' },
-      { id: 'nt2kbjjkC1o', title: 'Barney Clark (1982): 1º paciente com coração artificial permanente — ABC Nightline (1983, arquivo)' },
-      { id: 'XvVOgS9jWn0', title: 'Mars Pathfinder (1997) — Especial 20 anos, NASA JPL (2017, retrospectiva)' },
-      { id: 'aty-PMtS7Dc', title: 'Voyager (1990): "Retrato de Família" e o Pálido Ponto Azul — NASA JPL (arquivo)' },
-      { id: 'hgA4HUfpyF4', title: 'Acidente do Ônibus Espacial Challenger (1986) — CBS News (arquivo)' },
-      { id: '-euNiLdcu_I', title: 'Acidente do Ônibus Espacial Columbia (01/02/2003, reentrada) — ABC News (arquivo)' },
-      { id: 'dwvKE9-4jc8', title: 'Acidente do Ônibus Espacial Columbia (2003, reentrada) — Jornal Nacional (Globo, arquivo)' },
-      { id: '2X0Hghl3SYk', title: 'Telescópio Hubble: 1ª Missão de Manutenção (1993) — NASA Goddard (retrospectiva)' },
-      { id: 'Gr_AF_AB1AU', title: 'Telescópio Hubble: Hubble Deep Field (1995) — NASA Goddard (retrospectiva)' }
-    ]
+    number: "08",
+    name: "GIRO PELO MUNDO",
+    short: "MUNDO",
+    videos: ["PZHx4unEvzU", "b6Gguu9TsO8", "NNFB-spfUBQ", "c7vsbBJFQ5A", "suE0kDUSQS0", "2NRclvjBgCM", "sqavUQto31k", "ni5dZ11a_g4", "v8B6WQd0jUs", "_l-qswkZomU", "RZ7MAQ4aBGM", "FGh0NHW7AHo", "g9-cxHdJG6k", "xW5-CrIAwjs", "EXk6I2F8FIo", "T23-2gVyvws", "bVDu_i5GSoU", "-Qry1gYYDCA", "uzJytEuCQ78", "dMKG6OhQfF8", "g0-yCZ4NqQg", "O690taLv5Yc", "Yi_5xbd5xdE", "VlbC8q4VkL4", "o-urnlaJpOA", "freX6WB8Cag", "lk1UZSObwjs", "nt2kbjjkC1o", "XvVOgS9jWn0", "aty-PMtS7Dc", "hgA4HUfpyF4", "-euNiLdcu_I", "dwvKE9-4jc8", "2X0Hghl3SYk", "Gr_AF_AB1AU"].map(v)
   },
   {
-    number: '09',
-    name: 'CINEMA — TRAILERS',
-    short: 'CINEMA',
-    videos: [
-      { id: 'nGrW-OR2uDk', title: 'O Exterminador do Futuro (1984) — Trailer oficial (MGM)' },
-      { id: 'BuBD2s2NmEM', title: 'O Exterminador do Futuro 2 (1991) — Trailer comemorativo de 35 anos (STUDIOCANAL)' },
-      { id: 'ez6WQ7IX72U', title: 'De Volta para o Futuro (1985) — Trailer comemorativo de 40 anos (Universal Pictures)' },
-      { id: 'g24fYA3pXKI', title: 'Jurassic Park (1993) — Trailer original (Universal Pictures)' },
-      { id: 'wZNInG8kSiA', title: 'E.T. — O Extraterrestre (1982) — Trailer oficial (Universal Pictures)' },
-      { id: 'D4eJx-0g3Do', title: 'Matrix (1999) — Trailer original de cinema (Warner Bros.)' },
-      { id: 'oHY7D7K58BM', title: 'Titanic (1997) — Trailer comemorativo de 25 anos (Paramount Pictures)' },
-      { id: '-Hk-LYcavrw', title: 'Rocky: Um Lutador (1976, pré-anos 80) — Trailer oficial (MGM)' },
-      { id: '4qjV0bB2V0Q', title: 'Rocky IV: Rocky vs. Drago (versão remontada 2021) — Trailer oficial (MGM)' },
-      { id: '5PSNL1qE6VY', title: 'Avatar (2009, pós-anos 80/90) — Trailer oficial HD (20th Century Studios)' },
-      { id: '8r01mk6F_Pk', title: 'Jurassic Park (1993) — Bastidores: Criando os Dinossauros (documentário/making-of)' },
-      { id: 'AfUgRg4tjSY', title: 'O Exterminador do Futuro 2 (1991) — Bastidores e efeitos visuais (making-of)' },
-      { id: 'SJp8Csbm5AY', title: 'Titanic (1997) — Bastidores das filmagens (making-of)' }
-    ]
-  }
+    number: "09",
+    name: "NOVELAS & CINEMA",
+    short: "CINEMA",
+    videos: ["MJ5S5GIESdY", "8Lbj2Ij4yTs", "LIvxtftrlxA", "8Btq9PuwSxc", "ezbkl0oafVg", "D4lmusKvbHc", "fLDR-YYK7jQ", "mPYfd6PCmYY", "2KnZac176Hs", "IH6_CA_ocqY", "E9pJa7GIR1Y", "kbwG-40uxWg"].map(v)
+  },
 ];
 
 export const DEFAULT_VHS_TAPES = [
   {
-    id: 'vhs-comerciais',
-    label: 'COMERCIAIS 80/90',
-    brand: 'BASF E-180',
-    code: 'E-180',
-    accent: '#c93b2b',
+    id: "vhs-comerciais",
+    label: "COMERCIAIS & JINGLES",
+    labelEn: "COMMERCIALS & JINGLES",
+    description: "Publicidade brasileira clássica, campanhas e jingles dos anos 80 e 90.",
+    descriptionEn: "Classic Brazilian commercials, ad campaigns and jingles from the 80s & 90s.",
+    brand: "BASF E-180",
+    code: "E-180",
+    accent: "#c93b2b",
     custom: false,
-    videos: [
-      { id: 'YhzpKfMQzbg', title: 'Sadia - "Tá querendo me enganar, é?" (1984)' },
-      { id: 'xehmV7XdmbA', title: 'Valisère - O Primeiro Sutiã (1987)' },
-      { id: '8xKIPZZSX9s', title: 'Parmalat - Mamíferos (1996)' },
-      { id: 'xU9wy5il7iU', title: 'Não esqueça a minha Caloi' },
-      { id: 'iDocol3-GaM', title: 'Guaraná Antarctica - Pipoca com Guaraná (1991)' },
-      { id: 'VvSWkpIGzYs', title: 'Brinquedos Estrela (Anos 80)' },
-      { id: 'cUEdhzzyB6Q', title: 'Garoto - Compre Baton (1996)' },
-      { id: 'erlxsT1Ucp8', title: 'Comercial Chambinho - Chambourcy (Anos 80)' },
-      { id: 'NnLjj2G0hx4', title: 'Não é assim uma Brastemp (1991)' },
-      { id: 'ZiFnwyFw3vw', title: 'Poupança Bamerindus - O Tempo Passa, O Tempo Voa' },
-      { id: '0YhClMIo0LY', title: 'Comercial Caloi - Turma da Mônica (1981)' },
-      { id: 'K3ISt2ziLkI', title: 'Bombril - Carlos Moreno "Piada Suja" (1997)' },
-      { id: 'ZZ7w8RIKt6M', title: 'Danoninho - Me dá, me dá (1989)' },
-      { id: '9sZl4o7zKrg', title: 'Tio da Sukita (Anos 90)' },
-      { id: '4RzDteXyaA8', title: 'Coca-Cola - É Isso Aí (1987)' },
-      { id: 'lmX2WY5XNVg', title: 'Banco Nacional - Ayrton Senna (1991)' },
-      { id: 'jAJIdC9YRmk', title: 'Brahma - Tartarugas (Anos 90)' },
-      { id: 'E-8__DZ6pow', title: 'Bombril - Carlos Moreno (1978)' },
-      { id: 'Gn9bdgUyklw', title: 'Café Seleto - Depois de um sono bom' },
-      { id: 'Z96cQX-5Y48', title: 'DDDrin - Comercial Clássico' },
-      { id: '-t2J630DyE4', title: 'Guaraná Taí - Propaganda (Anos 80)' },
-      { id: 'foXx_SKLe3k', title: 'Cotonetes Johnson & Johnson - Banheira (1978)' },
-      { id: 'hE3RPxhxMtg', title: 'Parmalat - Mamíferos Crescidos' },
-      { id: '053BPWEtdIU', title: 'Comerciais Antigos - 1989 e 1990' },
-      { id: 'HgwXMPxI-BM', title: 'Festival de Comerciais dos Anos 80' },
-      { id: 'OF6ukeRkhnM', title: 'Comerciais Antigos Anos 70, 80 & 90' },
-      { id: 'sbSbatnF3hU', title: 'Varig - Comercial de Fim de Ano (Anos 90)' },
-      { id: 'tbzi3C6v_1c', title: 'Varig - Jingle Clássico (Meninas Cantoras de Petrópolis)' },
-      { id: 'P5Kradn6gS0', title: 'Mappin - Liquidação (1992)' },
-      { id: 'STM2QhYif7Y', title: 'Mappin - Comercial Clássico (1984)' },
-      { id: 'oHMQpDutpvw', title: 'Mesbla - Natal (1997)' },
-      { id: '1vPrGev3uz4', title: 'Sadia (1989) - Antônio Fagundes, Ana Moser e Regina Duarte' },
-      { id: 'WwgzMnHCkVA', title: 'C&A - Oferta Férias (1993)' },
-      { id: 'ZIcaePmRvtU', title: 'Leite Moça - Comercial Clássico (Anos 90)' },
-      { id: 'rbfd7cso91E', title: 'Neston - Comercial Globo (1986)' },
-      { id: 'YUhVnmZ4qE0', title: 'Biotônico Fontoura - Angélica (1996)' },
-      { id: 'tUYJsnKSptw', title: 'Sadia - Comercial Clássico (Anos 80)' },
-      { id: 'WyNSh1e7vIc', title: 'Faber-Castell — Lápis de cor Aquarela (1983, reupload)' },
-      { id: 'JHrtKoJKErA', title: 'Duchas Corona — Comercial (1980, Arquivo Nacional)' },
-      { id: 'Q5M63fGbuIk', title: 'Tec Toy — Pense Bem (1989, reupload)' },
-      { id: 'ISwJdVBJ_wE', title: 'Nestlé Suflair — Comercial (1985, reupload)' },
-      { id: 'Q5Rq2fcTkBQ', title: 'Banco Nacional — Comercial de Natal (1987, reupload)' },
-      { id: 'iGaWpvvzGvA', title: 'Omo — Comercial Clássico (Anos 80, reupload)' },
-      { id: '5Uyadzv2UBA', title: 'Guaraná Antarctica — Pizza com Guaraná (1991, reupload)' },
-      { id: 'B00StChRw1M', title: 'Gelol — Comercial Clássico (1990, reupload)' },
-      { id: 'WyVHfEZEoYs', title: 'Honda — Na Cama com Pijama (1994, reupload)' },
-      { id: 'oIq_l3BQv_s', title: 'Casas Bahia — Antonio Casale (1995, reupload)' },
-      { id: 'lE8HUZhc6zE', title: 'Banco Itaú — Comercial Clássico (Anos 90, reupload)' },
-      { id: '2nO1wekYB2A', title: 'Mundial — Tesourinha Mickey e Minnie (1992, reupload)' }
-    ]
+    videos: ["xU9wy5il7iU", "VvSWkpIGzYs", "erlxsT1Ucp8", "ZiFnwyFw3vw", "0YhClMIo0LY", "ZZ7w8RIKt6M", "4RzDteXyaA8", "E-8__DZ6pow", "Gn9bdgUyklw", "Z96cQX-5Y48", "-t2J630DyE4", "foXx_SKLe3k", "HgwXMPxI-BM", "YhzpKfMQzbg", "xehmV7XdmbA", "STM2QhYif7Y", "rbfd7cso91E", "1vPrGev3uz4", "tUYJsnKSptw", "WyNSh1e7vIc", "JHrtKoJKErA", "Q5M63fGbuIk", "ISwJdVBJ_wE", "Q5Rq2fcTkBQ", "iGaWpvvzGvA", "8xKIPZZSX9s", "iDocol3-GaM", "cUEdhzzyB6Q", "NnLjj2G0hx4", "K3ISt2ziLkI", "9sZl4o7zKrg", "lmX2WY5XNVg", "jAJIdC9YRmk", "hE3RPxhxMtg", "IrLBE55tJvc", "lT-_bpNWg0Q", "uwzGpbOq2Fc", "053BPWEtdIU", "OF6ukeRkhnM", "PEbcnbjQQUg", "sbSbatnF3hU", "tbzi3C6v_1c", "P5Kradn6gS0", "oHMQpDutpvw", "WwgzMnHCkVA", "ZIcaePmRvtU", "YUhVnmZ4qE0", "5Uyadzv2UBA", "B00StChRw1M", "WyVHfEZEoYs", "oIq_l3BQv_s", "lE8HUZhc6zE", "2nO1wekYB2A"].map(v),
+    reserveVideos: [].map(v)
   },
   {
-    id: 'vhs-mtv',
-    label: 'CLIPES MTV',
-    brand: 'TDK T-120',
-    code: 'T-120',
-    accent: '#e6b822',
+    id: "vhs-musica",
+    label: "MÚSICA & CLIPES",
+    labelEn: "MUSIC & CLIPS",
+    description: "Acervo MTV, rock brasileiro e internacional, Rock in Rio e musicais na TV.",
+    descriptionEn: "MTV archive, Brazilian & international rock, Rock in Rio and TV performances.",
+    brand: "TDK T-120",
+    code: "T-120",
+    accent: "#e6b822",
     custom: false,
-    videos: [
-      { id: 'Rauz5mvzVyo', title: 'Queen - Love Of My Life (Rock in Rio 1985)' },
-      { id: 'LMp7JRcuxXA', title: 'Os Paralamas do Sucesso - Óculos (Rock in Rio 1985)' },
-      { id: '2khOoaB5gUo', title: 'Barão Vermelho - Pro Dia Nascer Feliz (Rock in Rio 1985)' },
-      { id: '8ba97Hi0yUc', title: 'Rita Lee - Rock in Rio (1985)' },
-      { id: 'l4KK7ec16XA', title: 'Rock in Rio 1985 - Reportagem de Paulo Sisinno' },
-      { id: 'Z6giPh_qD9k', title: 'Sala de Som - Reportagem Rock in Rio (1985)' },
-      { id: 'ftPdUVeAp-c', title: 'O primeiro Rock in Rio (1985) - Histórias do Acervo O Globo (retrospectiva)' },
-      { id: 'QdAzG8d6hjI', title: 'Astrid Fontenelle abrindo a MTV Brasil (20/10/1990)' },
-      { id: 'B2-kmXOeiNw', title: 'Reportagens: Michael Jackson no Brasil (1996, arquivo)' },
-      { id: 'djV11Xbc914', title: 'a-ha - Take On Me' },
-      { id: 'aGCdLKXNF3w', title: 'Tears For Fears - Everybody Wants To Rule The World' },
-      { id: 'qHJ8CIM4jCw', title: 'Legião Urbana - Tempo Perdido' },
-      { id: 'sOnqjkJTMaA', title: 'Michael Jackson - Thriller' },
-      { id: 'PIb6AZdTr-A', title: 'Cyndi Lauper - Girls Just Want To Have Fun' },
-      { id: 's__rX_WL100', title: 'Madonna - Like A Virgin (1984)' },
-      { id: '6p-lDYPR2P8', title: 'Madonna - Material Girl (1985)' },
-      { id: 'GaJcBJQi7bY', title: 'Prince & The Revolution - Purple Rain (1984)' },
-      { id: 'hTWKbfoikeg', title: 'Nirvana - Smells Like Teen Spirit' },
-      { id: 'lDK9QqIzhwk', title: 'Bon Jovi - Livin\' On A Prayer' },
-      { id: '1w7OgIMMRc4', title: 'Guns N\' Roses - Sweet Child O\' Mine' },
-      { id: 'f4Mc-NYPHaQ', title: 'Queen - I Want To Break Free' },
-      { id: '6hzrDeceEKc', title: 'Oasis - Wonderwall' },
-      { id: 'xwtdhWltSIg', title: 'R.E.M. - Losing My Religion' },
-      { id: 'k2C5TjS2sh4', title: 'Roxette - It Must Have Been Love' },
-      { id: 'aGSKrC7dGcY', title: 'Depeche Mode - Enjoy the Silence' },
-      { id: 'CxKWTzr-k6s', title: 'Pearl Jam - Even Flow' },
-      { id: 'GLvohMXgcBo', title: 'Red Hot Chili Peppers - Under The Bridge' },
-      { id: 'dudY4xABKcQ', title: 'RPM - Olhar 43 (Mixto Quente)' },
-      { id: '2hEYNRn7rRo', title: 'Os Paralamas do Sucesso - Meu Erro' },
-      { id: 'OUs-0m4pTAI', title: 'Engenheiros do Hawaii - Infinita Highway' },
-      { id: 'DjPtwYunRq4', title: 'Skank - Garota Nacional' },
-      { id: 'FkXWfreN2QA', title: 'Raimundos - Mulher de Fases' },
-      { id: 'cvznde5nc_s', title: 'Titãs - Epitáfio' },
-      { id: 'HzbOhR_b0XM', title: 'Charlie Brown Jr. - Zóio de Lula' },
-      { id: 'nU1XBt54DLM', title: 'Cássia Eller - Malandragem' },
-      { id: 'dQw4w9WgXcQ', title: 'Rick Astley - Never Gonna Give You Up' },
-      { id: 'qeMFqkcPYcg', title: 'Eurythmics - Sweet Dreams (Are Made Of This) (1983)' },
-      { id: 'wTP2RUD_cL0', title: 'Dire Straits - Money For Nothing (1985)' },
-      { id: 'OMOGaugKpzs', title: 'The Police - Every Breath You Take (1983)' },
-      { id: 'VbD_kBJc_gI', title: 'David Bowie - Let\'s Dance (1983)' },
-      { id: 'MDkU8dYHCwk', title: 'Lulu Santos - Tempos Modernos (1982, reupload)' },
-      { id: '47ZKNyqn2RU', title: 'Cazuza - Exagerado (1985, Vídeo Oficial)' },
-      { id: 'CD-E-LDc384', title: 'Metallica - Enter Sandman (1991)' },
-      { id: '6Ejga4kJUts', title: 'The Cranberries - Zombie (1994)' },
-      { id: 'XFkzRNyygfk', title: 'Radiohead - Creep (1992/1993)' },
-      { id: 'vF1Ad3hrdzY', title: 'O Rappa - Minha Alma (A Paz Que Eu Não Quero) (1999)' },
-      { id: '2AcgAJZ5MvA', title: 'Cidade Negra - Onde Você Mora (1994, reupload)' },
-      { id: 'UVab41Zn7Yc', title: 'Chico Science & Nação Zumbi - A Cidade (1994, reupload)' }
-    ]
+    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU", "qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "iB_fwzOE4_Q", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "Z6giPh_qD9k", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "Rora-tWsEsE", "vKMblxgqdaU", "DyO7vCWmTWI", "tdtmU6WAWvM", "WopxDvNGv8I", "aZfhZ1wVTV0"].map(v),
+    reserveVideos: [].map(v)
   },
   {
-    id: 'vhs-vinhetas',
-    label: 'ARQUIVO TV BRASIL',
-    brand: 'SONY DYNAMICRON',
-    code: 'HG-120',
-    accent: '#2684d4',
+    id: "vhs-humor",
+    label: "HUMOR & COMÉDIA",
+    labelEn: "HUMOR & COMEDY",
+    description: "Os Trapalhões, A Praça É Nossa, Chaves e clássicos da comédia com Jerry Lewis.",
+    descriptionEn: "Os Trapalhões, A Praça É Nossa, Chaves and classic comedy with Jerry Lewis.",
+    brand: "SONY HG-120",
+    code: "HG-120",
+    accent: "#2684d4",
     custom: false,
-    videos: [
-      { id: 'Z0jO4QIRYyo', title: 'Fantástico - Abertura Clássica Anos 80' },
-      { id: 'PzmqkQx-0w8', title: 'TV Colosso - Abertura Original (1993)' },
-      { id: 'Vrf4mdnOi10', title: 'Castelo Rá-Tim-Bum - Abertura' },
-      { id: 'T2_KNPT-TNg', title: 'Mundo da Lua — Abertura, TV Cultura (1991, reupload)' },
-      { id: 'wZER3S_cd8Q', title: 'Rá-Tim-Bum — Abertura, TV Cultura (1990, reupload)' },
-      { id: 'obYU3ZMpNhg', title: 'Xou da Xuxa - Abertura Clássica' },
-      { id: 'gpPUsXyqh3s', title: 'Roda Viva — Ayrton Senna (1986, TV Cultura)' },
-      { id: 'MhUYojQfCYA', title: 'Gustavo Kuerten campeão de Roland-Garros (1997)' },
-      { id: 'jmnFa9lAXHg', title: '"O Guga" - Vitória em Roland-Garros 1997 (retrospectiva oficial)' },
-      { id: '8zA7DFpplZY', title: 'Fertilização in vitro: 45 anos — Louise Brown (1978) e Brasil (1984) (retrospectiva SBT Brasil)' },
-      { id: 'GdvrjQ5zLSU', title: 'Anna Paula Caldeira (1984): 1º bebê de proveta do Brasil — São José dos Pinhais (retrospectiva)' },
-      { id: 'tGACrYf63w8', title: 'Técnica do bebê de proveta completa 40 anos — Band Jornalismo (retrospectiva)' },
-      { id: 'kEuFIQhJvVA', title: '1º transplante de coração no Brasil (1968, Dr. Zerbini) — 50 anos REDEVIDA (retrospectiva)' },
-      { id: 'YvE09tDb_Ls', title: 'Roda Viva Retrô — Hebe Camargo (1987, TV Cultura)' },
-      { id: 'bFKZEgM1j90', title: 'Oscar Schmidt (46 pts) — Brasil x EUA, Final Pan-Americano de Basquete (1987)' },
-      { id: 'fUWyQb7y5DU', title: 'Vôlei Masculino: Brasil x Holanda — Final Ouro em Barcelona (1992)' },
-      { id: 'm1Nd6QOPuVE', title: 'Estreia da MTV Brasil na TV (1990)' },
-      { id: 'IrLBE55tJvc', title: 'Intervalo Comercial - Rede Globo (1992)' },
-      { id: 'lT-_bpNWg0Q', title: 'Intervalo Comercial - SBT (1990)' },
-      { id: 'uwzGpbOq2Fc', title: 'Intervalos - Rede Manchete (1993)' },
-      { id: 'jafojDhGEfM', title: 'Roda Viva — Dercy Gonçalves (06/04/1987, TV Cultura)' },
-      { id: 'f-hXS8tOfQc', title: 'Vinhetas Rede Globo 1990–1999' },
-      { id: 'nhFvNXub8eM', title: 'Vinhetas Rede Manchete (1983–1999)' },
-      { id: 'wIJ6McvHGVg', title: 'Vídeo Show - Abertura (1990–1996)' },
-      { id: 'GTgp5m6Y3ps', title: 'Abertura Globo Repórter Anos 80 e 90' },
-      { id: 'pKDzO72xRKU', title: 'Vinheta Sessão da Tarde (1999)' },
-      { id: 'bbXPDvR9kNw', title: 'Cronologia de Vinhetas da Tela Quente' },
-      { id: 'o8ogvGP2-QI', title: 'Jornal Nacional - Escalada (1989)' },
-      { id: '7DYomde2YEc', title: 'Vinheta Plantão da Globo' },
-      { id: 'hGj29N6CP1M', title: 'Vinheta TV Record - Anos 80' },
-      { id: 'QETexLdMYQk', title: 'Vinhetas Clássicas da TV' },
-      { id: 'PEbcnbjQQUg', title: 'Jingles Antigos de Rádio & TV' }
-    ]
+    videos: ["N8ejlvWLxzI", "xu7P9MXqV2A", "ywqUVs4Ntao", "1OUHVBhzb54", "vvGZuUjCIvE", "rHLcRS35yvs"].map(v),
+    reserveVideos: ["bewXLpN8wxc"].map(v)
   },
   {
-    id: 'vhs-politica-br',
-    label: 'POLÍTICA BRASIL',
-    brand: 'MAXELL T-120',
-    code: 'T-120',
-    accent: '#8055c9',
+    id: "vhs-auditorio-tv",
+    label: "AUDITÓRIO & TV",
+    labelEn: "VARIETY & TV",
+    description: "Chacrinha, Raul Gil, Bolinha, Faustão, Silvio Santos, Gugu, aberturas e Roda Viva.",
+    descriptionEn: "Chacrinha, Raul Gil, Bolinha, Faustão, Silvio Santos, Gugu, openings & Roda Viva.",
+    brand: "MAXELL T-120",
+    code: "T-120",
+    accent: "#8055c9",
     custom: false,
-    videos: [
-      { id: 'jBx-kZ16T5A', title: 'Diretas Já em SP - Jornal Nacional (1984)' },
-      { id: 'WFi8eO8ObrI', title: 'Morte de Tancredo Neves - Fantástico (1985)' },
-      { id: 'ShYYB1ABwbk', title: 'A agonia de Tancredo Neves - Jornal Nacional (1985)' },
-      { id: 'XywPfKnZL4E', title: 'Promulgação da Constituição de 1988 - TV Senado' },
-      { id: '7wiNlnLBNCI', title: 'Discurso de Ulysses Guimarães na Assinatura da Constituição (1988)' },
-      { id: 'QoZ5J0P6bNc', title: '"Ódio e Nojo à Ditadura" - Ulysses Guimarães na Constituinte (1988)' },
-      { id: 'rZbelf6512c', title: 'Plano Cruzado e os Fiscais do Sarney - Jornal Nacional (1986)' },
-      { id: '4CsINDcIeG4', title: 'Debate Presidencial na Band - 1º Turno (17/07/1989)' },
-      { id: '57rC45Xen8A', title: 'Posse de Fernando Collor - Globo (1990)' },
-      { id: 'De2NpaBMhwc', title: 'Anúncio do Plano Collor - Jornal Nacional (1990)' },
-      { id: 'szjVZ1SQ4iI', title: 'Impeachment de Collor - Jornal Nacional Especial (1992)' },
-      { id: 'HlyD32kPFCY', title: 'Plantão Globo - Desaparecimento de Ulysses Guimarães (12/10/1992)' },
-      { id: 'Wli6rmU2MK4', title: 'Plebiscito de 1993 - Forma e Sistema de Governo' },
-      { id: 'Wxq6WbD8tw4', title: 'Lançamento do Plano Real - TV Globo (1994)' },
-      { id: 'L_HbmkdxmvE', title: 'Posse de Fernando Henrique Cardoso (1995)' },
-      { id: 'Igg170gb_ZI', title: 'Posse de Lula - Jornal Nacional (2003)' },
-      { id: 'AnztkujyG6Q', title: 'Posse de Dilma Rousseff - Jornal Nacional (2011)' },
-      { id: 'HDM6QGz07pM', title: 'Impeachment de Dilma Rousseff - Jornal Nacional (2016)' },
-      { id: 'dQwbg5YfE7I', title: 'Posse de Jair Bolsonaro - Faixa Presidencial (2019)' },
-      { id: 'l7poldHF6lw', title: 'Posse de Lula - Faixa na Rampa (2023)' },
-      { id: 'AYRo5TxjmqE', title: 'Atos de 8 de Janeiro em Brasília - Cobertura (2023)' },
-      { id: 'YVK06yjAAkI', title: 'Diretas Já: O Grito das Ruas - TV Senado (retrospectiva)' },
-      { id: 'nHSDx1ZLpxQ', title: 'Ditadura Militar, Diretas Já e a Constituinte de 1988 - Câmara dos Deputados (retrospectiva)' },
-      { id: 'QGL9uYoCFOo', title: 'Roda Viva — Ulysses Guimarães sobre o sistema eleitoral (1989, TV Cultura)' },
-      { id: 'QySRA-vYnPU', title: 'Lei da Anistia (1979) — Sessão no Congresso Nacional (Senado Federal, retrospectiva)' },
-      { id: 'OZ1g0G_F9Mo', title: 'Plano Real: 25 anos — Capítulo 1 (Câmara dos Deputados, retrospectiva)' },
-      { id: '0g2xt7LVPjM', title: 'Roda Viva Retrô — Paulo Brossard (1986, TV Cultura)' },
-      { id: 'ildN6lyXDNE', title: 'Discurso de Ailton Krenak na Assembleia Nacional Constituinte (1987, reupload)' },
-      { id: 'b9E5xUGj8qc', title: 'Senado 200 anos: Processos de Impeachment na história (TV Senado, retrospectiva)' }
-    ]
+    videos: ["bAt5vWdX0YM", "TOuiKWKhrzY", "522LAo6dgYI", "bHCIrJRzv0o", "MStynP79uRE", "gpPUsXyqh3s", "TrO6VNxLbZI", "ImtAUe9RV4s", "bvEnM4HvIl0", "tps5LOd009o", "wXoIjmei8k8", "LKaoYR8GKjk", "Z0jO4QIRYyo", "PzmqkQx-0w8", "YvE09tDb_Ls", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "jafojDhGEfM", "pKDzO72xRKU", "bbXPDvR9kNw", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "m1Nd6QOPuVE", "eBRf_Eqeo-g"].map(v),
+    reserveVideos: [].map(v)
   },
   {
-    id: 'vhs-giro-mundo',
-    label: 'GIRO PELO MUNDO',
-    brand: 'FUJI E-180',
-    code: 'E-180',
-    accent: '#1fa65a',
+    id: "vhs-novelas-cinema",
+    label: "NOVELAS & CINEMA",
+    labelEn: "SOAP OPERAS & CINEMA",
+    description: "Roque Santeiro, bastidores da TV e trailers dublados/legendados em português.",
+    descriptionEn: "Roque Santeiro, TV behind-the-scenes and Portuguese dubbed/subtitled trailers.",
+    brand: "PANASONIC T-160",
+    code: "T-160",
+    accent: "#1fa65a",
     custom: false,
-    videos: [
-      { id: 'PZHx4unEvzU', title: 'Queda do Muro de Berlim - Jornal Nacional (1989)' },
-      { id: 'b6Gguu9TsO8', title: 'Libertação de Nelson Mandela - Jornal Nacional (1990)' },
-      { id: 'NNFB-spfUBQ', title: 'Anúncio da Morte de Ayrton Senna - Rede Globo (1994)' },
-      { id: 'c7vsbBJFQ5A', title: 'Jornal Nacional - Morte de Ayrton Senna (02/05/1994)' },
-      { id: 'suE0kDUSQS0', title: 'Brasil Tetracampeão Mundial - Galvão Bueno (1994)' },
-      { id: '2NRclvjBgCM', title: 'Plantão da Globo - Morte da Princesa Diana (1997)' },
-      { id: 'sqavUQto31k', title: 'Plantão 11 de Setembro - Carlos Nascimento (2001)' },
-      { id: 'ni5dZ11a_g4', title: 'Brasil Pentacampeão Mundial - Final Copa 2002' },
-      { id: 'v8B6WQd0jUs', title: 'Memória Globo - Morte do Papa João Paulo II (2005)' },
-      { id: '_l-qswkZomU', title: 'Jornal Nacional - Morte de Michael Jackson (2009)' },
-      { id: 'RZ7MAQ4aBGM', title: 'Plantão da Globo - Morte de Nelson Mandela (2013)' },
-      { id: 'FGh0NHW7AHo', title: 'Plantão da Globo - Morte da Rainha Elizabeth II (2022)' },
-      { id: 'g9-cxHdJG6k', title: 'Plantão da Globo - Morte de Pelé (2022)' },
-      { id: 'xW5-CrIAwjs', title: 'Louise Brown (1978), 1º bebê de proveta do mundo — 40 anos, TODAY (retrospectiva)' },
-      { id: 'EXk6I2F8FIo', title: 'Louise Brown (1978): a história do 1º bebê de proveta do mundo — Retro Report (retrospectiva)' },
-      { id: 'T23-2gVyvws', title: 'Ovelha Dolly (nascida 1996, anunciada 1997): 1º mamífero clonado de célula somática adulta — British Pathé' },
-      { id: 'bVDu_i5GSoU', title: 'Ovelha Dolly (24/02/1997): 1º mamífero clonado de célula somática adulta (arquivo)' },
-      { id: '-Qry1gYYDCA', title: 'Dolly the Sheep (24/02/1997) — ABC News (arquivo)' },
-      { id: 'uzJytEuCQ78', title: 'Ovelha Dolly (1996/1997): 1º mamífero clonado de célula adulta — Metrópoles (retrospectiva)' },
-      { id: 'dMKG6OhQfF8', title: 'Lançamento do Telescópio Espacial Hubble (1990) — CBS News (arquivo)' },
-      { id: 'g0-yCZ4NqQg', title: 'Acidente do Ônibus Espacial Challenger (1986, arquivo)' },
-      { id: 'O690taLv5Yc', title: 'Acidente Nuclear de Chernobyl (1986) — Cobertura TV Globo (arquivo)' },
-      { id: 'Yi_5xbd5xdE', title: 'Nadia Comaneci — Primeiro "10 Perfeito" em Montreal (1976 — Olympic Games)' },
-      { id: 'VlbC8q4VkL4', title: 'Michael Jordan — Último jogo pelos Bulls, Finais da NBA (1998 — NBA)' },
-      { id: 'o-urnlaJpOA', title: 'Usain Bolt — Recorde Mundial dos 100m (9s69) em Pequim (2008 — Olympic Games)' },
-      { id: 'freX6WB8Cag', title: 'Erradicação da varíola (marco 1980) — 40 anos, OMS (2020, retrospectiva histórica)' },
-      { id: 'lk1UZSObwjs', title: 'HIV/AIDS — 36 anos depois, CBS Sunday Morning (2017, retrospectiva histórica)' },
-      { id: 'nt2kbjjkC1o', title: 'Barney Clark (1982): 1º paciente com coração artificial permanente — ABC Nightline (1983, arquivo)' },
-      { id: 'XvVOgS9jWn0', title: 'Mars Pathfinder (1997) — Especial 20 anos, NASA JPL (2017, retrospectiva)' },
-      { id: 'aty-PMtS7Dc', title: 'Voyager (1990): "Retrato de Família" e o Pálido Ponto Azul — NASA JPL (arquivo)' },
-      { id: 'hgA4HUfpyF4', title: 'Acidente do Ônibus Espacial Challenger (1986) — CBS News (arquivo)' },
-      { id: '-euNiLdcu_I', title: 'Acidente do Ônibus Espacial Columbia (01/02/2003, reentrada) — ABC News (arquivo)' },
-      { id: 'dwvKE9-4jc8', title: 'Acidente do Ônibus Espacial Columbia (2003, reentrada) — Jornal Nacional (Globo, arquivo)' },
-      { id: '2X0Hghl3SYk', title: 'Telescópio Hubble: 1ª Missão de Manutenção (1993) — NASA Goddard (retrospectiva)' },
-      { id: 'Gr_AF_AB1AU', title: 'Telescópio Hubble: Hubble Deep Field (1995) — NASA Goddard (retrospectiva)' },
-      { id: 'nGrW-OR2uDk', title: 'O Exterminador do Futuro (1984) — Trailer oficial (MGM)' },
-      { id: 'BuBD2s2NmEM', title: 'O Exterminador do Futuro 2 (1991) — Trailer comemorativo de 35 anos (STUDIOCANAL)' },
-      { id: 'ez6WQ7IX72U', title: 'De Volta para o Futuro (1985) — Trailer comemorativo de 40 anos (Universal Pictures)' },
-      { id: 'g24fYA3pXKI', title: 'Jurassic Park (1993) — Trailer original (Universal Pictures)' },
-      { id: 'wZNInG8kSiA', title: 'E.T. — O Extraterrestre (1982) — Trailer oficial (Universal Pictures)' },
-      { id: 'D4eJx-0g3Do', title: 'Matrix (1999) — Trailer original de cinema (Warner Bros.)' },
-      { id: 'oHY7D7K58BM', title: 'Titanic (1997) — Trailer comemorativo de 25 anos (Paramount Pictures)' },
-      { id: '-Hk-LYcavrw', title: 'Rocky: Um Lutador (1976, pré-anos 80) — Trailer oficial (MGM)' },
-      { id: '4qjV0bB2V0Q', title: 'Rocky IV: Rocky vs. Drago (versão remontada 2021) — Trailer oficial (MGM)' },
-      { id: '5PSNL1qE6VY', title: 'Avatar (2009, pós-anos 80/90) — Trailer oficial HD (20th Century Studios)' },
-      { id: '8r01mk6F_Pk', title: 'Jurassic Park (1993) — Bastidores: Criando os Dinossauros (documentário/making-of)' },
-      { id: 'AfUgRg4tjSY', title: 'O Exterminador do Futuro 2 (1991) — Bastidores e efeitos visuais (making-of)' },
-      { id: 'SJp8Csbm5AY', title: 'Titanic (1997) — Bastidores das filmagens (making-of)' }
-    ]
-  }
+    videos: ["MJ5S5GIESdY", "8Lbj2Ij4yTs", "LIvxtftrlxA", "8Btq9PuwSxc", "ezbkl0oafVg", "D4lmusKvbHc", "fLDR-YYK7jQ", "mPYfd6PCmYY", "2KnZac176Hs", "IH6_CA_ocqY", "E9pJa7GIR1Y", "kbwG-40uxWg"].map(v),
+    reserveVideos: ["nGrW-OR2uDk", "BuBD2s2NmEM", "ez6WQ7IX72U", "g24fYA3pXKI", "wZNInG8kSiA", "D4eJx-0g3Do", "oHY7D7K58BM", "-Hk-LYcavrw", "4qjV0bB2V0Q", "5PSNL1qE6VY", "8r01mk6F_Pk", "AfUgRg4tjSY", "SJp8Csbm5AY"].map(v)
+  },
+  {
+    id: "vhs-esporte",
+    label: "ESPORTE HISTÓRICO",
+    labelEn: "HISTORIC SPORTS",
+    description: "Guga em Roland-Garros, Copas do Mundo, basquete, vôlei, Senna e marcos olímpicos.",
+    descriptionEn: "Guga at Roland-Garros, World Cups, basketball, volleyball, Senna & Olympic feats.",
+    brand: "FUJI E-180",
+    code: "E-180",
+    accent: "#e07b24",
+    custom: false,
+    videos: ["MhUYojQfCYA", "jmnFa9lAXHg", "bFKZEgM1j90", "fUWyQb7y5DU", "NNFB-spfUBQ", "c7vsbBJFQ5A", "suE0kDUSQS0", "ni5dZ11a_g4", "Yi_5xbd5xdE", "VlbC8q4VkL4", "o-urnlaJpOA"].map(v),
+    reserveVideos: [].map(v)
+  },
+  {
+    id: "vhs-ciencia-espaco",
+    label: "CIÊNCIA, MEDICINA & ESPAÇO",
+    labelEn: "SCIENCE, MEDICINE & SPACE",
+    description: "Bebê de proveta, Dolly, varíola, Challenger, Columbia, Hubble, Voyager e Marte.",
+    descriptionEn: "IVF milestones, Dolly, smallpox, Challenger, Columbia, Hubble, Voyager & Mars.",
+    brand: "JVC E-180",
+    code: "E-180",
+    accent: "#1ab6c9",
+    custom: false,
+    videos: ["8zA7DFpplZY", "GdvrjQ5zLSU", "tGACrYf63w8", "kEuFIQhJvVA", "AGNOOz5dzno", "uzJytEuCQ78", "bVDu_i5GSoU", "g0-yCZ4NqQg", "dwvKE9-4jc8", "O690taLv5Yc", "4_tiv9v964k", "Z5oIcZGnXps", "nZYKDTenTIE", "w9IVexNZG6E", "iY8ulbAO6pE"].map(v),
+    reserveVideos: ["xW5-CrIAwjs", "EXk6I2F8FIo", "T23-2gVyvws", "-Qry1gYYDCA", "freX6WB8Cag", "lk1UZSObwjs", "nt2kbjjkC1o", "dMKG6OhQfF8", "hgA4HUfpyF4", "-euNiLdcu_I", "2X0Hghl3SYk", "Gr_AF_AB1AU", "XvVOgS9jWn0", "aty-PMtS7Dc"].map(v)
+  },
+  {
+    id: "vhs-historia-mundo",
+    label: "HISTÓRIA, POLÍTICA & MUNDO",
+    labelEn: "HISTORY, POLITICS & WORLD",
+    description: "Diretas Já, Constituinte, planos econômicos e grandes coberturas mundiais em PT.",
+    descriptionEn: "Diretas Já, 1988 Constitution, economic plans and major world news in Portuguese.",
+    brand: "KONICA T-120",
+    code: "T-120",
+    accent: "#3a6fd8",
+    custom: false,
+    videos: ["jBx-kZ16T5A", "WFi8eO8ObrI", "ShYYB1ABwbk", "XywPfKnZL4E", "7wiNlnLBNCI", "QoZ5J0P6bNc", "rZbelf6512c", "4CsINDcIeG4", "57rC45Xen8A", "De2NpaBMhwc", "szjVZ1SQ4iI", "HlyD32kPFCY", "Wli6rmU2MK4", "Wxq6WbD8tw4", "L_HbmkdxmvE", "Igg170gb_ZI", "AnztkujyG6Q", "HDM6QGz07pM", "dQwbg5YfE7I", "l7poldHF6lw", "AYRo5TxjmqE", "YVK06yjAAkI", "nHSDx1ZLpxQ", "QGL9uYoCFOo", "QySRA-vYnPU", "OZ1g0G_F9Mo", "0g2xt7LVPjM", "ildN6lyXDNE", "b9E5xUGj8qc", "PZHx4unEvzU", "b6Gguu9TsO8", "2NRclvjBgCM", "sqavUQto31k", "v8B6WQd0jUs", "_l-qswkZomU", "RZ7MAQ4aBGM", "FGh0NHW7AHo", "g9-cxHdJG6k"].map(v),
+    reserveVideos: [].map(v)
+  },
+  {
+    id: "vhs-casos",
+    label: "CASOS & REPERCUSSÃO",
+    labelEn: "CASES & INVESTIGATIONS",
+    description: "Reportagens documentais e retrospectivas sobre investigações e cobertura de imprensa.",
+    descriptionEn: "Documentary journalism and retrospectives on public investigations and press coverage.",
+    brand: "SCOTCH T-120",
+    code: "T-120",
+    accent: "#d13b72",
+    custom: false,
+    videos: ["-AxIzuJt6Yo", "aFYQQ4pfYJo", "n-BhbMPXZrY", "sDNGGjUIPcI", "nQP8dfOPtj8", "vGRIuXESqco", "ZG2ekHDa9do"].map(v),
+    reserveVideos: [].map(v)
+  },
+  {
+    id: "vhs-internet-tech",
+    label: "INTERNET & TECNOLOGIA",
+    labelEn: "INTERNET & TECH",
+    description: "História da IA, e-mail de 1995, ICQ, MSN, Orkut, redes sociais e reserva técnica.",
+    descriptionEn: "AI history, 1995 Brazilian email, ICQ, MSN, Orkut, social networks & tech archive.",
+    brand: "MEMOREX T-120",
+    code: "T-120",
+    accent: "#8b95a5",
+    custom: false,
+    videos: ["0_yLS5mB5-k", "SkX6MKU9gAQ", "mvU9-HrnhEM", "OKOhEd7nDdk", "xHC2m3Ii3_M", "P9hitC7Szfo", "sd6gF7G5aqo", "ZfDw5l4gvDs", "ZJLHdQ6VqAg"].map(v),
+    reserveVideos: ["KFSVZlkHHmM", "NGZx5GAUPys", "qoinGjj60Fo", "WXuK6gekU1Y", "g_cXa7_RQrM"].map(v)
+  },
 ];
 
-/**
- * Extract an 11-character YouTube video ID from URLs or bare IDs.
- * Supports youtube.com/watch?v=, youtu.be/, shorts/, embed/, live/.
- */
+const SEARCH_SYNONYMS = [
+  [/\bgerry\b|\bjery\b/g, 'jerry'],
+  [/\bxaves\b/g, 'chaves'],
+  [/\bxacrinha\b/g, 'chacrinha'],
+  [/\btrapalhoes\b/g, 'trapalhoes'],
+  [/\bia\b/g, 'inteligencia artificial']
+];
+
+export function normalizeSearchText(raw) {
+  let text = String(raw || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+  for (const [rx, rep] of SEARCH_SYNONYMS) {
+    text = text.replace(rx, rep);
+  }
+  return text;
+}
+
+export function searchCatalogItems(tapes, query = '', filters = {}) {
+  const q = normalizeSearchText(query);
+  const terms = q ? q.split(' ').filter(Boolean) : [];
+  const decade = filters.decade || 'all';
+  const kind = filters.kind || 'all';
+  const includeReserve = Boolean(filters.includeReserve);
+  const results = [];
+
+  for (const tape of tapes) {
+    const mainList = (tape.videos || []).map((item, index) => ({ item, index, isReserve: false }));
+    const resList = includeReserve
+      ? (tape.reserveVideos || []).map((item, index) => ({ item, index, isReserve: true }))
+      : [];
+    for (const entry of [...mainList, ...resList]) {
+      const { item, index, isReserve } = entry;
+      if (decade !== 'all' && item.decade !== decade) continue;
+      if (kind !== 'all' && item.kind !== kind) continue;
+      if (terms.length > 0) {
+        const hay = normalizeSearchText(
+          `${item.title} ${item.tags || ''} ${tape.label} ${tape.labelEn || ''} ${item.decade || ''} ${item.kind || ''}`
+        );
+        if (!terms.every((t) => hay.includes(t))) continue;
+      }
+      results.push({ tape, item, index, isReserve });
+    }
+  }
+  return results;
+}
+
 export function parseYouTubeId(raw) {
   if (!raw) return null;
   const text = raw.trim();

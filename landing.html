@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TV Retrô — A Memória da TV dos Anos 80 e 90 | 4u-Labs</title>
+  <meta name="description" content="Reviva a memória da TV com uma Blaupunkt CRT, videocassete Panasonic NV-G9 e 10 fitas VHS temáticas com 276 vídeos históricos verificados. Gratuito, bilíngue e sem login." />
+  <meta property="og:title" content="TV Retrô — A Memória da TV dos Anos 80 e 90 | 4u-Labs" />
+  <meta property="og:description" content="TV CRT Blaupunkt e videocassete Panasonic NV-G9 interativos com 10 fitas temáticas, 9 canais e 276 vídeos históricos via YouTube." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://4u.ia.br/app/tv/landing.html" />
+  <meta property="og:image" content="https://4u.ia.br/app/tv/og-card-v2.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TV Retrô — 4u-Labs" />
+  <meta name="twitter:description" content="10 fitas VHS temáticas, 9 canais e 276 vídeos históricos da TV brasileira e mundial." />
+  <meta name="twitter:image" content="https://4u.ia.br/app/tv/og-card-v2.jpg" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2.0.0" />
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=2.0.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2.0.0" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2.0.0" />
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/landing.css?v=2.0.0" />
+</head>
+<body>
+  <div class="backdrop-glow" aria-hidden="true"></div>
+  <div class="scanlines-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span>TV Retrô</span>
+        <span class="brand-sub">4u-Labs</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#memoria" id="nav-memory">Memória da TV</a>
+        <a href="#fitas" id="nav-tapes">10 Fitas</a>
+        <a href="#canais" id="nav-channels">9 Canais</a>
+        <a href="#recursos" id="nav-features">Recursos</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Selecionar idioma">
+          <button type="button" class="lang-btn active" id="landing-lang-pt" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" id="landing-lang-en" aria-pressed="false">EN</button>
+        </div>
+        <a href="index.html" class="btn-primary" id="header-cta">▶ Ligar a TV</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="on-air-badge" id="hero-badge">● NO AR · GRATUITO · SEM LOGIN</div>
+          <h1 id="hero-title">A <em>memória viva</em> da televisão, em um aparelho de verdade.</h1>
+          <p class="hero-lead" id="hero-lead">
+            Ligue a Blaupunkt CRT, escolha uma das <strong>10 fitas VHS temáticas</strong> no móvel de madeira ou zapeie pelos 9 canais no videocassete Panasonic NV-G9. Comerciais, musicais, humor, auditório, novelas, esporte, ciência e jornalismo histórico em um só lugar.
+          </p>
+          <div class="hero-ctas">
+            <a href="index.html" class="btn-primary" id="hero-cta-play">▶ Ligar a TV Agora</a>
+            <a href="#fitas" class="btn-secondary" id="hero-cta-tapes">📼 Explorar as 10 Fitas</a>
+          </div>
+          <div class="stats-strip">
+            <div class="stat-box">
+              <div class="stat-num" id="stat-unique">276</div>
+              <div class="stat-lbl" id="stat-unique-lbl">Vídeos únicos verificados</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="stat-tapes">10</div>
+              <div class="stat-lbl" id="stat-tapes-lbl">Fitas VHS temáticas</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="stat-channels">09</div>
+              <div class="stat-lbl" id="stat-channels-lbl">Canais de programação</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">PWA</div>
+              <div class="stat-lbl" id="stat-free-lbl">Gratuito, sem conta</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hardware-showcase">
+            <img src="assets/tv-vcr.png?v=2.0.0" alt="TV CRT Blaupunkt com videocassete Panasonic NV-G9 e 10 fitas VHS temáticas no móvel de madeira" class="hardware-img" />
+            <span class="hardware-chip chip-top" id="chip-1">📺 Blaupunkt CRT + Panasonic G9</span>
+            <span class="hardware-chip chip-mid" id="chip-2">● VFD PLAY / LED 04</span>
+            <span class="hardware-chip chip-bot" id="chip-3">📼 10 Fitas clicáveis no móvel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMORY -->
+    <section class="section" id="memoria">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" id="mem-kicker">A Memória da TV</span>
+          <h2 id="mem-title">Mais que um player: o ritual nostálgico da sala de estar</h2>
+          <p id="mem-sub">Construído para resgatar a sensação tátil de apertar POWER, ouvir o clique mecânico da fita entrando e revisitar marcos que formaram gerações.</p>
+        </div>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">📼</div>
+            <h3 id="pil-1-t">Do intervalo comercial ao Plantão</h3>
+            <p id="pil-1-d">Reúne desde jingles que todo mundo sabe cantar até coberturas históricas da TV brasileira, humorísticos clássicos, domingos de auditório e momentos decisivos da ciência e do esporte.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">🇧🇷</div>
+            <h3 id="pil-2-t">Prioridade ao português</h3>
+            <p id="pil-2-d">A programação principal prioriza áudio original em português, dublagens brasileiras legítimas e trailers legendados. Registros estrangeiros sem PT ficam preservados em reserva opcional.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">🛡️</div>
+            <h3 id="pil-3-t">Curadoria verificada e transparente</h3>
+            <p id="pil-3-d">Todos os IDs passaram por verificação real de reprodução em player incorporado, diferenciando arquivo de época, retrospectiva e reupload — documentado em registro aberto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 THEMATIC TAPES -->
+    <section class="section" id="fitas">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" id="tapes-kicker">Acervo Curado</span>
+          <h2 id="tapes-title">As 10 Fitas VHS Temáticas</h2>
+          <p id="tapes-sub">Clique em qualquer fita abaixo para inseri-la diretamente no videocassete e começar a assistir.</p>
+        </div>
+        <div class="tapes-grid" id="landing-tapes-grid"></div>
+      </div>
+    </section>
+
+    <!-- 9 CHANNELS -->
+    <section class="section" id="canais">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" id="ch-kicker">Zapping Clássico</span>
+          <h2 id="ch-title">Guia dos 9 Canais de TV</h2>
+          <p id="ch-sub">Alterne pelos dígitos 1–9 do teclado ou pelas setas do aparelho e do controle remoto.</p>
+        </div>
+        <div class="channels-grid" id="landing-channels-grid"></div>
+        <p class="live-note" id="live-note">
+          Nota: o Modo TV Ao Vivo simulado sorteia o programa e o ponto de entrada pelo relógio do aparelho para dar a sensação de zapping — não é transmissão ao vivo real.
+        </p>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="recursos">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" id="feat-kicker">Hardware &amp; Usabilidade</span>
+          <h2 id="feat-title">Projetado para celular, desktop e teclado</h2>
+          <p id="feat-sub">HTML, CSS e JavaScript leves, sem cadastro e com dados salvos apenas no seu navegador.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feat-card">
+            <h3 id="f1-t">Controle remoto compacto</h3>
+            <p id="f1-d">Botões grandes (>= 44×44 px no celular) para Power, Play/Pause, Vídeo Anterior/Próximo, Canal, Volume, Mudo e Estante de Fitas, além dos hotspots no aparelho.</p>
+          </div>
+          <div class="feat-card">
+            <h3 id="f2-t">Busca sem acentos e filtros</h3>
+            <p id="f2-d">Encontre rapidamente por pessoa, programa ou assunto (aceitando variações como "gerry lewis"), filtrando por década, formato ou reserva internacional.</p>
+          </div>
+          <div class="feat-card">
+            <h3 id="f3-t">Grave sua própria fita</h3>
+            <p id="f3-d">Cole links ou IDs do YouTube na aba "Gravar Minha Fita" para montar suas coleções pessoais salvas no navegador sem interferir nas 10 fitas oficiais.</p>
+          </div>
+          <div class="feat-card">
+            <h3 id="f4-t">Efeitos CRT &amp; Áudio Web Audio</h3>
+            <p id="f4-d">Scanlines opcionais, tela azul clássica no STOP, chuvisco em Canvas, trava de toque com desbloqueio em 3 toques e clique mecânico sintetizado.</p>
+          </div>
+          <div class="feat-card">
+            <h3 id="f5-t">Legendas PT &amp; Acessibilidade</h3>
+            <p id="f5-d">Preferência de legendas em português quando disponíveis no YouTube, modais com foco controlado (Tab/Escape) e interface bilíngue PT | EN.</p>
+          </div>
+          <div class="feat-card">
+            <h3 id="f6-t">PWA instalável</h3>
+            <p id="f6-d">A interface do aparelho pode ser instalada e aberta offline pelo cache local; assistir aos vídeos incorporados do YouTube exige conexão com a internet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="final-cta">
+          <h2 id="cta-title">Pronto para voltar aos anos 80 e 90?</h2>
+          <p id="cta-sub">Aperte POWER no videocassete, escolha uma fita na estante e reviva momentos inesquecíveis da televisão.</p>
+          <a href="index.html" class="btn-primary" id="cta-btn">▶ Abrir o TV Retrô</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>TV Retrô · 4u-Labs</h4>
+          <p id="footer-about" style="margin:0 0 12px; font-size:0.86rem; color:var(--text-dim);">
+            Projeto gratuito e sem login do ecossistema 4U.IA.BR. Os vídeos reproduzem no áudio original disponível no YouTube.
+          </p>
+          <a href="docs/acervo-curadoria.md" style="font-size:0.82rem; color:var(--amber-soft);" id="footer-curation-link">📄 Registro aberto de curadoria e validação</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 id="footer-inst">Institucional &amp; Suporte</h4>
+          <div class="footer-links">
+            <a href="https://4u.ia.br/" target="_blank" rel="noopener noreferrer">Portal 4U</a>
+            <a href="https://4u.ia.br/loja/index.php" target="_blank" rel="noopener noreferrer">Loja de Apps</a>
+            <a href="https://4u.ia.br/suporte.html" target="_blank" rel="noopener noreferrer">Central de Ajuda</a>
+            <a href="https://4u.ia.br/sobre.html" target="_blank" rel="noopener noreferrer">Sobre 4U</a>
+            <a href="https://4u.ia.br/termos.html" target="_blank" rel="noopener noreferrer">Termos</a>
+            <a href="https://4u.ia.br/politica.html" target="_blank" rel="noopener noreferrer">Privacidade</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 id="footer-comm">Comunidade &amp; Redes</h4>
+          <div class="footer-links">
+            <a href="https://github.com/4u-Labs" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://4u-labs.github.io/" target="_blank" rel="noopener noreferrer">Blog Dev</a>
+            <a href="https://alternativeto.net/user/4u-ia-br/added/" target="_blank" rel="noopener noreferrer">AlternativeTo</a>
+            <a href="https://www.youtube.com/@fbr4g4" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="https://www.instagram.com/fbr4g4/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.facebook.com/fbr4g4/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://x.com/fbr4g4" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+            <a href="https://www.linkedin.com/in/fbr4g4/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="landing-year">2026</span> 4u-Labs · 4U.IA.BR</span>
+        <a href="https://www.paypal.com/ncp/payment/L7YRCS984T33N" target="_blank" rel="noopener noreferrer" class="paypal-pill" id="footer-paypal">☕ Apoiar projeto via PayPal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { DEFAULT_VHS_TAPES, TV_CHANNELS, VIDEO_META } from './js/catalog.js?v=2.0.0';
+
+    const STORAGE_LANG_KEY = 'retrotv_lang_v1';
+    const COPY = {
+      pt: {
+        navMemory: 'Memória da TV', navTapes: '10 Fitas', navChannels: '9 Canais', navFeatures: 'Recursos',
+        headerCta: '▶ Ligar a TV', heroBadge: '● NO AR · GRATUITO · SEM LOGIN',
+        heroTitle: 'A <em>memória viva</em> da televisão, em um aparelho de verdade.',
+        heroLead: 'Ligue a Blaupunkt CRT, escolha uma das <strong>10 fitas VHS temáticas</strong> no móvel de madeira ou zapeie pelos 9 canais no videocassete Panasonic NV-G9. Comerciais, musicais, humor, auditório, novelas, esporte, ciência e jornalismo histórico em um só lugar.',
+        heroCtaPlay: '▶ Ligar a TV Agora', heroCtaTapes: '📼 Explorar as 10 Fitas',
+        statUniqueLbl: 'Vídeos únicos verificados', statTapesLbl: 'Fitas VHS temáticas', statChannelsLbl: 'Canais de programação', statFreeLbl: 'Gratuito, sem conta',
+        chip1: '📺 Blaupunkt CRT + Panasonic G9', chip2: '● VFD PLAY / LED 04', chip3: '📼 10 Fitas clicáveis no móvel',
+        memKicker: 'A Memória da TV', memTitle: 'Mais que um player: o ritual nostálgico da sala de estar',
+        memSub: 'Construído para resgatar a sensação tátil de apertar POWER, ouvir o clique mecânico da fita entrando e revisitar marcos que formaram gerações.',
+        pil1T: 'Do intervalo comercial ao Plantão', pil1D: 'Reúne desde jingles que todo mundo sabe cantar até coberturas históricas da TV brasileira, humorísticos clássicos, domingos de auditório e momentos decisivos da ciência e do esporte.',
+        pil2T: 'Prioridade ao português', pil2D: 'A programação principal prioriza áudio original em português, dublagens brasileiras legítimas e trailers legendados. Registros estrangeiros sem PT ficam preservados em reserva opcional.',
+        pil3T: 'Curadoria verificada e transparente', pil3D: 'Todos os IDs passaram por verificação real de reprodução em player incorporado, diferenciando arquivo de época, retrospectiva e reupload — documentado em registro aberto.',
+        tapesKicker: 'Acervo Curado', tapesTitle: 'As 10 Fitas VHS Temáticas', tapesSub: 'Clique em qualquer fita abaixo para inseri-la diretamente no videocassete e começar a assistir.',
+        chKicker: 'Zapping Clássico', chTitle: 'Guia dos 9 Canais de TV', chSub: 'Alterne pelos dígitos 1–9 do teclado ou pelas setas do aparelho e do controle remoto.',
+        liveNote: 'Nota: o Modo TV Ao Vivo simulado sorteia o programa e o ponto de entrada pelo relógio do aparelho para dar a sensação de zapping — não é transmissão ao vivo real.',
+        featKicker: 'Hardware & Usabilidade', featTitle: 'Projetado para celular, desktop e teclado', featSub: 'HTML, CSS e JavaScript leves, sem cadastro e com dados salvos apenas no seu navegador.',
+        f1T: 'Controle remoto compacto', f1D: 'Botões grandes (>= 44×44 px no celular) para Power, Play/Pause, Vídeo Anterior/Próximo, Canal, Volume, Mudo e Estante de Fitas, além dos hotspots no aparelho.',
+        f2T: 'Busca sem acentos e filtros', f2D: 'Encontre rapidamente por pessoa, programa ou assunto (aceitando variações como "gerry lewis"), filtrando por década, formato ou reserva internacional.',
+        f3T: 'Grave sua própria fita', f3D: 'Cole links ou IDs do YouTube na aba "Gravar Minha Fita" para montar suas coleções pessoais salvas no navegador sem interferir nas 10 fitas oficiais.',
+        f4T: 'Efeitos CRT & Áudio Web Audio', f4D: 'Scanlines opcionais, tela azul clássica no STOP, chuvisco em Canvas, trava de toque com desbloqueio em 3 toques e clique mecânico sintetizado.',
+        f5T: 'Legendas PT & Acessibilidade', f5D: 'Preferência de legendas em português quando disponíveis no YouTube, modais com foco controlado (Tab/Escape) e interface bilíngue PT | EN.',
+        f6T: 'PWA instalável', f6D: 'A interface do aparelho pode ser instalada e aberta offline pelo cache local; assistir aos vídeos incorporados do YouTube exige conexão com a internet.',
+        ctaTitle: 'Pronto para voltar aos anos 80 e 90?', ctaSub: 'Aperte POWER no videocassete, escolha uma fita na estante e reviva momentos inesquecíveis da televisão.', ctaBtn: '▶ Abrir o TV Retrô',
+        footerAbout: 'Projeto gratuito e sem login do ecossistema 4U.IA.BR. Os vídeos reproduzem no áudio original disponível no YouTube.',
+        footerCuration: '📄 Registro aberto de curadoria e validação', footerInst: 'Institucional & Suporte', footerComm: 'Comunidade & Redes', footerPaypal: '☕ Apoiar projeto via PayPal',
+        tapeWord: 'vídeos', reserveWord: 'reserva EN', insertBtn: '▶ Inserir fita', tuneWord: 'Sintonizar →', tapePrefix: 'FITA'
+      },
+      en: {
+        navMemory: 'TV Memory', navTapes: '10 Tapes', navChannels: '9 Channels', navFeatures: 'Features',
+        headerCta: '▶ Turn On TV', heroBadge: '● ON AIR · FREE · NO LOGIN',
+        heroTitle: 'The <em>living memory</em> of television, on a real vintage set.',
+        heroLead: 'Power on the Blaupunkt CRT, pick one of the <strong>10 thematic VHS tapes</strong> in the wooden cabinet or zap through 9 TV channels on the Panasonic NV-G9 VCR. Classic ads, MTV, comedy, variety shows, soap operas, sports, science and news history.',
+        heroCtaPlay: '▶ Turn On TV Now', heroCtaTapes: '📼 Explore 10 Tapes',
+        statUniqueLbl: 'Verified unique videos', statTapesLbl: 'Thematic VHS tapes', statChannelsLbl: 'TV channels', statFreeLbl: 'Free, no account',
+        chip1: '📺 Blaupunkt CRT + Panasonic G9', chip2: '● VFD PLAY / LED 04', chip3: '📼 10 Clickable Tapes in Cabinet',
+        memKicker: 'TV Memory', memTitle: 'More than a player: the nostalgic living-room ritual',
+        memSub: 'Built to bring back the tactile feel of pressing POWER, hearing the tape click into the deck, and revisiting cultural milestones.',
+        pil1T: 'From ad breaks to breaking news', pil1D: 'Brings together iconic jingles, classic Brazilian variety shows, comedy, soap operas, historic sports and landmark science & space broadcasts.',
+        pil2T: 'Portuguese-first curation', pil2D: 'The main lineup prioritizes Portuguese audio, legitimate Brazilian dubs and verified Portuguese subtitles, while international-only clips stay in an optional reserve.',
+        pil3T: 'Verified & transparent archive', pil3D: 'Every video ID passed real embedded playback testing, clearly distinguishing original archive broadcasts, retrospectives and reuploads.',
+        tapesKicker: 'Curated Archive', tapesTitle: 'The 10 Thematic VHS Tapes', tapesSub: 'Click any tape below to load it straight into the VCR and start watching.',
+        chKicker: 'Classic Zapping', chTitle: '9-Channel TV Guide', chSub: 'Switch channels with keyboard digits 1–9 or the hardware & remote buttons.',
+        liveNote: 'Note: Simulated Live TV mode picks a program and entry offset from your clock to recreate classic channel zapping — it is not a real live broadcast.',
+        featKicker: 'Hardware & Usability', featTitle: 'Designed for mobile, desktop and keyboard', featSub: 'Lightweight vanilla HTML, CSS and JavaScript, zero login, with preferences saved locally in your browser.',
+        f1T: 'Compact remote control', f1D: 'Large mobile touch targets (>= 44×44 px) for Power, Play/Pause, Prev/Next Video, Channel, Volume, Mute and VHS Shelf, alongside clickable hardware hotspots.',
+        f2T: 'Accent-free search & filters', f2D: 'Search by person, show or topic without needing accents, and filter by decade, format or international reserve.',
+        f3T: 'Record your own tape', f3D: 'Paste YouTube links or IDs in "Record My Tape" to create personal tapes saved in localStorage without affecting the 10 official tapes.',
+        f4T: 'CRT effects & Web Audio', f4D: 'Optional scanlines, classic VCR blue screen on STOP, animated Canvas static, 3-tap screen lock and synthesized mechanical clicks.',
+        f5T: 'PT subtitles & accessibility', f5D: 'Portuguese subtitle preference when available on YouTube, full modal keyboard trap (Tab/Escape) and bilingual PT | EN interface.',
+        f6T: 'Installable PWA', f6D: 'The TV interface can be cached for offline launch, while streaming embedded YouTube videos requires an active internet connection.',
+        ctaTitle: 'Ready to tune back into the 80s & 90s?', ctaSub: 'Press POWER on the VCR, pick a tape from the shelf and relive unforgettable television moments.', ctaBtn: '▶ Open TV Retrô',
+        footerAbout: 'Free, no-login project from the 4U.IA.BR ecosystem. Videos play in the original audio available on YouTube.',
+        footerCuration: '📄 Open curation & validation log', footerInst: 'Institutional & Support', footerComm: 'Community & Social', footerPaypal: '☕ Support via PayPal',
+        tapeWord: 'videos', reserveWord: 'EN reserve', insertBtn: '▶ Insert tape', tuneWord: 'Tune in →', tapePrefix: 'TAPE'
+      }
+    };
+
+    let lang = 'pt';
+    try {
+      const qp = new URLSearchParams(location.search).get('lang');
+      const saved = localStorage.getItem(STORAGE_LANG_KEY);
+      if (qp === 'pt' || qp === 'en') lang = qp;
+      else if (saved === 'pt' || saved === 'en') lang = saved;
+    } catch {}
+
+    function render() {
+      const d = COPY[lang] || COPY.pt;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+      document.getElementById('landing-lang-pt').classList.toggle('active', lang === 'pt');
+      document.getElementById('landing-lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('landing-lang-pt').setAttribute('aria-pressed', String(lang === 'pt'));
+      document.getElementById('landing-lang-en').setAttribute('aria-pressed', String(lang === 'en'));
+
+      document.getElementById('stat-unique').textContent = String(Object.keys(VIDEO_META).length);
+      document.getElementById('stat-tapes').textContent = String(DEFAULT_VHS_TAPES.length);
+      document.getElementById('stat-channels').textContent = String(TV_CHANNELS.length).padStart(2, '0');
+      document.getElementById('landing-year').textContent = String(new Date().getFullYear());
+
+      const textMap = {
+        'nav-memory': d.navMemory, 'nav-tapes': d.navTapes, 'nav-channels': d.navChannels, 'nav-features': d.navFeatures,
+        'header-cta': d.headerCta, 'hero-badge': d.heroBadge, 'hero-cta-play': d.heroCtaPlay, 'hero-cta-tapes': d.heroCtaTapes,
+        'stat-unique-lbl': d.statUniqueLbl, 'stat-tapes-lbl': d.statTapesLbl, 'stat-channels-lbl': d.statChannelsLbl, 'stat-free-lbl': d.statFreeLbl,
+        'chip-1': d.chip1, 'chip-2': d.chip2, 'chip-3': d.chip3,
+        'mem-kicker': d.memKicker, 'mem-title': d.memTitle, 'mem-sub': d.memSub,
+        'pil-1-t': d.pil1T, 'pil-1-d': d.pil1D, 'pil-2-t': d.pil2T, 'pil-2-d': d.pil2D, 'pil-3-t': d.pil3T, 'pil-3-d': d.pil3D,
+        'tapes-kicker': d.tapesKicker, 'tapes-title': d.tapesTitle, 'tapes-sub': d.tapesSub,
+        'ch-kicker': d.chKicker, 'ch-title': d.chTitle, 'ch-sub': d.chSub, 'live-note': d.liveNote,
+        'feat-kicker': d.featKicker, 'feat-title': d.featTitle, 'feat-sub': d.featSub,
+        'f1-t': d.f1T, 'f1-d': d.f1D, 'f2-t': d.f2T, 'f2-d': d.f2D, 'f3-t': d.f3T, 'f3-d': d.f3D,
+        'f4-t': d.f4T, 'f4-d': d.f4D, 'f5-t': d.f5T, 'f5-d': d.f5D, 'f6-t': d.f6T, 'f6-d': d.f6D,
+        'cta-title': d.ctaTitle, 'cta-sub': d.ctaSub, 'cta-btn': d.ctaBtn,
+        'footer-about': d.footerAbout, 'footer-curation-link': d.footerCuration,
+        'footer-inst': d.footerInst, 'footer-comm': d.footerComm, 'footer-paypal': d.footerPaypal
+      };
+      for (const [id, val] of Object.entries(textMap)) {
+        const node = document.getElementById(id);
+        if (node) node.textContent = val;
+      }
+      document.getElementById('hero-title').innerHTML = d.heroTitle;
+      document.getElementById('hero-lead').innerHTML = d.heroLead;
+
+      // Render 10 thematic tapes
+      const tapesGrid = document.getElementById('landing-tapes-grid');
+      tapesGrid.innerHTML = '';
+      DEFAULT_VHS_TAPES.forEach((tape, idx) => {
+        const card = document.createElement('article');
+        card.className = 'vhs-card';
+        card.style.setProperty('--tape-accent', tape.accent);
+        const title = lang === 'en' && tape.labelEn ? tape.labelEn : tape.label;
+        const desc = lang === 'en' && tape.descriptionEn ? tape.descriptionEn : tape.description;
+        const resCount = (tape.reserveVideos || []).length;
+        const metaTxt = resCount > 0
+          ? `${tape.videos.length} ${d.tapeWord} (+${resCount} ${d.reserveWord})`
+          : `${tape.videos.length} ${d.tapeWord}`;
+        const samples = tape.videos.slice(0, 3).map((v) => `<li>${v.title.replace(/</g, '&lt;')}</li>`).join('');
+        card.innerHTML = `
+          <div>
+            <div class="vhs-card-top">
+              <div>
+                <div class="vhs-num">${d.tapePrefix} ${String(idx + 1).padStart(2, '0')}</div>
+                <h3>${title}</h3>
+              </div>
+              <span class="vhs-meta">${metaTxt}</span>
+            </div>
+            <p class="vhs-desc">${desc}</p>
+          </div>
+          <ul class="vhs-samples">${samples}</ul>
+          <div class="vhs-card-foot">
+            <span class="vhs-brand">${tape.brand}</span>
+            <a href="index.html?tape=${encodeURIComponent(tape.id)}" class="vhs-play-link">${d.insertBtn}</a>
+          </div>
+        `;
+        tapesGrid.appendChild(card);
+      });
+
+      // Render 9 TV channels
+      const chGrid = document.getElementById('landing-channels-grid');
+      chGrid.innerHTML = '';
+      TV_CHANNELS.forEach((ch) => {
+        const a = document.createElement('a');
+        a.className = 'channel-card';
+        a.href = `index.html?ch=${encodeURIComponent(ch.number)}`;
+        a.innerHTML = `
+          <div class="channel-left">
+            <span class="channel-led">${ch.number}</span>
+            <div>
+              <div class="channel-name">${ch.name}</div>
+              <div class="channel-count">${ch.videos.length} ${d.tapeWord}</div>
+            </div>
+          </div>
+          <span class="channel-go">${d.tuneWord}</span>
+        `;
+        chGrid.appendChild(a);
+      });
+    }
+
+    document.getElementById('landing-lang-pt').addEventListener('click', () => {
+      lang = 'pt';
+      try { localStorage.setItem(STORAGE_LANG_KEY, 'pt'); } catch {}
+      render();
+    });
+    document.getElementById('landing-lang-en').addEventListener('click', () => {
+      lang = 'en';
+      try { localStorage.setItem(STORAGE_LANG_KEY, 'en'); } catch {}
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -122,3 +122,88 @@ Este documento registra a curadoria, o enquadramento histórico e a **validaçã
 | `QOQFYULkvhU` | https://youtu.be/QOQFYULkvhU | Comercial da Cofap anos 80 ao 90 | `PASS` | Descartado por ser compilação de 135s; preferido spot único de 45s | Mantido `iGaWpvvzGvA` |
 | `Y8LM6TeKv8Q` | https://youtu.be/Y8LM6TeKv8Q | Explosão do Columbia - Jornal Nacional | `PASS` | Descartado para evitar duplicação da mesma cobertura brasileira | Mantido `dwvKE9-4jc8` |
 | `GU374D5B4Uc` | https://youtu.be/GU374D5B4Uc | AVATAR Behind The Scenes (2009) 4K | `PASS` | Descartado para manter proporção equilibrada (máximo 3 making-of no canal Cinema) | Mantidos `8r01mk6F_Pk`, `AfUgRg4tjSY`, `SJp8Csbm5AY` |
+
+---
+
+## 3. Evolução `v2.0.0` — 10 Fitas Temáticas, Prioridade PT-BR e Reserva Internacional (`+64` novos IDs únicos -> `276` totais)
+
+Todos os 64 novos candidatos listados abaixo foram validados em `YT.Player` real em `http://localhost:8767/` no dia **2026-12-07**, confirmando estado `YT.PlayerState.PLAYING (1)` e avanço de `getCurrentTime()` (`t2 > t1`).
+
+### Classificação de Idioma e Legendas
+- **Português confirmado (`pt`):** áudio original em português ou dublagem brasileira legítima.
+- **Legendado PT confirmado (`pt-sub`):** áudio original estrangeiro com legenda em português gravada ou faixa `pt-BR` confirmada (`E9pJa7GIR1Y`).
+- **Reserva estrangeira (`en-reserve`):** vídeo estrangeiro sem áudio nem legenda manual em português confirmada; mantido em `reserveVideos` sem inclusão automática na programação principal.
+- **Sem diálogos (`silent`):** `rHLcRS35yvs` (Jerry Lewis na máquina de escrever — cena muda).
+
+### Novos Vídeos Validados em `v2.0.0` (`64/64 PASS`)
+| ID | URL | Título editorial | Canal de origem | Época | Upload YT | Tipo | Idioma / Legendas | Fita destino | Validação (2026-12-07) |
+|---|---|---|---|---|---|---|---|---|---|
+| `Rora-tWsEsE` | https://youtu.be/Rora-tWsEsE | Fábio Jr. — Sem Limites Pra Sonhar (ao vivo) | fabiojrVEVO | Não confirmada | 2012-08-05 | clipe | PT confirmado | `vhs-musica` | PASS (`t1=0.21 -> t2=1.31`, 91s) |
+| `vKMblxgqdaU` | https://youtu.be/vKMblxgqdaU | Fábio Jr. canta "Pai" no Domingão (1997, reupload) | Canal Recordação Sertaneja | 1997 | 2022-11-07 | clipe | PT confirmado | `vhs-musica` | PASS (`t1=0.19 -> t2=1.28`, 344s) |
+| `DyO7vCWmTWI` | https://youtu.be/DyO7vCWmTWI | Fábio Jr. — Alma Gêmea no Estação Globo (2006) | Canal Recordando | 2006 | 2020-01-02 | clipe | PT confirmado | `vhs-musica` | PASS (`t1=0.04 -> t2=1.08`, 260s) |
+| `tdtmU6WAWvM` | https://youtu.be/tdtmU6WAWvM | Gretchen — Freak le Boom Boom (TV Tupi, 1980) | Arquivo Nacional | 1980 | 2022-12-26 | clipe | PT confirmado | `vhs-musica` | PASS (`t1=0.02 -> t2=1.09`, 40s) |
+| `WopxDvNGv8I` | https://youtu.be/WopxDvNGv8I | Gretchen — Conga Conga Conga no Globo de Ouro (reupload) | ANINHA TAGARELA | Anos 80 | 2010-05-06 | clipe | PT confirmado | `vhs-musica` | PASS (`t1=0.03 -> t2=1.11`, 151s) |
+| `aZfhZ1wVTV0` | https://youtu.be/aZfhZ1wVTV0 | Rita Cadillac — É Bom Para o Moral (1984, reupload) | Meu Pedacinho | 1984 | 2025-11-29 | clipe | PT confirmado | `vhs-musica` | PASS (`t1=0.02 -> t2=1.07`, 194s) |
+| `rHLcRS35yvs` | https://youtu.be/rHLcRS35yvs | Jerry Lewis — A Máquina de Escrever (1963) | Jérôme Labbé | 1963 | 2017-11-18 | humor | Sem diálogos (`silent`) | `vhs-humor` | PASS (`t1=0.05 -> t2=1.13`, 122s) |
+| `bewXLpN8wxc` | https://youtu.be/bewXLpN8wxc | Jerry Lewis — The Nutty Professor (1963, trailer EN) | Paramount Movies Digital | 1963 | 2014-10-09 | trailer | Reserva EN | `vhs-humor` (reserva) | PASS (`t1=0.02 -> t2=1.07`, 135s) |
+| `N8ejlvWLxzI` | https://youtu.be/N8ejlvWLxzI | Os Trapalhões — Abertura histórica (TV Globo) | TV Globo | Anos 80 | 2015-08-27 | tv | PT confirmado | `vhs-humor` | PASS (`t1=0.03 -> t2=1.11`, 83s) |
+| `xu7P9MXqV2A` | https://youtu.be/xu7P9MXqV2A | Os Trapalhões — Programa completo (18/05/1986) | Videoteca do Jota | 1986-05-18 | 2023-10-31 | programa | PT confirmado | `vhs-humor` | PASS (`t1=0.02 -> t2=1.07`, 3011s) |
+| `ywqUVs4Ntao` | https://youtu.be/ywqUVs4Ntao | A Praça É Nossa — Túnel do Tempo (30/08/1990) | A Praça É Nossa | 1990-08-30 | 2025-10-28 | programa | PT confirmado | `vhs-humor` | PASS (`t1=0.02 -> t2=1.06`, 4613s) |
+| `1OUHVBhzb54` | https://youtu.be/1OUHVBhzb54 | Chaves — Um Porquinho de Cada Vez, pt. 1 (1974) | CanalCH | 1974 | 2024-12-30 | humor | PT dublagem SBT | `vhs-humor` | PASS (`t1=0.40 -> t2=1.50`, 712s) |
+| `vvGZuUjCIvE` | https://youtu.be/vvGZuUjCIvE | Chaves — Remédio Duro de Engolir (1972) | FUCHTube | 1972 | 2015-01-30 | humor | PT dublagem SBT | `vhs-humor` | PASS (`t1=0.03 -> t2=1.09`, 440s) |
+| `bAt5vWdX0YM` | https://youtu.be/bAt5vWdX0YM | Cassino do Chacrinha — Abertura (1982) | Douglas Zaffa | 1982 | 2014-02-01 | tv | PT confirmado | `vhs-auditorio-tv` | PASS (`t1=0.02 -> t2=1.07`, 29s) |
+| `TOuiKWKhrzY` | https://youtu.be/TOuiKWKhrzY | Ritchie no Cassino do Chacrinha (28/05/1983) | lwramones | 1983-05-28 | 2023-10-26 | tv | PT confirmado | `vhs-auditorio-tv` | PASS (`t1=0.03 -> t2=1.09`, 317s) |
+| `522LAo6dgYI` | https://youtu.be/522LAo6dgYI | Raul Gil — Arquivo do Raul: Raulzinho | Raul Gil Oficial | Retrospectiva | 2018-07-16 | retrospectiva | PT confirmado | `vhs-auditorio-tv` | PASS (`t1=0.07 -> t2=1.17`, 253s) |
+| `bHCIrJRzv0o` | https://youtu.be/bHCIrJRzv0o | Clube do Bolinha — Abertura na Band (1988) | Canal Fita VT | 1988 | 2017-01-04 | tv | PT confirmado | `vhs-auditorio-tv` | PASS (`t1=0.03 -> t2=1.13`, 38s) |
+| `MStynP79uRE` | https://youtu.be/MStynP79uRE | Clube do Bolinha — Abertura clássica (Band) | Silvio Cesar Moreira | Anos 80 | 2015-02-21 | tv | PT confirmado | `vhs-auditorio-tv` | PASS (`t1=0.03 -> t2=1.12`, 129s) |
+| `TrO6VNxLbZI` | https://youtu.be/TrO6VNxLbZI | Domingão do Faustão — Chamada (04/1989) | alxqueiroz | 1989-04 | 2011-09-12 | tv | PT confirmado | `vhs-auditorio-tv` | PASS (`t1=0.03 -> t2=1.09`, 31s) |
+| `ImtAUe9RV4s` | https://youtu.be/ImtAUe9RV4s | Faustão — Paralamas no Perdidos na Noite | Band Entretê | Retrospectiva | 2023-07-31 | retrospectiva | PT + legenda PT | `vhs-auditorio-tv` | PASS (`t1=0.02 -> t2=1.07`, 124s) |
+| `bvEnM4HvIl0` | https://youtu.be/bvEnM4HvIl0 | Ira! no Perdidos na Noite (Band, 1988) | lwramones | 1988 | 2011-08-18 | tv | PT confirmado | `vhs-auditorio-tv` | PASS (`t1=0.05 -> t2=1.15`, 683s) |
+| `tps5LOd009o` | https://youtu.be/tps5LOd009o | Inauguração do SBT com Silvio Santos (1981) | ABERT / Acervo SBT | 1981 | 2020-09-15 | tv | PT confirmado | `vhs-auditorio-tv` | PASS (`t1=0.02 -> t2=1.07`, 15s) |
+| `eBRf_Eqeo-g` | https://youtu.be/eBRf_Eqeo-g | Programa Silvio Santos — Especial 40 anos SBT | Programa Silvio Santos | 2021-08-08 | 2021-08-08 | retrospectiva | PT confirmado | `vhs-auditorio-tv` | PASS (`t1=0.03 -> t2=1.13`, 7368s) |
+| `wXoIjmei8k8` | https://youtu.be/wXoIjmei8k8 | Gugu — Estreia do Domingo Legal (1993) | Reuber Diirr | 1993 | 2023-01-17 | tv | PT confirmado | `vhs-auditorio-tv` | PASS (`t1=0.04 -> t2=1.13`, 900s) |
+| `LKaoYR8GKjk` | https://youtu.be/LKaoYR8GKjk | Gugu — Passa ou Repassa com Beth Guzzo (1990) | Arquivo Marckezini | 1990 | 2017-03-17 | tv | PT confirmado | `vhs-auditorio-tv` | PASS (`t1=0.03 -> t2=1.09`, 540s) |
+| `MJ5S5GIESdY` | https://youtu.be/MJ5S5GIESdY | Roque Santeiro — Abertura original (1985) | TV Globo | 1985 | 2015-08-11 | novela | PT confirmado | `vhs-novelas-cinema` | PASS (`t1=0.04 -> t2=1.14`, 53s) |
+| `8Lbj2Ij4yTs` | https://youtu.be/8Lbj2Ij4yTs | Roque Santeiro — Bastidores José Wilker | Globoplay Novelas | 1985 | 2025-05-18 | bastidores | PT confirmado | `vhs-novelas-cinema` | PASS (`t1=0.03 -> t2=1.08`, 317s) |
+| `LIvxtftrlxA` | https://youtu.be/LIvxtftrlxA | Roque Santeiro — Regina Duarte bastidores | Se Lig - Oficial | 1985 | 2025-03-22 | bastidores | PT confirmado | `vhs-novelas-cinema` | PASS (`t1=0.02 -> t2=1.07`, 345s) |
+| `8Btq9PuwSxc` | https://youtu.be/8Btq9PuwSxc | O Exterminador do Futuro (1984) — Trailer Legendado | Repassando Oficial | 1984 | 2021-03-02 | trailer | Legendado PT | `vhs-novelas-cinema` | PASS (`t1=0.01 -> t2=1.07`, 189s) |
+| `ezbkl0oafVg` | https://youtu.be/ezbkl0oafVg | O Exterminador do Futuro 2 (1991) — Trailer Dublado | Movie Trailers | 1991 | 2021-07-27 | trailer | PT dublado | `vhs-novelas-cinema` | PASS (`t1=0.01 -> t2=1.06`, 105s) |
+| `D4lmusKvbHc` | https://youtu.be/D4lmusKvbHc | De Volta para o Futuro — Trailer 40 anos Legendado | Repassando Oficial | 1985 / 2025 | 2025-11-05 | trailer | Legendado PT | `vhs-novelas-cinema` | PASS (`t1=0.03 -> t2=1.10`, 54s) |
+| `fLDR-YYK7jQ` | https://youtu.be/fLDR-YYK7jQ | Jurassic Park (1993) — Trailer Legendado | Repassando Oficial | 1993 | 2021-11-28 | trailer | Legendado PT | `vhs-novelas-cinema` | PASS (`t1=0.01 -> t2=1.07`, 80s) |
+| `mPYfd6PCmYY` | https://youtu.be/mPYfd6PCmYY | Matrix (1999) — Trailer Dublado | PortalTrailers | 1999 | 2023-12-11 | trailer | PT dublado | `vhs-novelas-cinema` | PASS (`t1=0.02 -> t2=1.11`, 147s) |
+| `2KnZac176Hs` | https://youtu.be/2KnZac176Hs | Matrix (1999) — Trailer Legendado | Arquivo de Trailers | 1999 | 2017-09-12 | trailer | Legendado PT | `vhs-novelas-cinema` | PASS (`t1=0.02 -> t2=1.12`, 142s) |
+| `IH6_CA_ocqY` | https://youtu.be/IH6_CA_ocqY | Titanic (1997) — Trailer Oficial Legendado | 20th Century Studios Brasil | 1997 | 2023-01-10 | trailer | Legendado PT | `vhs-novelas-cinema` | PASS (`t1=0.02 -> t2=1.07`, 99s) |
+| `E9pJa7GIR1Y` | https://youtu.be/E9pJa7GIR1Y | Rocky (1976) — Trailer Legendado | Repassando Oficial | 1976 | 2020-05-21 | trailer | Legendado PT (`pt-BR`) | `vhs-novelas-cinema` | PASS (`t1=0.05 -> t2=1.15`, 216s) |
+| `kbwG-40uxWg` | https://youtu.be/kbwG-40uxWg | Avatar (2009) — Trailer Dublado | TeleFilms Plus | 2009 | 2025-03-09 | trailer | PT dublado | `vhs-novelas-cinema` | PASS (`t1=0.02 -> t2=1.11`, 99s) |
+| `4_tiv9v964k` | https://youtu.be/4_tiv9v964k | Pálido Ponto Azul (Carl Sagan) — Guilherme Briggs | Guilherme Briggs | 1990 | 2012-08-10 | ciencia | PT confirmado | `vhs-ciencia-espaco` | PASS (`t1=0.02 -> t2=1.09`, 334s) |
+| `Z5oIcZGnXps` | https://youtu.be/Z5oIcZGnXps | A última foto da Sonda Voyager (PT) | Mistérios do Espaço | 1990 | 2021-12-31 | ciencia | PT confirmado (`pt-BR`) | `vhs-ciencia-espaco` | PASS (`t1=0.06 -> t2=1.16`, 713s) |
+| `nZYKDTenTIE` | https://youtu.be/nZYKDTenTIE | Telescópio Hubble completa 30 anos — Olhar Digital | Olhar Digital | 1990–2020 | 2020-04-24 | retrospectiva | PT confirmado | `vhs-ciencia-espaco` | PASS (`t1=0.04 -> t2=1.13`, 65s) |
+| `w9IVexNZG6E` | https://youtu.be/w9IVexNZG6E | Telescópio Hubble 30 anos (PT) | Fatos Impactantes | 1990–2020 | 2020-12-26 | retrospectiva | PT confirmado | `vhs-ciencia-espaco` | PASS (`t1=0.03 -> t2=1.13`, 545s) |
+| `iY8ulbAO6pE` | https://youtu.be/iY8ulbAO6pE | Mars Pathfinder (1997) — SpaceToday PT | SpaceToday | 1997 | 2019-03-16 | retrospectiva | PT confirmado | `vhs-ciencia-espaco` | PASS (`t1=0.04 -> t2=1.14`, 769s) |
+| `AGNOOz5dzno` | https://youtu.be/AGNOOz5dzno | História da vacinação e erradicação da varíola no Brasil | Educação em Saúde | Retrospectiva | 2023-08-23 | ciencia | PT confirmado | `vhs-ciencia-espaco` | PASS (`t1=0.02 -> t2=1.12`, 882s) |
+| `-AxIzuJt6Yo` | https://youtu.be/-AxIzuJt6Yo | Crime da Rua Cuba — Arquivo Vivo Ep. 01 | RECORD | 1988 | 2021-08-12 | retrospectiva | PT confirmado | `vhs-casos` | PASS (`t1=0.03 -> t2=1.12`, 1157s) |
+| `aFYQQ4pfYJo` | https://youtu.be/aFYQQ4pfYJo | Caso Marcos Matsunaga (Yoki) — Depoimentos (2013) | Jornal da Gazeta | 2013-01-30 | 2013-01-30 | reportagem | PT confirmado | `vhs-casos` | PASS (`t1=0.02 -> t2=1.10`, 111s) |
+| `n-BhbMPXZrY` | https://youtu.be/n-BhbMPXZrY | Caso Marcos Matsunaga (Yoki) — Detalhes investigação | Jornal da Gazeta | 2012-06-05 | 2012-06-05 | reportagem | PT confirmado | `vhs-casos` | PASS (`t1=0.01 -> t2=1.07`, 143s) |
+| `sDNGGjUIPcI` | https://youtu.be/sDNGGjUIPcI | Caso Eliza Samudio — Sentença de Bruno (08/03/2013) | TV Brasil | 2013-03-08 | 2013-03-08 | reportagem | PT confirmado | `vhs-casos` | PASS (`t1=0.01 -> t2=1.07`, 39s) |
+| `nQP8dfOPtj8` | https://youtu.be/nQP8dfOPtj8 | Caso Richthofen — SBT Repórter (2025) | SBT News | 2002 / 2025 | 2025-09-03 | retrospectiva | PT confirmado | `vhs-casos` | PASS (`t1=0.03 -> t2=1.09`, 3049s) |
+| `vGRIuXESqco` | https://youtu.be/vGRIuXESqco | Escola Base — 20 anos depois (TV Brasil) | Kâmera Libre (TV Brasil) | 1994 / 2014 | 2014-03-21 | retrospectiva | PT confirmado | `vhs-casos` | PASS (`t1=0.01 -> t2=1.07`, 3039s) |
+| `ZG2ekHDa9do` | https://youtu.be/ZG2ekHDa9do | Escola Base — Chamada Caminhos da Reportagem | TV Brasil | 2014-03-13 | 2014-03-13 | tv | PT confirmado | `vhs-casos` | PASS (`t1=0.01 -> t2=1.07`, 121s) |
+| `SkX6MKU9gAQ` | https://youtu.be/SkX6MKU9gAQ | Evolução da Inteligência Artificial (BBC News Brasil) | BBC News Brasil | Retrospectiva | 2025-11-23 | retrospectiva | PT confirmado | `vhs-internet-tech` | PASS (`t1=0.02 -> t2=1.08`, 798s) |
+| `mvU9-HrnhEM` | https://youtu.be/mvU9-HrnhEM | História da Inteligência Artificial (PT) | IA CLUBE | Retrospectiva | 2024-09-22 | retrospectiva | PT confirmado | `vhs-internet-tech` | PASS (`t1=0.03 -> t2=1.13`, 1729s) |
+| `0_yLS5mB5-k` | https://youtu.be/0_yLS5mB5-k | Fantástico (1995) — O primeiro e-mail do programa | MCC | 1995 | 2022-06-23 | tv | PT confirmado | `vhs-internet-tech` | PASS (`t1=0.02 -> t2=1.11`, 42s) |
+| `P9hitC7Szfo` | https://youtu.be/P9hitC7Szfo | Encerramento do Orkut (Jornal da Gazeta, 30/09/2014) | Jornal da Gazeta | 2014-09-30 | 2014-09-30 | reportagem | PT confirmado | `vhs-internet-tech` | PASS (`t1=0.04 -> t2=1.14`, 183s) |
+| `sd6gF7G5aqo` | https://youtu.be/sd6gF7G5aqo | Orkut é encerrado (TV Brasil, 30/09/2014) | TV Brasil | 2014-09-30 | 2014-09-30 | reportagem | PT confirmado | `vhs-internet-tech` | PASS (`t1=0.02 -> t2=1.07`, 102s) |
+| `ZfDw5l4gvDs` | https://youtu.be/ZfDw5l4gvDs | 20 anos das redes sociais — TV Cultura (2024) | Jornalismo TV Cultura | 2024-02-26 | 2024-02-26 | reportagem | PT confirmado | `vhs-internet-tech` | PASS (`t1=0.05 -> t2=1.14`, 401s) |
+| `OKOhEd7nDdk` | https://youtu.be/OKOhEd7nDdk | MSN, ICQ e mIRC no Brasil (PT) | A VHS Antiga | Anos 90/2000 | 2025-11-13 | retrospectiva | PT confirmado | `vhs-internet-tech` | PASS (`t1=0.02 -> t2=1.08`, 789s) |
+| `xHC2m3Ii3_M` | https://youtu.be/xHC2m3Ii3_M | A história do Orkut — TecMundo (PT) | TecMundo | 2004–2014 | 2018-07-31 | retrospectiva | PT confirmado | `vhs-internet-tech` | PASS (`t1=0.05 -> t2=1.15`, 737s) |
+| `ZJLHdQ6VqAg` | https://youtu.be/ZJLHdQ6VqAg | Do Orkut ao Facebook no Brasil (PT) | Depois do Game Over | 2004–2014 | 2026-12-03 | retrospectiva | PT confirmado | `vhs-internet-tech` | PASS (`t1=0.16 -> t2=1.26`, 449s) |
+| `KFSVZlkHHmM` | https://youtu.be/KFSVZlkHHmM | Deep Blue — Murray Campbell (IBM Research, EN) | IBM Research | 1997 / 2012 | 2012-05-10 | retrospectiva | Reserva EN | `vhs-internet-tech` (reserva) | PASS (`t1=0.05 -> t2=1.15`, 205s) |
+| `NGZx5GAUPys` | https://youtu.be/NGZx5GAUPys | Artificial Intelligence (Computer History Museum, EN) | Computer History Museum | 2014 | 2014-11-17 | retrospectiva | Reserva EN | `vhs-internet-tech` (reserva) | PASS (`t1=0.07 -> t2=1.17`, 534s) |
+| `qoinGjj60Fo` | https://youtu.be/qoinGjj60Fo | AlphaGo: 10 anos (Google DeepMind, EN) | Google DeepMind | 2016–2026 | 2026-03-10 | retrospectiva | Reserva EN | `vhs-internet-tech` (reserva) | PASS (`t1=0.03 -> t2=1.12`, 3228s) |
+| `WXuK6gekU1Y` | https://youtu.be/WXuK6gekU1Y | AlphaGo: The Movie (Google DeepMind, EN) | Google DeepMind | 2017 | 2020-03-13 | programa | Reserva EN | `vhs-internet-tech` (reserva) | PASS (`t1=0.05 -> t2=1.15`, 5428s) |
+| `g_cXa7_RQrM` | https://youtu.be/g_cXa7_RQrM | The Weird Story of YouTube's First Videos (EN) | toastedcherries | 2005 / 2024 | 2024-05-17 | retrospectiva | Reserva EN | `vhs-internet-tech` (reserva) | PASS (`t1=0.03 -> t2=1.08`, 728s) |
+
+### Candidato Rejeitado / Indisponível na `v2.0.0`
+| ID | URL | Assunto | Situação | Motivo |
+|---|---|---|---|---|
+| `6ysZtF-d0Cg` | https://youtu.be/6ysZtF-d0Cg | João Mineiro & Marciano no Clube do Bolinha | **Rejeitado (`ERROR`)** | Link indisponível na sondagem (`playabilityStatus: ERROR`). Mantidas as aberturas do Clube do Bolinha (`bHCIrJRzv0o`, `MStynP79uRE`). |

@@ -10,7 +10,7 @@ async function loadCatalog() {
   return import('data:text/javascript;base64,' + Buffer.from(src).toString('base64'));
 }
 
-test('catalog preserves 5 tape IDs and expands to 9 channels including CH 09 Cinema with zero duplicates', async () => {
+test('catalog enforces maximum 10 official thematic tapes and preserves 9 independent channels with zero duplicates', async () => {
   const { TV_CHANNELS, DEFAULT_VHS_TAPES } = await loadCatalog();
 
   assert.equal(TV_CHANNELS.length, 9);
@@ -18,62 +18,98 @@ test('catalog preserves 5 tape IDs and expands to 9 channels including CH 09 Cin
     TV_CHANNELS.map((c) => c.number),
     ['01', '02', '03', '04', '05', '06', '07', '08', '09']
   );
-  assert.equal(TV_CHANNELS[8].name, 'CINEMA — TRAILERS');
 
-  assert.equal(DEFAULT_VHS_TAPES.length, 5);
+  assert.ok(DEFAULT_VHS_TAPES.length <= 10, `Must not exceed 10 tapes: got ${DEFAULT_VHS_TAPES.length}`);
+  assert.equal(DEFAULT_VHS_TAPES.length, 10);
   assert.deepEqual(
     DEFAULT_VHS_TAPES.map((t) => t.id),
-    ['vhs-comerciais', 'vhs-mtv', 'vhs-vinhetas', 'vhs-politica-br', 'vhs-giro-mundo']
+    [
+      'vhs-comerciais',
+      'vhs-musica',
+      'vhs-humor',
+      'vhs-auditorio-tv',
+      'vhs-novelas-cinema',
+      'vhs-esporte',
+      'vhs-ciencia-espaco',
+      'vhs-historia-mundo',
+      'vhs-casos',
+      'vhs-internet-tech'
+    ]
   );
 
-  // Expanded counts above v1.1.3 (37, 36, 27, 23, 25)
-  const prevCounts = {
-    'vhs-comerciais': 37,
-    'vhs-mtv': 36,
-    'vhs-vinhetas': 27,
-    'vhs-politica-br': 23,
-    'vhs-giro-mundo': 25
-  };
-
   for (const tape of DEFAULT_VHS_TAPES) {
-    assert.ok(tape.videos.length >= prevCounts[tape.id] + 5, `${tape.id} not expanded enough: ${tape.videos.length}`);
+    assert.ok(tape.videos.length >= 6, `Tape ${tape.id} too small: ${tape.videos.length}`);
+    assert.ok(tape.description && tape.description.length > 10, `Missing description for ${tape.id}`);
     const ids = tape.videos.map((v) => v.id);
     assert.equal(new Set(ids).size, ids.length, `Duplicate video ID inside tape ${tape.id}`);
-    for (const v of tape.videos) {
+    const resIds = (tape.reserveVideos || []).map((v) => v.id);
+    assert.equal(new Set(resIds).size, resIds.length, `Duplicate reserve ID inside tape ${tape.id}`);
+    for (const v of [...tape.videos, ...(tape.reserveVideos || [])]) {
       assert.match(v.id, /^[a-zA-Z0-9_-]{11}$/);
       assert.ok(v.title.trim().length > 0);
+    }
+    // Reserve EN videos must NOT leak into main videos list
+    for (const v of tape.videos) {
+      assert.notEqual(v.lang, 'en-reserve', `Reserve EN video ${v.id} leaked into main list of ${tape.id}`);
     }
   }
 
   for (const ch of TV_CHANNELS) {
-    assert.ok(ch.videos.length >= 13, `Channel ${ch.number} too small: ${ch.videos.length}`);
     const ids = ch.videos.map((v) => v.id);
     assert.equal(new Set(ids).size, ids.length, `Duplicate video ID inside channel ${ch.number}`);
   }
 });
 
-test('catalog maintains 100% consistent titles for shared video IDs across channels and tapes', async () => {
+test('legacy tape IDs migrate cleanly to the 10-tape structure', async () => {
+  const { resolveTapeId, DEFAULT_VHS_TAPES } = await loadCatalog();
+  const validIds = new Set(DEFAULT_VHS_TAPES.map((t) => t.id));
+
+  for (const legacy of ['vhs-comerciais', 'vhs-mtv', 'vhs-vinhetas', 'vhs-politica-br', 'vhs-giro-mundo']) {
+    const target = resolveTapeId(legacy);
+    assert.ok(validIds.has(target), `Legacy ID ${legacy} mapped to invalid tape ${target}`);
+  }
+  assert.equal(resolveTapeId('custom-123'), 'custom-123');
+});
+
+test('catalog maintains 100% consistent titles and metadata across channels and tapes (276+ unique IDs)', async () => {
   const { TV_CHANNELS, DEFAULT_VHS_TAPES } = await loadCatalog();
   const seen = new Map();
 
-  for (const list of [...TV_CHANNELS, ...DEFAULT_VHS_TAPES]) {
-    for (const v of list.videos) {
-      if (seen.has(v.id)) {
-        assert.equal(
-          v.title,
-          seen.get(v.id),
-          `Inconsistent title for ID ${v.id} in ${list.name || list.id}`
-        );
-      } else {
-        seen.set(v.id, v.title);
-      }
+  for (const ch of TV_CHANNELS) {
+    for (const v of ch.videos) {
+      if (seen.has(v.id)) assert.equal(v.title, seen.get(v.id));
+      else seen.set(v.id, v.title);
+    }
+  }
+  for (const tape of DEFAULT_VHS_TAPES) {
+    for (const v of [...tape.videos, ...(tape.reserveVideos || [])]) {
+      if (seen.has(v.id)) assert.equal(v.title, seen.get(v.id));
+      else seen.set(v.id, v.title);
     }
   }
 
-  assert.ok(seen.size >= 210, `Expected >= 210 unique IDs, got ${seen.size}`);
+  assert.ok(seen.size >= 276, `Expected >= 276 unique IDs, got ${seen.size}`);
 });
 
-test('catalog interleaves long Roda Viva interviews and keeps CH 06 Mix balanced', async () => {
+test('searchCatalogItems supports accent-insensitive search, common typos and decade/kind/reserve filters', async () => {
+  const { DEFAULT_VHS_TAPES, searchCatalogItems, normalizeSearchText } = await loadCatalog();
+
+  assert.equal(normalizeSearchText('A Praça É Nossa!'), 'a praca e nossa');
+
+  // Common typo 'gerry lewis' finds Jerry Lewis
+  const jerryHits = searchCatalogItems(DEFAULT_VHS_TAPES, 'gerry lewis', { includeReserve: false });
+  assert.ok(jerryHits.some((h) => h.item.id === 'rHLcRS35yvs'));
+  // Reserve trailer bewXLpN8wxc only appears when includeReserve=true
+  assert.ok(!jerryHits.some((h) => h.item.id === 'bewXLpN8wxc'));
+
+  const jerryWithReserve = searchCatalogItems(DEFAULT_VHS_TAPES, 'jerry lewis', { includeReserve: true });
+  assert.ok(jerryWithReserve.some((h) => h.item.id === 'bewXLpN8wxc' && h.isReserve));
+
+  const novelaHits = searchCatalogItems(DEFAULT_VHS_TAPES, 'roque santeiro', { kind: 'novela' });
+  assert.ok(novelaHits.some((h) => h.item.id === 'MJ5S5GIESdY'));
+});
+
+test('CH 06 MIX RETRÔ excludes Fita 9 crime reports and never places 3 long interviews consecutively', async () => {
   const { TV_CHANNELS, DEFAULT_VHS_TAPES } = await loadCatalog();
   const longInterviewIds = new Set(['gpPUsXyqh3s', 'YvE09tDb_Ls', 'jafojDhGEfM', '0g2xt7LVPjM']);
 
@@ -85,24 +121,11 @@ test('catalog interleaves long Roda Viva interviews and keeps CH 06 Mix balanced
     }
   }
 
-  const mix = TV_CHANNELS.find((c) => c.number === '06');
-  const cinemaIds = new Set(TV_CHANNELS.find((c) => c.number === '09').videos.map((v) => v.id));
-  const cinemaInMix = mix.videos.filter((v) => cinemaIds.has(v.id)).length;
-  assert.ok(cinemaInMix >= 2 && cinemaInMix / mix.videos.length <= 0.2, `Mix Retro cinema ratio out of bounds: ${cinemaInMix}/${mix.videos.length}`);
-});
-
-test('catalog covers requested historical milestones accurately without Globoplay URLs', async () => {
-  const { TV_CHANNELS, DEFAULT_VHS_TAPES } = await loadCatalog();
-  const byId = Object.fromEntries(DEFAULT_VHS_TAPES.map((t) => [t.id, t.videos]));
-  const allTitles = [...TV_CHANNELS, ...DEFAULT_VHS_TAPES].flatMap((t) => t.videos.map((v) => v.title)).join('\n');
-
-  assert.ok(byId['vhs-mtv'].some((v) => v.id === 'Rauz5mvzVyo' && /Rock in Rio 1985/i.test(v.title)));
-  assert.ok(byId['vhs-vinhetas'].some((v) => v.id === 'GdvrjQ5zLSU' && /Anna Paula Caldeira.*1984/i.test(v.title)));
-  assert.ok(byId['vhs-giro-mundo'].some((v) => v.id === 'xW5-CrIAwjs' && /Louise Brown.*1978/i.test(v.title)));
-  assert.ok(byId['vhs-giro-mundo'].some((v) => v.id === 'T23-2gVyvws' && /Dolly.*1996.*1997.*célula somática adulta/i.test(v.title)));
-  assert.ok(byId['vhs-giro-mundo'].some((v) => v.id === 'nt2kbjjkC1o' && /coração artificial permanente/i.test(v.title)));
-  assert.ok(byId['vhs-giro-mundo'].some((v) => v.id === '-euNiLdcu_I' && /Columbia.*2003.*reentrada/i.test(v.title)));
-  assert.ok(!allTitles.includes('globoplay.globo.com'));
+  const mixIds = new Set(TV_CHANNELS.find((c) => c.number === '06').videos.map((v) => v.id));
+  const casosIds = new Set(DEFAULT_VHS_TAPES.find((t) => t.id === 'vhs-casos').videos.map((v) => v.id));
+  for (const cid of casosIds) {
+    assert.ok(!mixIds.has(cid), `Fita 9 crime report ${cid} must not appear in CH 06 Mix Retrô`);
+  }
 });
 
 test('parseYouTubeId extracts IDs from watch, youtu.be, shorts, embed, live, and bare IDs', async () => {

@@ -1,8 +1,8 @@
-import { TV_CHANNELS, DEFAULT_VHS_TAPES, parseYouTubeId } from './catalog.js?v=1.2.0';
-import { soundFX } from './audio.js?v=1.2.0';
-import { I18N, tr } from './i18n.js?v=1.2.0';
-import { createModalManager } from './modal-a11y.js?v=1.2.0';
-import { createPwaInstallController } from './pwa.js?v=1.2.0';
+import { TV_CHANNELS, DEFAULT_VHS_TAPES, resolveTapeId, searchCatalogItems, parseYouTubeId } from './catalog.js?v=2.0.0';
+import { soundFX } from './audio.js?v=2.0.0';
+import { I18N, tr } from './i18n.js?v=2.0.0';
+import { createModalManager } from './modal-a11y.js?v=2.0.0';
+import { createPwaInstallController } from './pwa.js?v=2.0.0';
 
 const STORAGE_TAPES_KEY = 'retrotv_custom_tapes_v1';
 const STORAGE_PREFS_KEY = 'retrotv_prefs_v1';
@@ -24,6 +24,8 @@ const state = {
   liveSync: true,
   screenLock: true,
   screenTempUnlocked: false,
+  preferCaptionsPt: true,
+  tapeReserveMode: false,
   customTapes: [],
   failedIds: new Set(),
   formFeedbackKey: '',
@@ -109,6 +111,13 @@ const el = {
   vhsModal: document.getElementById('vhs-modal'),
   closeVhsModal: document.getElementById('close-vhs-modal'),
   tapeGrid: document.getElementById('tape-grid'),
+  customTapeSection: document.getElementById('custom-tape-section'),
+  customTapeGrid: document.getElementById('custom-tape-grid'),
+  shelfSearch: document.getElementById('shelf-search'),
+  shelfFilterDecade: document.getElementById('shelf-filter-decade'),
+  shelfFilterKind: document.getElementById('shelf-filter-kind'),
+  shelfFilterReserve: document.getElementById('shelf-filter-reserve'),
+  shelfSearchResults: document.getElementById('shelf-search-results'),
   customTapeForm: document.getElementById('custom-tape-form'),
   customTapeName: document.getElementById('custom-tape-name'),
   customTapeLinks: document.getElementById('custom-tape-links'),
@@ -125,6 +134,7 @@ const el = {
   toggleCrt: document.getElementById('toggle-crt'),
   toggleLive: document.getElementById('toggle-live'),
   toggleScreenLock: document.getElementById('toggle-screen-lock'),
+  toggleCaptions: document.getElementById('toggle-captions'),
   selectCrop: document.getElementById('select-crop'),
   settingsChannelList: document.getElementById('settings-channel-list')
 };
@@ -157,8 +167,23 @@ function t(key, params = null) {
 function loadSavedData() {
   let langFromUrl = null;
   try {
-    const qp = new URLSearchParams(window.location.search).get('lang');
-    if (qp === 'pt' || qp === 'en') langFromUrl = qp;
+    const qp = new URLSearchParams(window.location.search);
+    const qLang = qp.get('lang');
+    if (qLang === 'pt' || qLang === 'en') langFromUrl = qLang;
+
+    const qTape = qp.get('tape');
+    if (qTape) {
+      state.mode = 'VCR';
+      state.tapeId = resolveTapeId(qTape);
+    }
+    const qCh = qp.get('ch');
+    if (qCh) {
+      const idx = TV_CHANNELS.findIndex((c) => Number(c.number) === Number(qCh));
+      if (idx !== -1) {
+        state.mode = 'TV';
+        state.channelIndex = idx;
+      }
+    }
   } catch {
     langFromUrl = null;
   }
@@ -195,6 +220,8 @@ function loadSavedData() {
       if (p.cropMode === '4:3' || p.cropMode === '16:9') state.cropMode = p.cropMode;
       if (typeof p.liveSync === 'boolean') state.liveSync = p.liveSync;
       if (typeof p.screenLock === 'boolean') state.screenLock = p.screenLock;
+      if (typeof p.preferCaptionsPt === 'boolean') state.preferCaptionsPt = p.preferCaptionsPt;
+      if (typeof p.tapeId === 'string') state.tapeId = resolveTapeId(p.tapeId);
     }
   } catch {
     // Use defaults
@@ -211,7 +238,8 @@ function savePrefs() {
         crtEnabled: state.crtEnabled,
         cropMode: state.cropMode,
         liveSync: state.liveSync,
-        screenLock: state.screenLock
+        screenLock: state.screenLock,
+        preferCaptionsPt: state.preferCaptionsPt
       })
     );
   } catch {
@@ -232,7 +260,8 @@ function getAllTapes() {
 }
 
 function getCurrentTape() {
-  return getAllTapes().find((tape) => tape.id === state.tapeId) || DEFAULT_VHS_TAPES[0];
+  const resolved = resolveTapeId(state.tapeId);
+  return getAllTapes().find((tape) => tape.id === resolved) || DEFAULT_VHS_TAPES[0];
 }
 
 function getCurrentChannel() {
@@ -240,12 +269,27 @@ function getCurrentChannel() {
 }
 
 function getCurrentList() {
-  return state.mode === 'TV' ? getCurrentChannel().videos : getCurrentTape().videos;
+  if (state.mode === 'TV') return getCurrentChannel().videos;
+  const tape = getCurrentTape();
+  return state.tapeReserveMode && Array.isArray(tape.reserveVideos) && tape.reserveVideos.length
+    ? tape.reserveVideos
+    : tape.videos;
 }
 
 /* =========================================
    YOUTUBE IFRAME PLAYER API
    ========================================= */
+function applyPreferredCaptions() {
+  if (!state.playerReady || !ytPlayer) return;
+  try {
+    if (state.preferCaptionsPt && typeof ytPlayer.setOption === 'function') {
+      ytPlayer.setOption('captions', 'track', { languageCode: 'pt' });
+    }
+  } catch {
+    // Player may not have captions module or track available
+  }
+}
+
 function initYouTubeAPI() {
   window.onYouTubeIframeAPIReady = () => {
     const playerVars = {
@@ -254,7 +298,9 @@ function initYouTubeAPI() {
       rel: 0,
       iv_load_policy: 3,
       playsinline: 1,
-      modestbranding: 1
+      modestbranding: 1,
+      cc_load_policy: state.preferCaptionsPt ? 1 : 0,
+      cc_lang_pref: 'pt'
     };
     if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
       playerVars.origin = window.location.origin;
@@ -299,6 +345,7 @@ function onPlayerStateChange(event) {
   if (!window.YT || !state.powered) return;
   if (event.data === window.YT.PlayerState.PLAYING) {
     state.tvPaused = false;
+    applyPreferredCaptions();
     updateRemoteVisuals();
   } else if (event.data === window.YT.PlayerState.PAUSED) {
     state.tvPaused = true;
@@ -498,6 +545,7 @@ function updateDisplays() {
   el.toggleCrt.checked = state.crtEnabled;
   el.toggleLive.checked = state.liveSync;
   el.toggleScreenLock.checked = state.screenLock;
+  if (el.toggleCaptions) el.toggleCaptions.checked = state.preferCaptionsPt;
   el.selectCrop.value = state.cropMode;
 
   updateRemoteVisuals();
@@ -731,17 +779,18 @@ function vcrSeek(direction) {
   advanceVideo(direction, true);
 }
 
-function insertTape(tapeId) {
+function insertTape(tapeId, videoIndex = 0, includeReserve = false) {
   soundFX.vhsLoad();
   if (!state.powered) {
     state.powered = true;
     soundFX.powerOn();
   }
   state.screenTempUnlocked = false;
-  state.tapeId = tapeId;
+  state.tapeId = resolveTapeId(tapeId);
+  state.tapeReserveMode = Boolean(includeReserve);
   state.mode = 'VCR';
   state.vcrState = 'PLAY';
-  state.videoIndex = 0;
+  state.videoIndex = Math.max(0, videoIndex);
   closeModals();
   flashVfd('LOAD', 900);
   tuneCurrentSource(true);
@@ -931,6 +980,31 @@ function applyLanguage() {
   document.getElementById('tab-btn-shelf').textContent = dict.tabShelf;
   document.getElementById('tab-btn-record').textContent = dict.tabRecord;
   document.getElementById('vhs-audio-note').textContent = dict.vhsAudioNote;
+  el.shelfSearch.placeholder = dict.shelfSearchPh;
+  el.shelfSearch.setAttribute('aria-label', dict.shelfSearchAria);
+  el.shelfFilterDecade.setAttribute('aria-label', dict.shelfDecadeAria);
+  el.shelfFilterKind.setAttribute('aria-label', dict.shelfKindAria);
+  document.getElementById('opt-dec-all').textContent = dict.optDecAll;
+  document.getElementById('opt-dec-6070').textContent = dict.optDec6070;
+  document.getElementById('opt-dec-80').textContent = dict.optDec80;
+  document.getElementById('opt-dec-90').textContent = dict.optDec90;
+  document.getElementById('opt-dec-2000').textContent = dict.optDec2000;
+  document.getElementById('opt-kind-all').textContent = dict.optKindAll;
+  document.getElementById('opt-kind-comercial').textContent = dict.optKindComercial;
+  document.getElementById('opt-kind-clipe').textContent = dict.optKindClipe;
+  document.getElementById('opt-kind-humor').textContent = dict.optKindHumor;
+  document.getElementById('opt-kind-tv').textContent = dict.optKindTv;
+  document.getElementById('opt-kind-novela').textContent = dict.optKindNovela;
+  document.getElementById('opt-kind-trailer').textContent = dict.optKindTrailer;
+  document.getElementById('opt-kind-bastidores').textContent = dict.optKindBastidores;
+  document.getElementById('opt-kind-programa').textContent = dict.optKindPrograma;
+  document.getElementById('opt-kind-reportagem').textContent = dict.optKindReportagem;
+  document.getElementById('opt-kind-retrospectiva').textContent = dict.optKindRetrospectiva;
+  document.getElementById('opt-kind-esporte').textContent = dict.optKindEsporte;
+  document.getElementById('opt-kind-ciencia').textContent = dict.optKindCiencia;
+  document.getElementById('lbl-shelf-reserve').textContent = dict.lblShelfReserve;
+  document.getElementById('lbl-official-tapes-title').textContent = dict.lblOfficialTapesTitle;
+  document.getElementById('lbl-custom-tapes-title').textContent = dict.lblCustomTapesTitle;
   document.getElementById('lbl-tape-name').textContent = dict.lblTapeName;
   el.customTapeName.placeholder = dict.phTapeName;
   document.getElementById('lbl-tape-links').textContent = dict.lblTapeLinks;
@@ -947,6 +1021,8 @@ function applyLanguage() {
   document.getElementById('lbl-live-hint').textContent = dict.lblLiveHint;
   document.getElementById('lbl-screen-lock').textContent = dict.lblScreenLock;
   document.getElementById('lbl-screen-lock-hint').innerHTML = dict.lblScreenLockHint;
+  document.getElementById('lbl-captions').textContent = dict.lblCaptions;
+  document.getElementById('lbl-captions-hint').textContent = dict.lblCaptionsHint;
   document.getElementById('lbl-crop').textContent = dict.lblCrop;
   document.getElementById('opt-crop-43').textContent = dict.optCrop43;
   document.getElementById('opt-crop-169').textContent = dict.optCrop169;
@@ -1004,53 +1080,139 @@ function renderTapeHotspots() {
   });
 }
 
-function renderTapeGrid() {
-  const tapes = getAllTapes();
-  el.tapeGrid.innerHTML = '';
-  tapes.forEach((tape) => {
-    const isActive = state.mode === 'VCR' && state.tapeId === tape.id;
-    const card = document.createElement('div');
-    card.className = `tape-card${isActive ? ' active' : ''}`;
-    card.style.setProperty('--tape-accent', tape.accent || '#c93b2b');
+function kindLabel(kind) {
+  const map = {
+    comercial: 'kindLabelComercial',
+    clipe: 'kindLabelClipe',
+    humor: 'kindLabelHumor',
+    tv: 'kindLabelTv',
+    novela: 'kindLabelNovela',
+    trailer: 'kindLabelTrailer',
+    bastidores: 'kindLabelBastidores',
+    programa: 'kindLabelPrograma',
+    reportagem: 'kindLabelReportagem',
+    retrospectiva: 'kindLabelRetrospectiva',
+    esporte: 'kindLabelEsporte',
+    ciencia: 'kindLabelCiencia'
+  };
+  return map[kind] ? t(map[kind]) : kind;
+}
 
+function buildTapeCard(tape) {
+  const isActive = state.mode === 'VCR' && state.tapeId === tape.id;
+  const label = state.lang === 'en' && tape.labelEn ? tape.labelEn : tape.label;
+  const desc = state.lang === 'en' && tape.descriptionEn ? tape.descriptionEn : (tape.description || '');
+  const card = document.createElement('div');
+  card.className = `tape-card${isActive ? ' active' : ''}`;
+  card.style.setProperty('--tape-accent', tape.accent || '#c93b2b');
+
+  const info = document.createElement('div');
+  info.className = 'tape-card-info';
+  info.innerHTML = `
+    <h3>${escapeHtml(label)}</h3>
+    <div class="tape-card-meta">${escapeHtml(tape.brand)} • ${tape.videos.length} ${t('videosCount')}${isActive ? ` • ${t('inDeck')}` : ''}</div>
+    ${desc ? `<p class="tape-card-desc">${escapeHtml(desc)}</p>` : ''}
+  `;
+
+  const actions = document.createElement('div');
+  actions.className = 'tape-card-actions';
+
+  const playBtn = document.createElement('button');
+  playBtn.type = 'button';
+  playBtn.className = 'primary-btn';
+  playBtn.textContent = t('btnInsert');
+  playBtn.setAttribute('aria-label', `${t('btnInsert')} ${label}`);
+  playBtn.addEventListener('click', () => insertTape(tape.id, 0, false));
+  actions.appendChild(playBtn);
+
+  if (tape.custom) {
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'danger-btn';
+    delBtn.textContent = t('btnDelete');
+    delBtn.setAttribute('aria-label', `${t('btnDelete')} ${label}`);
+    delBtn.addEventListener('click', () => {
+      state.customTapes = state.customTapes.filter((item) => item.id !== tape.id);
+      if (state.tapeId === tape.id) state.tapeId = DEFAULT_VHS_TAPES[0].id;
+      saveCustomTapes();
+      renderTapeGrid();
+      renderTapeHotspots();
+    });
+    actions.appendChild(delBtn);
+  }
+
+  card.appendChild(info);
+  card.appendChild(actions);
+  return card;
+}
+
+function renderShelfSearchResults() {
+  const query = el.shelfSearch?.value || '';
+  const decade = el.shelfFilterDecade?.value || 'all';
+  const kind = el.shelfFilterKind?.value || 'all';
+  const includeReserve = Boolean(el.shelfFilterReserve?.checked);
+  const hasFilter = query.trim().length > 0 || decade !== 'all' || kind !== 'all' || includeReserve;
+
+  el.shelfSearchResults.classList.toggle('hidden', !hasFilter);
+  if (!hasFilter) {
+    el.shelfSearchResults.innerHTML = '';
+    return;
+  }
+
+  const hits = searchCatalogItems(getAllTapes(), query, { decade, kind, includeReserve });
+  el.shelfSearchResults.innerHTML = '';
+
+  const head = document.createElement('div');
+  head.className = 'shelf-results-head';
+  head.textContent = hits.length ? t('shelfResultsCount', { count: hits.length }) : t('shelfNoResults');
+  el.shelfSearchResults.appendChild(head);
+
+  if (!hits.length) return;
+
+  const list = document.createElement('div');
+  list.className = 'shelf-results-list';
+  hits.slice(0, 40).forEach(({ tape, item, index, isReserve }) => {
+    const row = document.createElement('div');
+    row.className = 'shelf-result-item';
+    const tapeName = state.lang === 'en' && tape.labelEn ? tape.labelEn : tape.label;
     const info = document.createElement('div');
-    info.className = 'tape-card-info';
+    info.className = 'shelf-result-info';
     info.innerHTML = `
-      <h3>${escapeHtml(tape.label)}</h3>
-      <div class="tape-card-meta">${escapeHtml(tape.brand)} • ${tape.videos.length} ${t('videosCount')}${isActive ? ` • ${t('inDeck')}` : ''}</div>
+      <div class="shelf-result-title">${escapeHtml(item.title)}</div>
+      <div class="shelf-result-badges">
+        <span class="shelf-badge">${escapeHtml(tapeName)}</span>
+        ${item.kind ? `<span class="shelf-badge">${escapeHtml(kindLabel(item.kind))}</span>` : ''}
+        ${item.decade ? `<span class="shelf-badge">${escapeHtml(item.decade)}</span>` : ''}
+        ${isReserve ? `<span class="shelf-badge shelf-badge-reserve">${escapeHtml(t('badgeReserveEn'))}</span>` : ''}
+      </div>
     `;
-
-    const actions = document.createElement('div');
-    actions.className = 'tape-card-actions';
-
-    const playBtn = document.createElement('button');
-    playBtn.type = 'button';
-    playBtn.className = 'primary-btn';
-    playBtn.textContent = t('btnInsert');
-    playBtn.setAttribute('aria-label', `${t('btnInsert')} ${tape.label}`);
-    playBtn.addEventListener('click', () => insertTape(tape.id));
-    actions.appendChild(playBtn);
-
-    if (tape.custom) {
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'danger-btn';
-      delBtn.textContent = t('btnDelete');
-      delBtn.setAttribute('aria-label', `${t('btnDelete')} ${tape.label}`);
-      delBtn.addEventListener('click', () => {
-        state.customTapes = state.customTapes.filter((item) => item.id !== tape.id);
-        if (state.tapeId === tape.id) state.tapeId = DEFAULT_VHS_TAPES[0].id;
-        saveCustomTapes();
-        renderTapeGrid();
-        renderTapeHotspots();
-      });
-      actions.appendChild(delBtn);
-    }
-
-    card.appendChild(info);
-    card.appendChild(actions);
-    el.tapeGrid.appendChild(card);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'primary-btn';
+    btn.textContent = t('btnInsert');
+    btn.setAttribute('aria-label', `${t('btnInsert')} ${item.title}`);
+    btn.addEventListener('click', () => insertTape(tape.id, index, isReserve));
+    row.appendChild(info);
+    row.appendChild(btn);
+    list.appendChild(row);
   });
+  el.shelfSearchResults.appendChild(list);
+}
+
+function renderTapeGrid() {
+  el.tapeGrid.innerHTML = '';
+  DEFAULT_VHS_TAPES.forEach((tape) => {
+    el.tapeGrid.appendChild(buildTapeCard(tape));
+  });
+
+  const hasCustom = state.customTapes.length > 0;
+  el.customTapeSection.classList.toggle('hidden', !hasCustom);
+  el.customTapeGrid.innerHTML = '';
+  state.customTapes.forEach((tape) => {
+    el.customTapeGrid.appendChild(buildTapeCard(tape));
+  });
+
+  renderShelfSearchResults();
 }
 
 function renderSettingsChannels() {
@@ -1232,6 +1394,16 @@ function bindEvents() {
   });
 
   // Settings Controls
+  el.shelfSearch?.addEventListener('input', renderShelfSearchResults);
+  el.shelfFilterDecade?.addEventListener('change', renderShelfSearchResults);
+  el.shelfFilterKind?.addEventListener('change', renderShelfSearchResults);
+  el.shelfFilterReserve?.addEventListener('change', renderShelfSearchResults);
+  el.toggleCaptions?.addEventListener('change', (e) => {
+    state.preferCaptionsPt = e.target.checked;
+    savePrefs();
+    applyPreferredCaptions();
+  });
+
   el.settingsVolume.addEventListener('input', (e) => setVolume(Number(e.target.value)));
   el.toggleCrt.addEventListener('change', (e) => {
     state.crtEnabled = e.target.checked;

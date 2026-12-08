@@ -50,6 +50,9 @@ test('index.html preserves PT | EN selector, 1-9 shortcuts, dynamic year, 14 4u-
   assert.match(html, /id="lang-en"/);
   assert.match(html, /<kbd>1<\/kbd>–<kbd>9<\/kbd>/);
   assert.match(html, /id="hub-year"/);
+  assert.match(html, /id="shelf-search"/);
+  assert.match(html, /id="toggle-captions"/);
+  assert.match(html, /id="custom-tape-section"/);
 
   const requiredLinks = [
     'https://4u.ia.br/',
@@ -71,4 +74,15 @@ test('index.html preserves PT | EN selector, 1-9 shortcuts, dynamic year, 14 4u-
   for (const url of requiredLinks) {
     assert.ok(html.includes(url), `Missing official 4u-Labs link: ${url}`);
   }
+});
+
+test('landing.html and css/landing.css exist with 4u-Labs links, PT/EN switcher and catalog import', () => {
+  const landing = fs.readFileSync(path.join(APP_DIR, 'landing.html'), 'utf8');
+  assert.ok(fs.existsSync(path.join(APP_DIR, 'css/landing.css')));
+  assert.match(landing, /id="landing-lang-pt"/);
+  assert.match(landing, /id="landing-lang-en"/);
+  assert.match(landing, /href="index\.html"/);
+  assert.match(landing, /\.\/js\/catalog\.js\?v=2\.0\.0/);
+  assert.ok(landing.includes('https://www.paypal.com/ncp/payment/L7YRCS984T33N'));
+  assert.ok(landing.includes('https://4u.ia.br/loja/index.php'));
 });
