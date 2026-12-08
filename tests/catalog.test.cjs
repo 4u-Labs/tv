@@ -3,11 +3,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const APP_DIR = path.join(__dirname, '..');
+const { loadEsm } = require('./helpers/load-esm.cjs');
 
 async function loadCatalog() {
-  const src = fs.readFileSync(path.join(APP_DIR, 'js/catalog.js'), 'utf8');
-  return import('data:text/javascript;base64,' + Buffer.from(src).toString('base64'));
+  return loadEsm('js/catalog.js');
 }
 
 test('catalog enforces maximum 10 official thematic tapes and preserves 9 independent channels with zero duplicates', async () => {

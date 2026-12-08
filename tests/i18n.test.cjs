@@ -50,6 +50,10 @@ test('index.html preserves PT | EN selector, 1-9 shortcuts, dynamic year, 14 4u-
   assert.match(html, /id="lang-en"/);
   assert.match(html, /<kbd>1<\/kbd>–<kbd>9<\/kbd>/);
   assert.match(html, /id="hub-year"/);
+  assert.match(html, /id="top-search-input"/);
+  assert.match(html, /id="dock-search"/);
+  assert.match(html, /id="search-modal"/);
+  assert.ok(!html.includes('id="startup-hint"'), 'Legacy #startup-hint should be replaced by search UI');
   assert.match(html, /id="shelf-search"/);
   assert.match(html, /id="toggle-captions"/);
   assert.match(html, /id="custom-tape-section"/);
@@ -82,7 +86,7 @@ test('landing.html and css/landing.css exist with 4u-Labs links, PT/EN switcher 
   assert.match(landing, /id="landing-lang-pt"/);
   assert.match(landing, /id="landing-lang-en"/);
   assert.match(landing, /href="index\.html"/);
-  assert.match(landing, /\.\/js\/catalog\.js\?v=2\.4\.1/);
+  assert.match(landing, /\.\/js\/catalog\.js\?v=2\.5\.0/);
   assert.ok(landing.includes('https://www.paypal.com/ncp/payment/L7YRCS984T33N'));
   assert.ok(landing.includes('https://4u.ia.br/loja/index.php'));
 });

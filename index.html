@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=2.4.1" />
+  <link rel="stylesheet" href="css/styles.css?v=2.5.0" />
 </head>
 <body>
   <div class="room-backdrop" aria-hidden="true">
@@ -36,12 +36,49 @@
     <div class="ambient-glow" id="ambient-glow"></div>
   </div>
 
+  <!-- Desktop Smart Search Bar (replaces #startup-hint, stays visible ON or OFF) -->
+  <div class="top-search-shell" id="top-search-shell">
+    <form class="top-search-bar" id="top-search-form" role="search" novalidate>
+      <span class="top-search-icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
+      <input
+        type="search"
+        class="top-search-input"
+        id="top-search-input"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Buscar pessoa, programa ou assunto…"
+        aria-label="Buscar pessoa, programa ou assunto no acervo"
+        aria-controls="top-search-panel"
+        aria-expanded="false"
+      />
+      <button type="button" class="top-search-clear hidden" id="top-search-clear" aria-label="Limpar busca">✕</button>
+    </form>
+
+    <section class="top-search-panel hidden" id="top-search-panel" role="region" aria-label="Resultados da busca no acervo">
+      <div class="search-panel-head">
+        <span class="search-status-text" id="top-search-status" aria-live="polite"></span>
+        <div class="search-head-actions">
+          <label class="search-reserve-toggle" for="top-search-reserve">
+            <input type="checkbox" id="top-search-reserve" />
+            <span id="lbl-top-search-reserve">Incluir reserva EN</span>
+          </label>
+          <button type="button" class="search-panel-close" id="top-search-close" aria-label="Fechar janela">✕</button>
+        </div>
+      </div>
+      <div class="search-ai-bar" id="top-search-ai-bar">
+        <span class="search-ai-text" id="top-search-ai-text"></span>
+        <button type="button" class="search-ai-btn" id="top-search-ai-btn"></button>
+      </div>
+      <div class="search-chips hidden" id="top-search-chips"></div>
+      <div class="search-suggestions hidden" id="top-search-suggestions"></div>
+      <div class="search-results-scroll" id="top-search-results"></div>
+      <p class="search-scope-note" id="top-search-scope-note"></p>
+    </section>
+  </div>
+
   <main class="stage" id="app-stage">
-    <!-- Startup hint (hidden once powered on) -->
-    <button type="button" class="startup-hint" id="startup-hint" aria-label="Ligar a TV Retrô">
-      <span class="hint-dot" aria-hidden="true"></span>
-      <span id="startup-hint-text">Aperte <strong>POWER</strong> no videocassete<span class="desktop-only"> (<kbd>P</kbd>)</span> para ligar</span>
-    </button>
 
     <!-- Console Unit: TV + VCR + Cabinet paired with Compact Retro Remote -->
     <div class="console-unit" id="console-unit">
@@ -239,6 +276,9 @@
 
   <!-- Discreet Floating Controls Dock -->
   <nav class="controls-dock" id="controls-dock" aria-label="Controles rápidos">
+    <button type="button" class="dock-btn dock-search-btn" id="dock-search" title="Buscar no acervo" aria-label="Buscar vídeos no acervo">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
     <button type="button" class="dock-btn" id="dock-mute" title="Mudo (M)" aria-label="Alternar mudo" aria-pressed="false">🔊</button>
     <input type="range" class="dock-volume" id="dock-volume" min="0" max="100" value="75" aria-label="Volume" />
     <span class="dock-sep" aria-hidden="true"></span>
@@ -484,6 +524,48 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=2.4.1"></script>
+  <!-- Mobile / Accessible Search Modal -->
+  <div class="modal-backdrop search-modal-backdrop hidden" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" aria-hidden="true">
+    <div class="retro-modal search-modal-sheet">
+      <header class="modal-header search-modal-header">
+        <h2 id="search-modal-title">🔎 BUSCAR NO ACERVO</h2>
+        <button type="button" class="modal-close" id="close-search-modal" aria-label="Fechar janela">✕</button>
+      </header>
+      <div class="search-modal-controls">
+        <form class="mobile-search-form" id="mobile-search-form" role="search" novalidate>
+          <span class="top-search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input
+            type="search"
+            class="mobile-search-input"
+            id="mobile-search-input"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Buscar pessoa, programa ou assunto…"
+            aria-label="Buscar pessoa, programa ou assunto no acervo"
+          />
+          <button type="button" class="top-search-clear hidden" id="mobile-search-clear" aria-label="Limpar busca">✕</button>
+        </form>
+        <div class="search-modal-meta-row">
+          <span class="search-status-text" id="mobile-search-status" aria-live="polite"></span>
+          <label class="search-reserve-toggle" for="mobile-search-reserve">
+            <input type="checkbox" id="mobile-search-reserve" />
+            <span id="lbl-mobile-search-reserve">Incluir reserva EN</span>
+          </label>
+        </div>
+        <div class="search-ai-bar" id="mobile-search-ai-bar">
+          <span class="search-ai-text" id="mobile-search-ai-text"></span>
+          <button type="button" class="search-ai-btn" id="mobile-search-ai-btn"></button>
+        </div>
+        <div class="search-chips hidden" id="mobile-search-chips"></div>
+        <div class="search-suggestions hidden" id="mobile-search-suggestions"></div>
+      </div>
+      <div class="search-modal-results" id="mobile-search-results"></div>
+      <p class="search-scope-note" id="mobile-search-scope-note"></p>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js?v=2.5.0"></script>
 </body>
 </html>

@@ -1,0 +1,28 @@
+{
+  "modelId": "sentence-transformers/static-similarity-mrl-multilingual-v1",
+  "modelVariant": "d256-int8",
+  "modelVersion": "1.0.0",
+  "sourceArtifact": "taskyon/static-similarity-mrl-multilingual-v1-d256-int8",
+  "license": "Apache-2.0",
+  "tokenizer": "bert-multilingual-wordpiece-uncased-strip-accents",
+  "vocabSize": 105879,
+  "unkTokenId": 100,
+  "dim": 256,
+  "quantization": "int8-per-row-absmax-scales-f32",
+  "files": {
+    "embeddings.int8": {
+      "size": 27105024,
+      "sha256": "32f254df6910d57dd990a2b86fbfd1b19ddf0841ee26fd9faa5eabb111afecf6"
+    },
+    "scales.f32": {
+      "size": 423516,
+      "sha256": "2b42e8dedf1b2b5e45a5cac326ea17d3d9b1e07e12d571f6a09181d73d72c1ee"
+    },
+    "vocab.txt": {
+      "size": 871891,
+      "sha256": "87b44292b452f6c05afa49b2e488e7eedf79ea4f4c39db6f2f4b37764228ef3f"
+    }
+  },
+  "totalBytes": 28400431,
+  "totalMB": 27.08
+}

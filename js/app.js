@@ -1,8 +1,11 @@
-import { TV_CHANNELS, DEFAULT_VHS_TAPES, resolveTapeId, searchCatalogItems, parseYouTubeId } from './catalog.js?v=2.4.1';
-import { soundFX } from './audio.js?v=2.4.1';
-import { I18N, tr } from './i18n.js?v=2.4.1';
-import { createModalManager } from './modal-a11y.js?v=2.4.1';
-import { createPwaInstallController } from './pwa.js?v=2.4.1';
+import { TV_CHANNELS, DEFAULT_VHS_TAPES, resolveTapeId, parseYouTubeId } from './catalog.js?v=2.5.0';
+import { searchCatalog, resolveVideoPlaybackTarget } from './search-engine.js?v=2.5.0';
+import { SEARCH_INDEX_HASH } from './search-data.js?v=2.5.0';
+import { createSemanticClient } from './semantic-client.js?v=2.5.0';
+import { soundFX } from './audio.js?v=2.5.0';
+import { I18N, tr } from './i18n.js?v=2.5.0';
+import { createModalManager } from './modal-a11y.js?v=2.5.0';
+import { createPwaInstallController } from './pwa.js?v=2.5.0';
 
 const STORAGE_TAPES_KEY = 'retrotv_custom_tapes_v1';
 const STORAGE_PREFS_KEY = 'retrotv_prefs_v1';
@@ -44,12 +47,46 @@ const state = {
 let ytPlayer = null;
 let modalManager = null;
 let pwaController = null;
+let semanticClient = null;
+let desktopEntityFilter = null;
+let mobileEntityFilter = null;
+let searchLiveTimer = null;
+let desktopSemanticScores = null;
+let mobileSemanticScores = null;
+let shelfSemanticScores = null;
 
 // DOM references
 const el = {
   appStage: document.getElementById('app-stage'),
   controlsDock: document.getElementById('controls-dock'),
-  startupHint: document.getElementById('startup-hint'),
+  topSearchShell: document.getElementById('top-search-shell'),
+  topSearchForm: document.getElementById('top-search-form'),
+  topSearchInput: document.getElementById('top-search-input'),
+  topSearchClear: document.getElementById('top-search-clear'),
+  topSearchPanel: document.getElementById('top-search-panel'),
+  topSearchStatus: document.getElementById('top-search-status'),
+  topSearchReserve: document.getElementById('top-search-reserve'),
+  topSearchClose: document.getElementById('top-search-close'),
+  topSearchAiText: document.getElementById('top-search-ai-text'),
+  topSearchAiBtn: document.getElementById('top-search-ai-btn'),
+  topSearchChips: document.getElementById('top-search-chips'),
+  topSearchSuggestions: document.getElementById('top-search-suggestions'),
+  topSearchResults: document.getElementById('top-search-results'),
+  topSearchScopeNote: document.getElementById('top-search-scope-note'),
+  dockSearch: document.getElementById('dock-search'),
+  searchModal: document.getElementById('search-modal'),
+  closeSearchModal: document.getElementById('close-search-modal'),
+  mobileSearchForm: document.getElementById('mobile-search-form'),
+  mobileSearchInput: document.getElementById('mobile-search-input'),
+  mobileSearchClear: document.getElementById('mobile-search-clear'),
+  mobileSearchStatus: document.getElementById('mobile-search-status'),
+  mobileSearchReserve: document.getElementById('mobile-search-reserve'),
+  mobileSearchAiText: document.getElementById('mobile-search-ai-text'),
+  mobileSearchAiBtn: document.getElementById('mobile-search-ai-btn'),
+  mobileSearchChips: document.getElementById('mobile-search-chips'),
+  mobileSearchSuggestions: document.getElementById('mobile-search-suggestions'),
+  mobileSearchResults: document.getElementById('mobile-search-results'),
+  mobileSearchScopeNote: document.getElementById('mobile-search-scope-note'),
   tvRig: document.getElementById('tv-rig'),
   tvFrameImg: document.getElementById('tv-frame-img'),
   ytWrap: document.getElementById('yt-player-wrap'),
@@ -882,9 +919,26 @@ function applyLanguage() {
   const dict = I18N[state.lang] || I18N.pt;
   document.documentElement.lang = state.lang === 'en' ? 'en' : 'pt-BR';
 
-  // Startup & TV Frame
-  document.getElementById('startup-hint-text').innerHTML = dict.startupHint;
-  el.startupHint.setAttribute('aria-label', dict.startupHintAria);
+  // Top Search & TV Frame
+  el.topSearchInput.placeholder = dict.topSearchPh;
+  el.topSearchInput.setAttribute('aria-label', dict.topSearchAria);
+  el.topSearchClear.setAttribute('aria-label', dict.topSearchClearAria);
+  el.topSearchPanel.setAttribute('aria-label', dict.topSearchResultsAria);
+  el.topSearchClose.setAttribute('aria-label', dict.modalCloseAria);
+  document.getElementById('lbl-top-search-reserve').textContent = dict.lblShelfReserve;
+  el.topSearchScopeNote.textContent = dict.searchScopeNote;
+  el.dockSearch.title = dict.dockSearchTitle;
+  el.dockSearch.setAttribute('aria-label', dict.dockSearchAria);
+  document.getElementById('search-modal-title').textContent = dict.searchModalTitle;
+  el.mobileSearchInput.placeholder = dict.topSearchPh;
+  el.mobileSearchInput.setAttribute('aria-label', dict.topSearchAria);
+  el.mobileSearchClear.setAttribute('aria-label', dict.topSearchClearAria);
+  document.getElementById('lbl-mobile-search-reserve').textContent = dict.lblShelfReserve;
+  el.mobileSearchScopeNote.textContent = dict.searchScopeNote;
+  updateSearchAiStatusUi();
+  if (!el.topSearchPanel.classList.contains('hidden')) renderDesktopSearch();
+  if (!el.searchModal.classList.contains('hidden')) renderMobileSearch();
+
   el.tvFrameImg.alt = dict.tvImageAlt;
   el.vcrBlueTopLeft.innerHTML = dict.vcrBlueTopLeft.replace('  ', ' &nbsp; ');
   el.vcrBlueBottom.textContent = dict.vcrBlueBottom;
@@ -1146,6 +1200,297 @@ function buildTapeCard(tape) {
   return card;
 }
 
+function playSearchResult({ tapeId, videoId, isReserve = false }) {
+  const target = resolveVideoPlaybackTarget(getAllTapes(), { tapeId, videoId, isReserve });
+  if (!target) return;
+  closeDesktopSearch({ restoreFocus: false });
+  closeModals({ restoreFocus: false });
+  insertTape(target.tape.id, target.index, target.isReserve);
+}
+
+function updateSearchAiStatusUi() {
+  if (!semanticClient) return;
+  const ai = semanticClient.getState();
+  let text = '';
+  let showBtn = false;
+
+  if (ai.status === 'idle') {
+    text = t('searchAiIdle');
+    showBtn = true;
+  } else if (ai.status === 'loading') {
+    text = t('searchAiLoading', { pct: ai.progressPct || 1 });
+  } else if (ai.status === 'ready') {
+    text = t('searchAiReady', { ms: ai.metrics.initMs ?? 0 });
+  } else if (ai.status === 'incompatible') {
+    text = t('searchAiIncompatible');
+  } else if (ai.status === 'unsupported') {
+    text = t('searchAiUnsupported');
+  } else {
+    text = t('searchAiError');
+  }
+
+  for (const [txtEl, btnEl] of [
+    [el.topSearchAiText, el.topSearchAiBtn],
+    [el.mobileSearchAiText, el.mobileSearchAiBtn]
+  ]) {
+    if (txtEl) txtEl.textContent = text;
+    if (btnEl) {
+      btnEl.textContent = t('searchAiEnableBtn');
+      btnEl.classList.toggle('hidden', !showBtn);
+    }
+  }
+}
+
+function buildSearchResultCard(hit, compact = false) {
+  const row = document.createElement('div');
+  row.className = compact ? 'shelf-result-item' : 'search-result-card';
+  const tapeName = state.lang === 'en' && hit.tape.labelEn ? hit.tape.labelEn : hit.tape.label;
+  const extraTapes = (hit.destinations?.length || 1) - 1;
+  const info = document.createElement('div');
+  info.className = compact ? 'shelf-result-info' : 'search-result-main';
+
+  const contextHtml = hit.context
+    ? `<div class="search-result-context">${escapeHtml(hit.context)}</div>`
+    : '';
+
+  info.innerHTML = `
+    <div class="${compact ? 'shelf-result-title' : 'search-result-title'}">${escapeHtml(hit.item.title)}</div>
+    ${contextHtml}
+    <div class="${compact ? 'shelf-result-badges' : 'search-result-badges'}">
+      <span class="shelf-badge">${escapeHtml(tapeName)}</span>
+      ${extraTapes > 0 ? `<span class="shelf-badge">${escapeHtml(t('searchMoreTapes', { count: extraTapes }))}</span>` : ''}
+      ${hit.tape.custom ? `<span class="shelf-badge">${escapeHtml(t('customTapeBrand'))}</span>` : ''}
+      ${hit.item.kind ? `<span class="shelf-badge">${escapeHtml(kindLabel(hit.item.kind))}</span>` : ''}
+      ${hit.item.decade ? `<span class="shelf-badge">${escapeHtml(hit.item.decade)}</span>` : ''}
+      ${hit.isReserve ? `<span class="shelf-badge shelf-badge-reserve">${escapeHtml(t('badgeReserveEn'))}</span>` : ''}
+    </div>
+  `;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = compact ? 'primary-btn' : 'primary-btn search-watch-btn';
+  btn.textContent = t('searchWatchBtn');
+  btn.setAttribute('aria-label', `${t('searchWatchBtn')} ${hit.item.title}`);
+  btn.addEventListener('click', () => {
+    playSearchResult({
+      tapeId: hit.tape.id,
+      videoId: hit.item.id,
+      isReserve: hit.isReserve
+    });
+  });
+
+  row.appendChild(info);
+  row.appendChild(btn);
+  return row;
+}
+
+function renderInteractiveSearchPanel({
+  query,
+  includeReserve,
+  entityFilter,
+  semanticScores,
+  statusEl,
+  chipsEl,
+  suggestionsEl,
+  resultsEl,
+  onSelectEntity,
+  onSelectSuggestion
+}) {
+  const trimmed = query.trim();
+  if (!trimmed) {
+    statusEl.textContent = '';
+    chipsEl.classList.add('hidden');
+    chipsEl.innerHTML = '';
+    suggestionsEl.classList.add('hidden');
+    suggestionsEl.innerHTML = '';
+    resultsEl.innerHTML = `<div class="search-empty-box">${escapeHtml(t('searchStartPrompt'))}</div>`;
+    return;
+  }
+
+  const out = searchCatalog(getAllTapes(), query, {
+    includeReserve,
+    entityFilter,
+    semanticScores,
+    lang: state.lang,
+    limit: 40
+  });
+
+  clearTimeout(searchLiveTimer);
+  searchLiveTimer = setTimeout(() => {
+    statusEl.textContent = out.total
+      ? t('searchResultsFound', { count: out.total })
+      : t('searchNoResults');
+  }, 180);
+
+  // Disambiguation chips
+  chipsEl.innerHTML = '';
+  if (out.groups.length > 0) {
+    chipsEl.classList.remove('hidden');
+    const allChip = document.createElement('button');
+    allChip.type = 'button';
+    allChip.className = `search-chip-btn${entityFilter === null ? ' active' : ''}`;
+    allChip.textContent = t('searchAllChip', { count: out.total });
+    allChip.addEventListener('click', () => onSelectEntity(null));
+    chipsEl.appendChild(allChip);
+
+    out.groups.forEach((g) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = `search-chip-btn${entityFilter === g.entityId ? ' active' : ''}`;
+      chip.textContent = `${state.lang === 'en' ? g.labelEn : g.labelPt} (${g.count})`;
+      chip.addEventListener('click', () => onSelectEntity(entityFilter === g.entityId ? null : g.entityId));
+      chipsEl.appendChild(chip);
+    });
+  } else {
+    chipsEl.classList.add('hidden');
+  }
+
+  // Grounded correction suggestions
+  suggestionsEl.innerHTML = '';
+  if (out.suggestions.length > 0) {
+    suggestionsEl.classList.remove('hidden');
+    const lbl = document.createElement('span');
+    lbl.className = 'search-suggestions-label';
+    lbl.textContent = t('searchDidYouMean');
+    suggestionsEl.appendChild(lbl);
+
+    out.suggestions.forEach((term) => {
+      const sBtn = document.createElement('button');
+      sBtn.type = 'button';
+      sBtn.className = 'search-suggestion-btn';
+      sBtn.textContent = term;
+      sBtn.addEventListener('click', () => onSelectSuggestion(term));
+      suggestionsEl.appendChild(sBtn);
+    });
+  } else {
+    suggestionsEl.classList.add('hidden');
+  }
+
+  resultsEl.innerHTML = '';
+  if (!out.results.length) {
+    resultsEl.innerHTML = `<div class="search-empty-box">${escapeHtml(t('searchNoResults'))}</div>`;
+    return;
+  }
+
+  out.results.forEach((hit) => {
+    resultsEl.appendChild(buildSearchResultCard(hit, false));
+  });
+}
+
+function renderDesktopSearch() {
+  const query = el.topSearchInput.value || '';
+  el.topSearchClear.classList.toggle('hidden', query.length === 0);
+  const shouldShow = query.trim().length > 0;
+  el.topSearchPanel.classList.toggle('hidden', !shouldShow);
+  el.topSearchInput.setAttribute('aria-expanded', String(shouldShow));
+  if (!shouldShow) {
+    desktopEntityFilter = null;
+    desktopSemanticScores = null;
+    return;
+  }
+
+  renderInteractiveSearchPanel({
+    query,
+    includeReserve: Boolean(el.topSearchReserve?.checked),
+    entityFilter: desktopEntityFilter,
+    semanticScores: desktopSemanticScores,
+    statusEl: el.topSearchStatus,
+    chipsEl: el.topSearchChips,
+    suggestionsEl: el.topSearchSuggestions,
+    resultsEl: el.topSearchResults,
+    onSelectEntity: (eid) => {
+      desktopEntityFilter = eid;
+      renderDesktopSearch();
+    },
+    onSelectSuggestion: (term) => {
+      el.topSearchInput.value = term;
+      desktopEntityFilter = null;
+      triggerSemanticForDesktop(term);
+      renderDesktopSearch();
+    }
+  });
+}
+
+function triggerSemanticForDesktop(query) {
+  desktopSemanticScores = null;
+  if (semanticClient && semanticClient.getState().status === 'ready' && query.trim().length >= 2) {
+    semanticClient.query(query, (scoreMap) => {
+      if ((el.topSearchInput.value || '').trim() === query.trim()) {
+        desktopSemanticScores = scoreMap;
+        renderDesktopSearch();
+      }
+    });
+  }
+}
+
+function closeDesktopSearch({ restoreFocus = false, clearInput = false } = {}) {
+  el.topSearchPanel.classList.add('hidden');
+  el.topSearchInput.setAttribute('aria-expanded', 'false');
+  if (clearInput) {
+    el.topSearchInput.value = '';
+    el.topSearchClear.classList.add('hidden');
+    desktopEntityFilter = null;
+    desktopSemanticScores = null;
+  }
+  if (restoreFocus) {
+    el.topSearchInput.focus();
+  }
+}
+
+function renderMobileSearch() {
+  const query = el.mobileSearchInput.value || '';
+  el.mobileSearchClear.classList.toggle('hidden', query.length === 0);
+  renderInteractiveSearchPanel({
+    query,
+    includeReserve: Boolean(el.mobileSearchReserve?.checked),
+    entityFilter: mobileEntityFilter,
+    semanticScores: mobileSemanticScores,
+    statusEl: el.mobileSearchStatus,
+    chipsEl: el.mobileSearchChips,
+    suggestionsEl: el.mobileSearchSuggestions,
+    resultsEl: el.mobileSearchResults,
+    onSelectEntity: (eid) => {
+      mobileEntityFilter = eid;
+      renderMobileSearch();
+    },
+    onSelectSuggestion: (term) => {
+      el.mobileSearchInput.value = term;
+      mobileEntityFilter = null;
+      triggerSemanticForMobile(term);
+      renderMobileSearch();
+    }
+  });
+}
+
+function triggerSemanticForMobile(query) {
+  mobileSemanticScores = null;
+  if (semanticClient && semanticClient.getState().status === 'ready' && query.trim().length >= 2) {
+    semanticClient.query(query, (scoreMap) => {
+      if ((el.mobileSearchInput.value || '').trim() === query.trim()) {
+        mobileSemanticScores = scoreMap;
+        renderMobileSearch();
+      }
+    });
+  }
+}
+
+function syncSearchModalViewport() {
+  if (!el.searchModal || el.searchModal.classList.contains('hidden')) return;
+  const vv = window.visualViewport;
+  const h = vv ? Math.round(vv.height) : window.innerHeight;
+  if (h > 0) {
+    el.searchModal.style.setProperty('--search-vvh', `${h}px`);
+  }
+}
+
+function openSearchModal() {
+  soundFX.click();
+  updateSearchAiStatusUi();
+  renderMobileSearch();
+  modalManager.open(el.searchModal, { initialFocus: el.mobileSearchInput });
+  syncSearchModalViewport();
+}
+
 function renderShelfSearchResults() {
   const query = el.shelfSearch?.value || '';
   const decade = el.shelfFilterDecade?.value || 'all';
@@ -1159,7 +1504,15 @@ function renderShelfSearchResults() {
     return;
   }
 
-  const hits = searchCatalogItems(getAllTapes(), query, { decade, kind, includeReserve });
+  const out = searchCatalog(getAllTapes(), query, {
+    decade,
+    kind,
+    includeReserve,
+    semanticScores: shelfSemanticScores,
+    lang: state.lang,
+    limit: 40
+  });
+  const hits = out.results;
   el.shelfSearchResults.innerHTML = '';
 
   const head = document.createElement('div');
@@ -1171,30 +1524,8 @@ function renderShelfSearchResults() {
 
   const list = document.createElement('div');
   list.className = 'shelf-results-list';
-  hits.slice(0, 40).forEach(({ tape, item, index, isReserve }) => {
-    const row = document.createElement('div');
-    row.className = 'shelf-result-item';
-    const tapeName = state.lang === 'en' && tape.labelEn ? tape.labelEn : tape.label;
-    const info = document.createElement('div');
-    info.className = 'shelf-result-info';
-    info.innerHTML = `
-      <div class="shelf-result-title">${escapeHtml(item.title)}</div>
-      <div class="shelf-result-badges">
-        <span class="shelf-badge">${escapeHtml(tapeName)}</span>
-        ${item.kind ? `<span class="shelf-badge">${escapeHtml(kindLabel(item.kind))}</span>` : ''}
-        ${item.decade ? `<span class="shelf-badge">${escapeHtml(item.decade)}</span>` : ''}
-        ${isReserve ? `<span class="shelf-badge shelf-badge-reserve">${escapeHtml(t('badgeReserveEn'))}</span>` : ''}
-      </div>
-    `;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'primary-btn';
-    btn.textContent = t('btnInsert');
-    btn.setAttribute('aria-label', `${t('btnInsert')} ${item.title}`);
-    btn.addEventListener('click', () => insertTape(tape.id, index, isReserve));
-    row.appendChild(info);
-    row.appendChild(btn);
-    list.appendChild(row);
+  hits.slice(0, 40).forEach((hit) => {
+    list.appendChild(buildSearchResultCard(hit, true));
   });
   el.shelfSearchResults.appendChild(list);
 }
@@ -1250,10 +1581,65 @@ function escapeHtml(str) {
    EVENT LISTENERS
    ========================================= */
 function bindEvents() {
-  // VCR Hardware Hotspots
-  el.startupHint.addEventListener('click', () => {
-    if (!state.powered) togglePower();
+  // Desktop & Mobile Smart Search
+  el.topSearchForm.addEventListener('submit', (e) => e.preventDefault());
+  el.topSearchInput.addEventListener('input', () => {
+    desktopEntityFilter = null;
+    const q = el.topSearchInput.value || '';
+    triggerSemanticForDesktop(q);
+    renderDesktopSearch();
   });
+  el.topSearchInput.addEventListener('focus', () => {
+    if ((el.topSearchInput.value || '').trim().length > 0) {
+      renderDesktopSearch();
+    }
+  });
+  el.topSearchClear.addEventListener('click', () => {
+    closeDesktopSearch({ restoreFocus: true, clearInput: true });
+  });
+  el.topSearchClose.addEventListener('click', () => {
+    closeDesktopSearch({ restoreFocus: true, clearInput: false });
+  });
+  el.topSearchReserve.addEventListener('change', renderDesktopSearch);
+  el.topSearchAiBtn.addEventListener('click', () => semanticClient?.enable());
+
+  el.dockSearch.addEventListener('click', openSearchModal);
+  el.closeSearchModal.addEventListener('click', () => closeModals());
+  el.mobileSearchForm.addEventListener('submit', (e) => e.preventDefault());
+  el.mobileSearchInput.addEventListener('input', () => {
+    mobileEntityFilter = null;
+    const q = el.mobileSearchInput.value || '';
+    triggerSemanticForMobile(q);
+    renderMobileSearch();
+  });
+  el.mobileSearchClear.addEventListener('click', () => {
+    el.mobileSearchInput.value = '';
+    mobileEntityFilter = null;
+    mobileSemanticScores = null;
+    renderMobileSearch();
+    el.mobileSearchInput.focus();
+  });
+  el.mobileSearchReserve.addEventListener('change', renderMobileSearch);
+  el.mobileSearchAiBtn.addEventListener('click', () => semanticClient?.enable());
+  el.searchModal.addEventListener('click', (e) => {
+    if (e.target === el.searchModal) closeModals();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (
+      !el.topSearchPanel.classList.contains('hidden') &&
+      el.topSearchShell &&
+      !el.topSearchShell.contains(e.target)
+    ) {
+      closeDesktopSearch({ restoreFocus: false });
+    }
+  });
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncSearchModalViewport);
+  }
+
+  // VCR Hardware Hotspots
   document.getElementById('btn-power').addEventListener('click', togglePower);
   document.getElementById('btn-eject').addEventListener('click', () => openVhsModal('shelf'));
   document.getElementById('btn-vhs-slot').addEventListener('click', () => openVhsModal('shelf'));
@@ -1394,7 +1780,19 @@ function bindEvents() {
   });
 
   // Settings Controls
-  el.shelfSearch?.addEventListener('input', renderShelfSearchResults);
+  el.shelfSearch?.addEventListener('input', () => {
+    shelfSemanticScores = null;
+    const q = el.shelfSearch?.value || '';
+    if (semanticClient && semanticClient.getState().status === 'ready' && q.trim().length >= 2) {
+      semanticClient.query(q, (scoreMap) => {
+        if ((el.shelfSearch?.value || '').trim() === q.trim()) {
+          shelfSemanticScores = scoreMap;
+          renderShelfSearchResults();
+        }
+      });
+    }
+    renderShelfSearchResults();
+  });
   el.shelfFilterDecade?.addEventListener('change', renderShelfSearchResults);
   el.shelfFilterKind?.addEventListener('change', renderShelfSearchResults);
   el.shelfFilterReserve?.addEventListener('change', renderShelfSearchResults);
@@ -1455,6 +1853,11 @@ function bindEvents() {
     if (modalManager && modalManager.isOpen()) {
       return;
     }
+    if (e.key === 'Escape' && !el.topSearchPanel.classList.contains('hidden')) {
+      e.preventDefault();
+      closeDesktopSearch({ restoreFocus: true });
+      return;
+    }
 
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -1489,9 +1892,25 @@ function bindEvents() {
    BOOTSTRAP
    ========================================= */
 modalManager = createModalManager({
-  modals: [el.vhsModal, el.settingsModal, el.installModal, el.hubModal],
-  getBackgroundElements: () => [el.appStage, el.controlsDock],
+  modals: [el.vhsModal, el.settingsModal, el.installModal, el.hubModal, el.searchModal],
+  getBackgroundElements: () => [el.appStage, el.controlsDock, el.topSearchShell],
   doc: document
+});
+
+semanticClient = createSemanticClient({
+  workerUrl: './js/semantic-worker.js?v=2.5.0',
+  expectedCatalogHash: SEARCH_INDEX_HASH,
+  onStateChange: (aiState) => {
+    updateSearchAiStatusUi();
+    if (aiState.status === 'ready') {
+      if (!el.topSearchPanel.classList.contains('hidden')) {
+        triggerSemanticForDesktop(el.topSearchInput.value || '');
+      }
+      if (!el.searchModal.classList.contains('hidden')) {
+        triggerSemanticForMobile(el.mobileSearchInput.value || '');
+      }
+    }
+  }
 });
 
 pwaController = createPwaInstallController({
@@ -1508,6 +1927,7 @@ pwaController = createPwaInstallController({
 loadSavedData();
 bindEvents();
 applyLanguage();
+semanticClient.checkCachedAndAutoInit();
 syncInstallUi(pwaController.getState());
 updateDisplays();
 initYouTubeAPI();

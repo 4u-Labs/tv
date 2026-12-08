@@ -3926,59 +3926,7 @@ export const DEFAULT_VHS_TAPES = [
   },
 ];
 
-const SEARCH_SYNONYMS = [
-  [/\bgerry\b|\bjery\b/g, 'jerry'],
-  [/\bxaves\b/g, 'chaves'],
-  [/\bxacrinha\b/g, 'chacrinha'],
-  [/\btrapalhoes\b/g, 'trapalhoes'],
-  [/\btamy\b/g, 'thammy'],
-  [/\bkenedy\b/g, 'kennedy'],
-  [/\bcibertruck\b|\bcyber truck\b/g, 'cybertruck'],
-  [/\bchaplim\b/g, 'chaplin'],
-  [/\bia\b/g, 'inteligencia artificial']
-];
-
-export function normalizeSearchText(raw) {
-  let text = String(raw || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
-  for (const [rx, rep] of SEARCH_SYNONYMS) {
-    text = text.replace(rx, rep);
-  }
-  return text;
-}
-
-export function searchCatalogItems(tapes, query = '', filters = {}) {
-  const q = normalizeSearchText(query);
-  const terms = q ? q.split(' ').filter(Boolean) : [];
-  const decade = filters.decade || 'all';
-  const kind = filters.kind || 'all';
-  const includeReserve = Boolean(filters.includeReserve);
-  const results = [];
-
-  for (const tape of tapes) {
-    const mainList = (tape.videos || []).map((item, index) => ({ item, index, isReserve: false }));
-    const resList = includeReserve
-      ? (tape.reserveVideos || []).map((item, index) => ({ item, index, isReserve: true }))
-      : [];
-    for (const entry of [...mainList, ...resList]) {
-      const { item, index, isReserve } = entry;
-      if (decade !== 'all' && item.decade !== decade) continue;
-      if (kind !== 'all' && item.kind !== kind) continue;
-      if (terms.length > 0) {
-        const hay = normalizeSearchText(
-          `${item.title} ${item.tags || ''} ${tape.label} ${tape.labelEn || ''} ${item.decade || ''} ${item.kind || ''}`
-        );
-        if (!terms.every((t) => hay.includes(t))) continue;
-      }
-      results.push({ tape, item, index, isReserve });
-    }
-  }
-  return results;
-}
+export { normalizeSearchText, searchCatalogItems } from './search-engine.js?v=2.5.0';
 
 export function parseYouTubeId(raw) {
   if (!raw) return null;
