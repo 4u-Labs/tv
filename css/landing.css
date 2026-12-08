@@ -322,8 +322,8 @@ a {
 
 .hardware-showcase {
   position: relative;
-  width: min(440px, 100%);
-  padding: 18px;
+  width: min(560px, 100%);
+  padding: 12px;
   border-radius: 22px;
   background: radial-gradient(circle at 50% 38%, rgba(232, 168, 72, 0.18) 0%, rgba(22, 17, 14, 0.85) 70%);
   border: 1px solid rgba(255, 214, 160, 0.2);
@@ -334,11 +334,21 @@ a {
   display: block;
   width: 100%;
   height: auto;
+  border-radius: 14px;
   filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.75));
 }
 
+.hardware-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 .hardware-chip {
-  position: absolute;
+  position: static;
+  display: inline-block;
   padding: 6px 11px;
   border-radius: 999px;
   background: rgba(16, 12, 9, 0.92);
@@ -351,9 +361,7 @@ a {
   white-space: nowrap;
 }
 
-.chip-top { top: 14px; left: -12px; }
-.chip-mid { top: 44%; right: -14px; color: var(--vfd); border-color: rgba(78, 255, 143, 0.35); }
-.chip-bot { bottom: 14px; left: 14px; }
+.chip-mid { color: var(--vfd); border-color: rgba(78, 255, 143, 0.35); }
 
 /* Sections */
 .section {

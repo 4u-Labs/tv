@@ -5,23 +5,27 @@ const path = require('node:path');
 
 const APP_DIR = path.join(__dirname, '..');
 
-test('WebP hero image exists and is smaller than PNG fallback', () => {
+test('WebP hero images exist and are smaller than raster fallbacks', () => {
   const png = fs.statSync(path.join(APP_DIR, 'assets/tv-vcr.png')).size;
   const webp = fs.statSync(path.join(APP_DIR, 'assets/tv-vcr.webp')).size;
   assert.ok(webp < png * 0.3, `Expected WebP (${webp}) to be much smaller than PNG (${png})`);
+
+  const jpgHero = fs.statSync(path.join(APP_DIR, 'assets/landing-hero.jpg')).size;
+  const webpHero = fs.statSync(path.join(APP_DIR, 'assets/landing-hero.webp')).size;
+  assert.ok(webpHero < jpgHero, `Expected landing-hero.webp (${webpHero}) to be smaller than JPG (${jpgHero})`);
 });
 
 test('index.html and landing.html have canonical, meta robots, h1, WebP picture, and valid JSON-LD', () => {
-  for (const [file, canonical] of [
-    ['index.html', 'https://4u.ia.br/app/tv/'],
-    ['landing.html', 'https://4u.ia.br/app/tv/landing.html']
+  for (const [file, canonical, webpAsset, dimsRx] of [
+    ['index.html', 'https://4u.ia.br/app/tv/', /assets\/tv-vcr\.webp\?v=2\.5\.1/, /width="819"[^>]*height="1024"/s],
+    ['landing.html', 'https://4u.ia.br/app/tv/landing.html', /assets\/landing-hero\.webp\?v=2\.5\.1/, /width="1024"[^>]*height="576"/s]
   ]) {
     const html = fs.readFileSync(path.join(APP_DIR, file), 'utf8');
     assert.ok(html.includes(`<link rel="canonical" href="${canonical}" />`), `Missing canonical in ${file}`);
     assert.match(html, /<meta name="robots" content="index, follow/i);
     assert.match(html, /<h1[\s>]/i);
-    assert.match(html, /assets\/tv-vcr\.webp\?v=2\.5\.1/);
-    assert.match(html, /width="819"[^>]*height="1024"/s);
+    assert.match(html, webpAsset);
+    assert.match(html, dimsRx);
 
     const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(ldMatch, `Missing JSON-LD in ${file}`);

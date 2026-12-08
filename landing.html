@@ -25,6 +25,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2.5.1" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2.5.1" />
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+  <link rel="preload" as="image" href="assets/landing-hero.webp?v=2.5.1" type="image/webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=VT323&display=swap" rel="stylesheet" />
@@ -147,12 +148,14 @@
         <div class="hero-visual">
           <div class="hardware-showcase">
             <picture>
-              <source srcset="assets/tv-vcr.webp?v=2.5.1" type="image/webp" />
-              <img src="assets/tv-vcr.png?v=2.5.1" width="819" height="1024" alt="TV CRT Blaupunkt com videocassete Panasonic NV-G9 e 10 fitas VHS temáticas no móvel de madeira" class="hardware-img" />
+              <source srcset="assets/landing-hero.webp?v=2.5.1" type="image/webp" />
+              <img src="assets/landing-hero.jpg?v=2.5.1" width="1024" height="576" fetchpriority="high" decoding="async" alt="TV Retrô com videocassete VHS, fitas clássicas e cubo mágico sobre móvel de madeira" class="hardware-img" />
             </picture>
-            <span class="hardware-chip chip-top" id="chip-1">📺 Blaupunkt CRT + Panasonic G9</span>
-            <span class="hardware-chip chip-mid" id="chip-2">● VFD PLAY / LED 04</span>
-            <span class="hardware-chip chip-bot" id="chip-3">📼 10 Fitas clicáveis no móvel</span>
+            <div class="hardware-chips-row">
+              <span class="hardware-chip" id="chip-1">📺 Blaupunkt CRT + Panasonic G9</span>
+              <span class="hardware-chip chip-mid" id="chip-2">● VFD PLAY / LED 04</span>
+              <span class="hardware-chip" id="chip-3">📼 10 Fitas clicáveis no móvel</span>
+            </div>
           </div>
         </div>
       </div>
