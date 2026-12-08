@@ -299,3 +299,12 @@ Registro estruturado completo disponível em [docs/curadoria-registro.json](cura
   - **Fita 9 (`CASOS & REPERCUSSÃO`, `+10` → `28`):** Noite Oficial dos OVNIs (1986), Assalto ao Banco Central em Fortaleza (2005), Vladimir Herzog (1975), Chico Mendes (1988), Bateau Mouche (1988), Palace II (1998), Sequestro de Patrícia Abravanel / Silvio Santos (2001), Mensalão (2012), Dorothy Stang (2005) e Operação Prato (1977).
   - **Fita 10 (`INTERNET & TECNOLOGIA`, `+10` → `32`):** Alan Turing & Enigma, Tim Berners-Lee / WWW, Como funciona o VHS, Walkman/K7/Discman/CD, História da Kodak, Orelhão/Fax/Pager 1995, Início do YouTube (2005), AlphaGo (2016), Urna Eletrônica Brasileira (1996) e PIX (2020).
 - **Totais atualizados (`v2.4.0`):** **`487` IDs únicos ativos**, **`37` IDs na reserva opcional** e **`524` IDs únicos totais no `VIDEO_META`**.
+
+---
+
+## 9. Adendo `v2.4.1` — Marcos Históricos, Moda e Tecnologia (`+6` IDs)
+
+- **História, Política & Mundo (`vhs-historia-mundo` / `CH 07` e `CH 08`, `+3` → `64`):** Massacre de Munique 1972 (`o8awEOR61i0`, DW Brasil), Industrialização da China (`3esZkmffbOI`, BBC News Brasil) e Prisão de Lula em 07/04/2018 (`QVKhQhk0RIY`, Jornal O Globo).
+- **Auditório & TV (`vhs-auditorio-tv` / `CH 05`, `+2` → `65`):** A Era das Supermodelos e Moda nos Anos 90 (`Buh5bBtmnPM`) e Gisele Bündchen na abertura da Rio 2016 (`cAHc0hPRKAA`).
+- **Internet & Tecnologia (`vhs-internet-tech`, `+1` → `33`):** Steve Jobs apresenta o 1º MacBook Air no envelope pardo (Macworld 2008, legendado em PT, `Uo9LL0-zTCg`).
+- **Totais atualizados (`v2.4.1`):** **`493` IDs únicos ativos**, **`37` IDs na reserva opcional** e **`530` IDs únicos totais no `VIDEO_META`**.
