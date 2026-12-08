@@ -1,5 +1,5 @@
 /**
- * Verified embeddable YouTube catalog for TV Retrô (v2.1.1).
+ * Verified embeddable YouTube catalog for TV Retrô (v2.2.0).
  * Organized into 10 thematic VHS tapes + 9 independent TV channels.
  * Active editorial programming contains PT, verified PT-subtitled, silent, and user-authorized international music clips (music-en).
  */
@@ -2048,6 +2048,216 @@ export const VIDEO_META = {
     "decade": "80",
     "lang": "pt",
     "tags": "micros anos 80 informatica brasil computador domestico"
+  },
+  "3voTni5vJm4": {
+    "title": "João Gordo — Cássia Eller no Gordo a Go-Go (MTV Brasil, reupload)",
+    "kind": "tv",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "mtv brasil vj joao gordo gordo a go go cassia eller entrevista rock"
+  },
+  "wEYCpfJBE6E": {
+    "title": "Marina Person — Os Piores Clipes do Mundo (MTV Brasil, dez/1999, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mtv brasil vj marina person piores clipes do mundo anos 90"
+  },
+  "kgbUt-rkByw": {
+    "title": "Luiz Thunderbird — Camisa de Vênus no CEP MTV (MTV Brasil, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mtv brasil vj luiz thunderbird cep mtv camisa de venus anos 90"
+  },
+  "gh1InVSR_oA": {
+    "title": "João Gordo e Luiz Thunderbird — Os Anos 90 Voltaram! (Multishow, 2018, retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mtv brasil vj joao gordo luiz thunderbird anos 90 lollapalooza multishow"
+  },
+  "MqDQGzgO1YI": {
+    "title": "Zeca Camargo — MTV no Ar: Nirvana no Hollywood Rock (1993, reupload)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mtv brasil vj zeca camargo mtv no ar nirvana hollywood rock 1993"
+  },
+  "rJXRERTeSco": {
+    "title": "Zeca Camargo — A Entrevista MTV com Renato Russo (MTV Brasil, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mtv brasil vj zeca camargo renato russo legiao urbana entrevista"
+  },
+  "uP061WtlPsk": {
+    "title": "Cazé Peçanha — Teleguiado na MTV Brasil (anos 90, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mtv brasil vj caze pecanha teleguiado anos 90"
+  },
+  "0BOleHflcT4": {
+    "title": "Gastão Moreira — Fúria Metal com Metallica (MTV Brasil, 1993, arquivo KazaGastão)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mtv brasil vj gastao moreira furia metal metallica 1993 kazagastao"
+  },
+  "iurCtqJfinw": {
+    "title": "Sabrina Parlatore — Disk MTV (MTV Brasil, 1996, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mtv brasil vj sabrina parlatore disk mtv 1996"
+  },
+  "LMrVMKlmDco": {
+    "title": "Marcos Mion — Os Piores Clipes do Mundo (MTV Brasil, 2000/2001, reupload)",
+    "kind": "tv",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "mtv brasil vj marcos mion piores clipes do mundo 2000 2001"
+  },
+  "df3ytUaQJy0": {
+    "title": "Astrid Fontenelle — Disk MTV e Vinhetas da MTV Brasil (1992, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mtv brasil vj astrid fontenelle disk mtv vinhetas 1992"
+  },
+  "6aXnl_Lpn3U": {
+    "title": "Mamonas Assassinas no Domingão do Faustão (17/12/1995, reupload)",
+    "kind": "clipe",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mamonas assassinas domingao do faustao 1995 globo musica humor"
+  },
+  "BOpI1oavSKY": {
+    "title": "Hermes e Renato — Piróquio (MTV Brasil, canal oficial)",
+    "kind": "humor",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "hermes e renato mtv brasil piroquio humor comedia"
+  },
+  "O6BliZJIb5Q": {
+    "title": "Hebe Camargo, Nair Bello e Lolita Rodrigues no Jô Soares (reupload)",
+    "kind": "humor",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "hebe camargo nair bello lolita rodrigues jo soares entrevista humor tv"
+  },
+  "m7CGm2qPtBo": {
+    "title": "Ruth Lemos — \"Sanduíche-iche\" (TV Globo Nordeste, 2004, reupload)",
+    "kind": "humor",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "ruth lemos sanduiche iche meme viral internet tv globo nordeste 2004"
+  },
+  "WISxeY0vYI8": {
+    "title": "Gretchen e Thammy no Programa H de Luciano Huck (antes da transição, anos 90, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "thammy miranda tamy gretchen programa h luciano huck dancando antes transicao"
+  },
+  "pkknnbkhWj0": {
+    "title": "Thammy Miranda fala sobre sua transição de gênero no Programa do Porchat (2017, oficial)",
+    "kind": "tv",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "thammy miranda tamy gretchen programa do porchat depois transicao genero entrevista"
+  },
+  "fDlLB98tah4": {
+    "title": "Jean-Claude Van Damme e Gretchen no Domingo Legal (SBT, reupload)",
+    "kind": "tv",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "van damme gretchen domingo legal gugu sbt memoria tv inusitado"
+  },
+  "8UhZE2-SCrI": {
+    "title": "Mamonas Assassinas no Programa Livre com Serginho Groisman (SBT, 1995, programa integral, reupload)",
+    "kind": "programa",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "mamonas assassinas programa livre serginho groisman sbt 1995 entrevista"
+  },
+  "n-TR1vI-Ud0": {
+    "title": "Olimpíadas do Faustão — A Ponte do Rio que Cai (TV Globo, 1992, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "olimpiadas do faustao ponte do rio que cai domingao globo 1992"
+  },
+  "nCpfNwChiWU": {
+    "title": "Disney Club / TV CRUJ — Abertura original (SBT, 1997, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "tv cruj disney club sbt abertura 1997 infancia anos 90"
+  },
+  "8S9NMUF7eCY": {
+    "title": "Telecurso 2000 — Vinheta clássica de abertura (TV Globo, 1995, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "telecurso 2000 abertura vinheta globo 1995 memoria tv"
+  },
+  "go7T_YKomWs": {
+    "title": "Show do Milhão com Silvio Santos (SBT, 1999, canal oficial Programa Silvio Santos)",
+    "kind": "programa",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "show do milhao silvio santos sbt 1999 auditorio"
+  },
+  "EJVNU8GXOmA": {
+    "title": "Sítio do Picapau Amarelo — 1ª Abertura (1977, reupload)",
+    "kind": "tv",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "sitio do picapau amarelo abertura 1977 gilberto gil infancia tv"
+  },
+  "gwanzvIPGpM": {
+    "title": "Bozo — Abertura clássica no SBT (1981, reupload)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "bozo sbt abertura 1981 infancia anos 80"
+  },
+  "cv1l6sZvA4M": {
+    "title": "Concurso da Nova Morena do Tchan — Final no Domingão do Faustão (1997, reupload)",
+    "kind": "tv",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "e o tchan concurso morena do tchan scheila carvalho domingao faustao 1997"
+  },
+  "StJQRYRSy90": {
+    "title": "Vamp (1991) — Abertura original da novela (TV Globo oficial)",
+    "kind": "novela",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "vamp novela abertura 1991 tv globo memoria"
+  },
+  "7noQL2oXpZw": {
+    "title": "A Viagem (1994) — Abertura original da novela (TV Globo oficial)",
+    "kind": "novela",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "a viagem novela abertura 1994 tv globo roupa nova"
+  },
+  "RsgjuLfvk1s": {
+    "title": "Plantão Globo: Ataque a Jair Bolsonaro em Juiz de Fora (06/09/2018, reupload)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "jair bolsonaro facada atentado juiz de fora 2018 plantao globo eleicoes politica"
+  },
+  "DL5YUGtQLUo": {
+    "title": "Atentado contra Donald Trump na Pensilvânia (13/07/2024) — Análise Fantástico (g1 oficial)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "donald trump atentado pensilvania butler 2024 fantastico g1 eua mundo"
   }
 };
 
@@ -2093,13 +2303,13 @@ export const TV_CHANNELS = [
     number: "04",
     name: "MTV 90s & ROCK BR",
     short: "MTV 90s",
-    videos: ["qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "kiyvRs7JEAU", "vKMblxgqdaU", "DyO7vCWmTWI", "Rora-tWsEsE"].map(v)
+    videos: ["qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "kiyvRs7JEAU", "vKMblxgqdaU", "DyO7vCWmTWI", "Rora-tWsEsE", "3voTni5vJm4", "wEYCpfJBE6E", "kgbUt-rkByw", "gh1InVSR_oA", "MqDQGzgO1YI", "rJXRERTeSco", "uP061WtlPsk", "0BOleHflcT4", "iurCtqJfinw", "LMrVMKlmDco", "df3ytUaQJy0", "6aXnl_Lpn3U"].map(v)
   },
   {
     number: "05",
     name: "ARQUIVO TV BRASIL",
     short: "TV BR",
-    videos: ["Z0jO4QIRYyo", "PzmqkQx-0w8", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "gpPUsXyqh3s", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "pKDzO72xRKU", "bbXPDvR9kNw", "YvE09tDb_Ls", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "MhUYojQfCYA", "jmnFa9lAXHg", "jafojDhGEfM", "8zA7DFpplZY", "GdvrjQ5zLSU", "kEuFIQhJvVA", "bFKZEgM1j90", "fUWyQb7y5DU", "m1Nd6QOPuVE", "KfsmDmN7Hy8", "HJsZhcJHh9E", "tps5LOd009o", "bAt5vWdX0YM"].map(v)
+    videos: ["Z0jO4QIRYyo", "PzmqkQx-0w8", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "gpPUsXyqh3s", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "pKDzO72xRKU", "bbXPDvR9kNw", "YvE09tDb_Ls", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "MhUYojQfCYA", "jmnFa9lAXHg", "jafojDhGEfM", "8zA7DFpplZY", "GdvrjQ5zLSU", "kEuFIQhJvVA", "bFKZEgM1j90", "fUWyQb7y5DU", "m1Nd6QOPuVE", "KfsmDmN7Hy8", "HJsZhcJHh9E", "tps5LOd009o", "bAt5vWdX0YM", "BOpI1oavSKY", "O6BliZJIb5Q", "m7CGm2qPtBo", "WISxeY0vYI8", "pkknnbkhWj0", "fDlLB98tah4", "8UhZE2-SCrI", "n-TR1vI-Ud0", "nCpfNwChiWU", "8S9NMUF7eCY", "go7T_YKomWs", "EJVNU8GXOmA", "gwanzvIPGpM", "cv1l6sZvA4M"].map(v)
   },
   {
     number: "06",
@@ -2111,19 +2321,19 @@ export const TV_CHANNELS = [
     number: "07",
     name: "POLÍTICA BRASIL",
     short: "POLÍTICA",
-    videos: ["jBx-kZ16T5A", "WFi8eO8ObrI", "ShYYB1ABwbk", "XywPfKnZL4E", "7wiNlnLBNCI", "QoZ5J0P6bNc", "rZbelf6512c", "4CsINDcIeG4", "57rC45Xen8A", "De2NpaBMhwc", "szjVZ1SQ4iI", "HlyD32kPFCY", "Wli6rmU2MK4", "Wxq6WbD8tw4", "L_HbmkdxmvE", "Igg170gb_ZI", "AnztkujyG6Q", "HDM6QGz07pM", "dQwbg5YfE7I", "l7poldHF6lw", "AYRo5TxjmqE", "YVK06yjAAkI", "nHSDx1ZLpxQ", "QGL9uYoCFOo", "QySRA-vYnPU", "OZ1g0G_F9Mo", "0g2xt7LVPjM", "ildN6lyXDNE", "b9E5xUGj8qc"].map(v)
+    videos: ["jBx-kZ16T5A", "WFi8eO8ObrI", "ShYYB1ABwbk", "XywPfKnZL4E", "7wiNlnLBNCI", "QoZ5J0P6bNc", "rZbelf6512c", "4CsINDcIeG4", "57rC45Xen8A", "De2NpaBMhwc", "szjVZ1SQ4iI", "HlyD32kPFCY", "Wli6rmU2MK4", "Wxq6WbD8tw4", "L_HbmkdxmvE", "Igg170gb_ZI", "AnztkujyG6Q", "HDM6QGz07pM", "dQwbg5YfE7I", "l7poldHF6lw", "AYRo5TxjmqE", "YVK06yjAAkI", "nHSDx1ZLpxQ", "QGL9uYoCFOo", "QySRA-vYnPU", "OZ1g0G_F9Mo", "0g2xt7LVPjM", "ildN6lyXDNE", "b9E5xUGj8qc", "RsgjuLfvk1s"].map(v)
   },
   {
     number: "08",
     name: "GIRO PELO MUNDO",
     short: "MUNDO",
-    videos: ["PZHx4unEvzU", "b6Gguu9TsO8", "NNFB-spfUBQ", "c7vsbBJFQ5A", "suE0kDUSQS0", "2NRclvjBgCM", "sqavUQto31k", "ni5dZ11a_g4", "v8B6WQd0jUs", "_l-qswkZomU", "RZ7MAQ4aBGM", "FGh0NHW7AHo", "g9-cxHdJG6k", "uzJytEuCQ78", "g0-yCZ4NqQg", "O690taLv5Yc", "dwvKE9-4jc8", "4_tiv9v964k", "Z5oIcZGnXps", "nZYKDTenTIE", "iY8ulbAO6pE", "AGNOOz5dzno", "BWqIL4-RJ70", "NVkJA5difuk", "LMlp7dy1g5M", "HIBXtZkc3KA", "2lRTPtpk67g"].map(v)
+    videos: ["PZHx4unEvzU", "b6Gguu9TsO8", "NNFB-spfUBQ", "c7vsbBJFQ5A", "suE0kDUSQS0", "2NRclvjBgCM", "sqavUQto31k", "ni5dZ11a_g4", "v8B6WQd0jUs", "_l-qswkZomU", "RZ7MAQ4aBGM", "FGh0NHW7AHo", "g9-cxHdJG6k", "uzJytEuCQ78", "g0-yCZ4NqQg", "O690taLv5Yc", "dwvKE9-4jc8", "4_tiv9v964k", "Z5oIcZGnXps", "nZYKDTenTIE", "iY8ulbAO6pE", "AGNOOz5dzno", "BWqIL4-RJ70", "NVkJA5difuk", "LMlp7dy1g5M", "HIBXtZkc3KA", "2lRTPtpk67g", "DL5YUGtQLUo"].map(v)
   },
   {
     number: "09",
     name: "NOVELAS & CINEMA",
     short: "CINEMA",
-    videos: ["MJ5S5GIESdY", "8Lbj2Ij4yTs", "LIvxtftrlxA", "8Btq9PuwSxc", "ezbkl0oafVg", "D4lmusKvbHc", "fLDR-YYK7jQ", "mPYfd6PCmYY", "IH6_CA_ocqY", "E9pJa7GIR1Y", "kbwG-40uxWg", "VADMqDK9W9k", "Bw1WBruxjDE", "JSWgOhRjJmo", "XPuMu_ENzlg"].map(v)
+    videos: ["MJ5S5GIESdY", "8Lbj2Ij4yTs", "LIvxtftrlxA", "8Btq9PuwSxc", "ezbkl0oafVg", "D4lmusKvbHc", "fLDR-YYK7jQ", "mPYfd6PCmYY", "IH6_CA_ocqY", "E9pJa7GIR1Y", "kbwG-40uxWg", "VADMqDK9W9k", "Bw1WBruxjDE", "JSWgOhRjJmo", "XPuMu_ENzlg", "StJQRYRSy90", "7noQL2oXpZw"].map(v)
   },
 ];
 
@@ -2145,26 +2355,26 @@ export const DEFAULT_VHS_TAPES = [
     id: "vhs-musica",
     label: "MÚSICA & CLIPES",
     labelEn: "MUSIC & CLIPS",
-    description: "Clipes internacionais e nacionais dos anos 80 e 90, MPB, Rock in Rio 1985 e TV musical.",
-    descriptionEn: "80s & 90s international and Brazilian music videos, MPB, Rock in Rio 1985 & TV music.",
+    description: "Clipes dos anos 80 e 90, VJs da MTV Brasil, MPB, Mamonas e Rock in Rio 1985.",
+    descriptionEn: "80s & 90s music videos, MTV Brasil VJs, MPB, Mamonas & Rock in Rio 1985.",
     brand: "TDK T-120",
     code: "T-120",
     accent: "#e6b822",
     custom: false,
-    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU", "qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "Rora-tWsEsE", "vKMblxgqdaU", "DyO7vCWmTWI", "tdtmU6WAWvM", "WopxDvNGv8I", "aZfhZ1wVTV0", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "wzXWlWPPHU0", "ITg7bmIsi7s", "3IIeLgFXFGc", "kiyvRs7JEAU", "QhoFgl8ov4Y"].map(v),
+    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU", "qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "Rora-tWsEsE", "vKMblxgqdaU", "DyO7vCWmTWI", "tdtmU6WAWvM", "WopxDvNGv8I", "aZfhZ1wVTV0", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "wzXWlWPPHU0", "ITg7bmIsi7s", "3IIeLgFXFGc", "kiyvRs7JEAU", "QhoFgl8ov4Y", "3voTni5vJm4", "wEYCpfJBE6E", "kgbUt-rkByw", "gh1InVSR_oA", "MqDQGzgO1YI", "rJXRERTeSco", "uP061WtlPsk", "0BOleHflcT4", "iurCtqJfinw", "LMrVMKlmDco", "df3ytUaQJy0", "6aXnl_Lpn3U"].map(v),
     reserveVideos: [].map(v)
   },
   {
     id: "vhs-humor",
     label: "HUMOR & COMÉDIA",
     labelEn: "HUMOR & COMEDY",
-    description: "Os Trapalhões, Escolinha, TV Pirata, Sai de Baixo, Praça É Nossa, Chaves e Jerry Lewis.",
-    descriptionEn: "Os Trapalhões, Escolinha, TV Pirata, Sai de Baixo, Praça É Nossa, Chaves & Jerry Lewis.",
+    description: "Trapalhões, Escolinha, TV Pirata, Sai de Baixo, Hermes e Renato, Chaves e clássicos do humor.",
+    descriptionEn: "Os Trapalhões, Escolinha, TV Pirata, Sai de Baixo, Hermes e Renato, Chaves & comedy classics.",
     brand: "SONY HG-120",
     code: "HG-120",
     accent: "#2684d4",
     custom: false,
-    videos: ["N8ejlvWLxzI", "xu7P9MXqV2A", "ywqUVs4Ntao", "1OUHVBhzb54", "vvGZuUjCIvE", "rHLcRS35yvs", "KfsmDmN7Hy8", "HJsZhcJHh9E", "SdIEOvyGfHs"].map(v),
+    videos: ["N8ejlvWLxzI", "xu7P9MXqV2A", "ywqUVs4Ntao", "1OUHVBhzb54", "vvGZuUjCIvE", "rHLcRS35yvs", "KfsmDmN7Hy8", "HJsZhcJHh9E", "SdIEOvyGfHs", "BOpI1oavSKY", "O6BliZJIb5Q", "m7CGm2qPtBo"].map(v),
     reserveVideos: ["bewXLpN8wxc"].map(v)
   },
   {
@@ -2177,7 +2387,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-120",
     accent: "#8055c9",
     custom: false,
-    videos: ["bAt5vWdX0YM", "TOuiKWKhrzY", "522LAo6dgYI", "bHCIrJRzv0o", "gpPUsXyqh3s", "TrO6VNxLbZI", "ImtAUe9RV4s", "bvEnM4HvIl0", "tps5LOd009o", "wXoIjmei8k8", "LKaoYR8GKjk", "Z0jO4QIRYyo", "PzmqkQx-0w8", "YvE09tDb_Ls", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "jafojDhGEfM", "pKDzO72xRKU", "bbXPDvR9kNw", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "m1Nd6QOPuVE", "eBRf_Eqeo-g"].map(v),
+    videos: ["bAt5vWdX0YM", "TOuiKWKhrzY", "522LAo6dgYI", "bHCIrJRzv0o", "gpPUsXyqh3s", "TrO6VNxLbZI", "ImtAUe9RV4s", "bvEnM4HvIl0", "tps5LOd009o", "wXoIjmei8k8", "LKaoYR8GKjk", "Z0jO4QIRYyo", "PzmqkQx-0w8", "YvE09tDb_Ls", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "jafojDhGEfM", "pKDzO72xRKU", "bbXPDvR9kNw", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "m1Nd6QOPuVE", "eBRf_Eqeo-g", "WISxeY0vYI8", "pkknnbkhWj0", "fDlLB98tah4", "8UhZE2-SCrI", "n-TR1vI-Ud0", "nCpfNwChiWU", "8S9NMUF7eCY", "go7T_YKomWs", "EJVNU8GXOmA", "gwanzvIPGpM", "cv1l6sZvA4M"].map(v),
     reserveVideos: [].map(v)
   },
   {
@@ -2190,7 +2400,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-160",
     accent: "#1fa65a",
     custom: false,
-    videos: ["MJ5S5GIESdY", "8Lbj2Ij4yTs", "LIvxtftrlxA", "8Btq9PuwSxc", "ezbkl0oafVg", "D4lmusKvbHc", "fLDR-YYK7jQ", "mPYfd6PCmYY", "IH6_CA_ocqY", "E9pJa7GIR1Y", "kbwG-40uxWg", "VADMqDK9W9k", "Bw1WBruxjDE", "JSWgOhRjJmo", "XPuMu_ENzlg"].map(v),
+    videos: ["MJ5S5GIESdY", "8Lbj2Ij4yTs", "LIvxtftrlxA", "8Btq9PuwSxc", "ezbkl0oafVg", "D4lmusKvbHc", "fLDR-YYK7jQ", "mPYfd6PCmYY", "IH6_CA_ocqY", "E9pJa7GIR1Y", "kbwG-40uxWg", "VADMqDK9W9k", "Bw1WBruxjDE", "JSWgOhRjJmo", "XPuMu_ENzlg", "StJQRYRSy90", "7noQL2oXpZw"].map(v),
     reserveVideos: ["nGrW-OR2uDk", "BuBD2s2NmEM", "ez6WQ7IX72U", "g24fYA3pXKI", "wZNInG8kSiA", "D4eJx-0g3Do", "oHY7D7K58BM", "-Hk-LYcavrw", "4qjV0bB2V0Q", "5PSNL1qE6VY", "8r01mk6F_Pk", "AfUgRg4tjSY", "SJp8Csbm5AY"].map(v)
   },
   {
@@ -2229,7 +2439,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-120",
     accent: "#3a6fd8",
     custom: false,
-    videos: ["jBx-kZ16T5A", "WFi8eO8ObrI", "ShYYB1ABwbk", "XywPfKnZL4E", "7wiNlnLBNCI", "QoZ5J0P6bNc", "rZbelf6512c", "4CsINDcIeG4", "57rC45Xen8A", "De2NpaBMhwc", "szjVZ1SQ4iI", "HlyD32kPFCY", "Wli6rmU2MK4", "Wxq6WbD8tw4", "L_HbmkdxmvE", "Igg170gb_ZI", "AnztkujyG6Q", "HDM6QGz07pM", "dQwbg5YfE7I", "l7poldHF6lw", "AYRo5TxjmqE", "YVK06yjAAkI", "nHSDx1ZLpxQ", "QGL9uYoCFOo", "QySRA-vYnPU", "OZ1g0G_F9Mo", "0g2xt7LVPjM", "ildN6lyXDNE", "b9E5xUGj8qc", "PZHx4unEvzU", "b6Gguu9TsO8", "2NRclvjBgCM", "sqavUQto31k", "v8B6WQd0jUs", "_l-qswkZomU", "RZ7MAQ4aBGM", "FGh0NHW7AHo", "g9-cxHdJG6k", "LMlp7dy1g5M"].map(v),
+    videos: ["jBx-kZ16T5A", "WFi8eO8ObrI", "ShYYB1ABwbk", "XywPfKnZL4E", "7wiNlnLBNCI", "QoZ5J0P6bNc", "rZbelf6512c", "4CsINDcIeG4", "57rC45Xen8A", "De2NpaBMhwc", "szjVZ1SQ4iI", "HlyD32kPFCY", "Wli6rmU2MK4", "Wxq6WbD8tw4", "L_HbmkdxmvE", "Igg170gb_ZI", "AnztkujyG6Q", "HDM6QGz07pM", "dQwbg5YfE7I", "l7poldHF6lw", "AYRo5TxjmqE", "YVK06yjAAkI", "nHSDx1ZLpxQ", "QGL9uYoCFOo", "QySRA-vYnPU", "OZ1g0G_F9Mo", "0g2xt7LVPjM", "ildN6lyXDNE", "b9E5xUGj8qc", "PZHx4unEvzU", "b6Gguu9TsO8", "2NRclvjBgCM", "sqavUQto31k", "v8B6WQd0jUs", "_l-qswkZomU", "RZ7MAQ4aBGM", "FGh0NHW7AHo", "g9-cxHdJG6k", "LMlp7dy1g5M", "RsgjuLfvk1s", "DL5YUGtQLUo"].map(v),
     reserveVideos: [].map(v)
   },
   {
@@ -2265,6 +2475,7 @@ const SEARCH_SYNONYMS = [
   [/\bxaves\b/g, 'chaves'],
   [/\bxacrinha\b/g, 'chacrinha'],
   [/\btrapalhoes\b/g, 'trapalhoes'],
+  [/\btamy\b/g, 'thammy'],
   [/\bia\b/g, 'inteligencia artificial']
 ];
 

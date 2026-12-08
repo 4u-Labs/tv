@@ -254,3 +254,14 @@ Registro estruturado completo disponível em [docs/curadoria-registro.json](cura
 - **Exceção autorizada pelo usuário:** videoclipes musicais clássicos dos anos 80 e 90 no idioma original (`lang: "music-en"`) não precisam de legenda em português e retornam à programação ativa.
 - **Clipes restaurados (`21` IDs):** movidos de `vhs-musica.reserveVideos` para `vhs-musica.videos` (`65` clipes ativos), `CH 03` (`MTV ANOS 80`, `36` itens) e `CH 04` (`MTV 90s & ROCK BR`, `27` itens), com correção de década (`"80"` → `"90"`) para os `6` clipes de 1991–1995 (`hTWKbfoikeg`, `6hzrDeceEKc`, `xwtdhWltSIg`, `CxKWTzr-k6s`, `GLvohMXgcBo`, `n6P0SitRwy8`).
 - **Totais atualizados (`v2.1.1`):** **`255` IDs únicos ativos** (`PT`, `pt-sub`, `silent` e `music-en`) e **`37` IDs únicos opcionais em `reserveVideos`** (apenas conteúdos falados em inglês fora da música).
+
+---
+
+## 6. Adendo `v2.2.0` — VJs da MTV Brasil, Memória Afetiva e Coberturas Históricas (`30` novos IDs PT-BR)
+
+- **VJs da MTV Brasil (`11` IDs + Mamonas no Faustão → `vhs-musica` / `CH 04`):** João Gordo (`3voTni5vJm4`), Marina Person (`wEYCpfJBE6E`), Luiz Thunderbird (`kgbUt-rkByw`, `gh1InVSR_oA`), Zeca Camargo (`MqDQGzgO1YI`, `rJXRERTeSco`), Cazé Peçanha (`uP061WtlPsk`), Gastão Moreira (`0BOleHflcT4`), Sabrina Parlatore (`iurCtqJfinw`), Marcos Mion (`LMrVMKlmDco`), Astrid Fontenelle (`df3ytUaQJy0`) e Mamonas Assassinas no Faustão (`6aXnl_Lpn3U`).
+- **Humor & Memória Afetiva (`3` IDs → `vhs-humor` / `CH 05`):** Hermes e Renato — *Piróquio* (`BOpI1oavSKY`), Hebe/Nair Bello/Lolita Rodrigues no Jô (`O6BliZJIb5Q`) e Ruth Lemos — *"Sanduíche-iche"* (`m7CGm2qPtBo`).
+- **Auditório, Thammy & Gretchen (Antes/Depois) e Clássicos da TV BR (`11` IDs → `vhs-auditorio-tv` / `CH 05`):** Gretchen e Thammy no Programa H (`WISxeY0vYI8`, antes da transição), Thammy Miranda no Programa do Porchat (`pkknnbkhWj0`, após transição de gênero), Van Damme & Gretchen no Domingo Legal (`fDlLB98tah4`), Mamonas no Programa Livre (`8UhZE2-SCrI`), Olimpíadas do Faustão (`n-TR1vI-Ud0`), TV CRUJ (`nCpfNwChiWU`), Telecurso 2000 (`8S9NMUF7eCY`), Show do Milhão (`go7T_YKomWs`), Sítio do Picapau Amarelo 1977 (`EJVNU8GXOmA`), Bozo 1981 (`gwanzvIPGpM`) e Concurso Morena do Tchan 1997 (`cv1l6sZvA4M`).
+- **Novelas (`2` IDs → `vhs-novelas-cinema` / `CH 09`):** *Vamp* 1991 (`StJQRYRSy90`) e *A Viagem* 1994 (`7noQL2oXpZw`).
+- **Política Brasil & Mundo (`2` IDs → `vhs-historia-mundo` / `CH 07` e `CH 08`):** Plantão Globo do ataque a Jair Bolsonaro em Juiz de Fora em 06/09/2018 (`RsgjuLfvk1s`) e Análise do Fantástico sobre o atentado contra Donald Trump na Pensilvânia em 13/07/2024 (`DL5YUGtQLUo`).
+- **Totais atualizados (`v2.2.0`):** **`285` IDs únicos ativos**, **`37` IDs na reserva opcional** e **`322` IDs únicos totais no `VIDEO_META`**.

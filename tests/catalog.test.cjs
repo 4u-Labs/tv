@@ -57,11 +57,11 @@ test('catalog enforces maximum 10 official thematic tapes and preserves 9 indepe
 
   const musicTape = DEFAULT_VHS_TAPES.find((t) => t.id === 'vhs-musica');
   assert.equal((musicTape.reserveVideos || []).length, 0);
-  assert.equal(musicTape.videos.length, 65);
+  assert.equal(musicTape.videos.length, 77);
 
   const activeIds = new Set(DEFAULT_VHS_TAPES.flatMap((t) => t.videos.map((v) => v.id)));
   const reserveIds = new Set(DEFAULT_VHS_TAPES.flatMap((t) => (t.reserveVideos || []).map((v) => v.id)));
-  assert.equal(activeIds.size, 255);
+  assert.equal(activeIds.size, 285);
   assert.equal(reserveIds.size, 37);
 
   for (const ch of TV_CHANNELS) {
@@ -115,7 +115,7 @@ test('catalog maintains 100% consistent titles and metadata across channels and 
     }
   }
 
-  assert.ok(seen.size >= 290, `Expected >= 290 total VIDEO_META IDs (active + reserve), got ${seen.size}`);
+  assert.ok(seen.size >= 322, `Expected >= 322 total VIDEO_META IDs (active + reserve), got ${seen.size}`);
 });
 
 test('searchCatalogItems supports accent-insensitive search, common typos and decade/kind/reserve filters', async () => {
@@ -134,6 +134,14 @@ test('searchCatalogItems supports accent-insensitive search, common typos and de
 
   const novelaHits = searchCatalogItems(DEFAULT_VHS_TAPES, 'roque santeiro', { kind: 'novela' });
   assert.ok(novelaHits.some((h) => h.item.id === 'MJ5S5GIESdY'));
+
+  const tamyHits = searchCatalogItems(DEFAULT_VHS_TAPES, 'tamy gretchen', { includeReserve: false });
+  assert.ok(tamyHits.some((h) => h.item.id === 'WISxeY0vYI8'));
+  assert.ok(tamyHits.some((h) => h.item.id === 'pkknnbkhWj0'));
+
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'joao gordo').some((h) => h.item.id === '3voTni5vJm4'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'bolsonaro').some((h) => h.item.id === 'RsgjuLfvk1s'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'trump').some((h) => h.item.id === 'DL5YUGtQLUo'));
 });
 
 test('CH 06 MIX RETRÔ excludes Fita 9 crime reports and never places 3 long interviews consecutively', async () => {
