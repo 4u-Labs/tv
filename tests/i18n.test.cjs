@@ -86,7 +86,7 @@ test('landing.html and css/landing.css exist with 4u-Labs links, PT/EN switcher 
   assert.match(landing, /id="landing-lang-pt"/);
   assert.match(landing, /id="landing-lang-en"/);
   assert.match(landing, /href="index\.html"/);
-  assert.match(landing, /\.\/js\/catalog\.js\?v=2\.5\.0/);
+  assert.match(landing, /\.\/js\/catalog\.js\?v=2\.5\.1/);
   assert.ok(landing.includes('https://www.paypal.com/ncp/payment/L7YRCS984T33N'));
   assert.ok(landing.includes('https://4u.ia.br/loja/index.php'));
 });

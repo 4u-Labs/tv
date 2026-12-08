@@ -3,9 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>TV Retrô — Blaupunkt &amp; Panasonic NV-G9 | 4u-Labs</title>
-  <meta name="description" content="TV CRT Blaupunkt com videocassete Panasonic NV-G9 interativos reproduzindo 493 vídeos históricos em 10 fitas temáticas e 9 canais via YouTube." />
-  <meta property="og:title" content="TV Retrô — 4u-Labs" />
+  <title>TV Retrô Online — TV Antiga Anos 80 e 90 com Videocassete VHS | 4u-Labs</title>
+  <meta name="description" content="TV CRT Blaupunkt com videocassete Panasonic NV-G9 interativos reproduzindo 493 vídeos históricos em 10 fitas temáticas e 9 canais via YouTube. Gratuito, bilíngue e sem login." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#120e0b" />
+  <link rel="canonical" href="https://4u.ia.br/app/tv/" />
+  <meta property="og:site_name" content="TV Retrô — 4u-Labs" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" content="TV Retrô Online — TV Antiga Anos 80 e 90 com Videocassete VHS | 4u-Labs" />
   <meta property="og:description" content="Reviva os anos 80 e 90 com TV CRT Blaupunkt, videocassete VHS interativo, 493 vídeos verificados em 10 fitas temáticas e fitas personalizáveis." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://4u.ia.br/app/tv/" />
@@ -15,19 +21,40 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="TV Retrô — 4u-Labs" />
+  <meta name="twitter:title" content="TV Retrô Online — 4u-Labs" />
   <meta name="twitter:description" content="Reviva os anos 80 e 90 com TV CRT Blaupunkt, videocassete VHS interativo, 493 vídeos verificados em 10 fitas temáticas e fitas personalizáveis." />
   <meta name="twitter:image" content="https://4u.ia.br/app/tv/og-card-v2.jpg" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2.4.1" />
-  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=2.4.1" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2.4.1" />
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2.4.1" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2.5.1" />
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=2.5.1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2.5.1" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2.5.1" />
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preload" as="image" href="assets/tv-vcr.webp?v=2.5.1" type="image/webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=2.5.0" />
+  <link rel="stylesheet" href="css/styles.css?v=2.5.1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TV Retrô",
+    "alternateName": "TV Retrô — Blaupunkt & Panasonic NV-G9",
+    "url": "https://4u.ia.br/app/tv/",
+    "image": "https://4u.ia.br/app/tv/og-card-v2.jpg",
+    "description": "Simulador interativo de TV CRT Blaupunkt e videocassete Panasonic NV-G9 com 493 vídeos históricos em 10 fitas temáticas VHS, 9 canais e busca inteligente local.",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "inLanguage": ["pt-BR", "en"],
+    "publisher": {
+      "@type": "Organization",
+      "name": "4u-Labs",
+      "url": "https://4u.ia.br/"
+    }
+  }
+  </script>
 </head>
 <body>
   <div class="room-backdrop" aria-hidden="true">
@@ -79,6 +106,7 @@
   </div>
 
   <main class="stage" id="app-stage">
+    <h1 class="sr-only">TV Retrô Online — TV CRT Blaupunkt e Videocassete Panasonic NV-G9 com 493 vídeos históricos dos anos 80 e 90</h1>
 
     <!-- Console Unit: TV + VCR + Cabinet paired with Compact Retro Remote -->
     <div class="console-unit" id="console-unit">
@@ -130,14 +158,21 @@
         <div class="crt-shield" id="crt-shield" aria-hidden="true"></div>
       </div>
 
-      <!-- z-index 10: Processed TV + VCR + Cabinet Frame PNG -->
-      <img
-        id="tv-frame-img"
-        src="assets/tv-vcr.png?v=2.4.1"
-        class="tv-frame-img"
-        alt="TV antiga Blaupunkt com videocassete Panasonic NV-G9 e móvel retrô"
-        draggable="false"
-      />
+      <!-- z-index 10: Processed TV + VCR + Cabinet Frame WebP/PNG -->
+      <picture class="tv-frame-picture">
+        <source srcset="assets/tv-vcr.webp?v=2.5.1" type="image/webp" />
+        <img
+          id="tv-frame-img"
+          src="assets/tv-vcr.png?v=2.5.1"
+          width="819"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          class="tv-frame-img"
+          alt="TV antiga Blaupunkt com videocassete Panasonic NV-G9 e móvel retrô"
+          draggable="false"
+        />
+      </picture>
 
       <!-- z-index 15: Dynamic Hardware Displays -->
       <div class="vcr-display" id="vcr-display" aria-hidden="true">
@@ -519,7 +554,7 @@
             ☕ Apoiar projeto via PayPal
           </a>
         </div>
-        <p class="hub-copyright" id="hub-copyright">© <span id="hub-year">2026</span> 4u-Labs · 4U.IA.BR</p>
+        <p class="hub-copyright" id="hub-copyright">© <span id="hub-year">2026</span> 4u-Labs · 4U.IA.BR · <a href="landing.html" style="color:#d9b583;">Sobre</a> · <a href="acervo.html" style="color:#d9b583;">Acervo VHS</a></p>
       </div>
     </div>
   </div>
@@ -566,6 +601,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=2.5.0"></script>
+  <script type="module" src="js/app.js?v=2.5.1"></script>
 </body>
 </html>

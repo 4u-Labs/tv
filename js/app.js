@@ -1,11 +1,11 @@
-import { TV_CHANNELS, DEFAULT_VHS_TAPES, resolveTapeId, parseYouTubeId } from './catalog.js?v=2.5.0';
-import { searchCatalog, resolveVideoPlaybackTarget } from './search-engine.js?v=2.5.0';
-import { SEARCH_INDEX_HASH } from './search-data.js?v=2.5.0';
-import { createSemanticClient } from './semantic-client.js?v=2.5.0';
-import { soundFX } from './audio.js?v=2.5.0';
-import { I18N, tr } from './i18n.js?v=2.5.0';
-import { createModalManager } from './modal-a11y.js?v=2.5.0';
-import { createPwaInstallController } from './pwa.js?v=2.5.0';
+import { TV_CHANNELS, DEFAULT_VHS_TAPES, resolveTapeId, parseYouTubeId } from './catalog.js?v=2.5.1';
+import { searchCatalog, resolveVideoPlaybackTarget } from './search-engine.js?v=2.5.1';
+import { SEARCH_INDEX_HASH } from './search-data.js?v=2.5.1';
+import { createSemanticClient } from './semantic-client.js?v=2.5.1';
+import { soundFX } from './audio.js?v=2.5.1';
+import { I18N, tr } from './i18n.js?v=2.5.1';
+import { createModalManager } from './modal-a11y.js?v=2.5.1';
+import { createPwaInstallController } from './pwa.js?v=2.5.1';
 
 const STORAGE_TAPES_KEY = 'retrotv_custom_tapes_v1';
 const STORAGE_PREFS_KEY = 'retrotv_prefs_v1';
@@ -1898,7 +1898,7 @@ modalManager = createModalManager({
 });
 
 semanticClient = createSemanticClient({
-  workerUrl: './js/semantic-worker.js?v=2.5.0',
+  workerUrl: './js/semantic-worker.js?v=2.5.1',
   expectedCatalogHash: SEARCH_INDEX_HASH,
   onStateChange: (aiState) => {
     updateSearchAiStatusUi();
@@ -1924,6 +1924,48 @@ pwaController = createPwaInstallController({
   }
 });
 
+function applyDeepLinkFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const tapeParam = params.get('tape');
+  const videoParam = params.get('v');
+  const chParam = params.get('ch');
+  const qParam = params.get('q');
+  const includeReserve = params.get('reserve') === '1';
+
+  if (videoParam || tapeParam) {
+    const resolvedTape = tapeParam ? resolveTapeId(tapeParam) : null;
+    if (videoParam) {
+      const target = resolveVideoPlaybackTarget(getAllTapes(), {
+        tapeId: resolvedTape,
+        videoId: videoParam,
+        isReserve: includeReserve
+      });
+      if (target) {
+        insertTape(target.tape.id, target.index, target.isReserve);
+        return;
+      }
+    }
+    if (resolvedTape) {
+      insertTape(resolvedTape, 0, includeReserve);
+      return;
+    }
+  } else if (chParam) {
+    const num = Number(chParam);
+    if (Number.isInteger(num) && num >= 1 && num <= TV_CHANNELS.length) {
+      tuneChannelNumber(num);
+      return;
+    }
+  }
+
+  if (qParam && qParam.trim()) {
+    el.topSearchInput.value = qParam.trim();
+    el.mobileSearchInput.value = qParam.trim();
+    if (window.innerWidth > 768) {
+      renderDesktopSearch();
+    }
+  }
+}
+
 loadSavedData();
 bindEvents();
 applyLanguage();
@@ -1931,6 +1973,7 @@ semanticClient.checkCachedAndAutoInit();
 syncInstallUi(pwaController.getState());
 updateDisplays();
 initYouTubeAPI();
+applyDeepLinkFromUrl();
 
 const hubYearEl = document.getElementById('hub-year');
 if (hubYearEl) hubYearEl.textContent = String(new Date().getFullYear());

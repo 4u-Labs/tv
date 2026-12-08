@@ -763,3 +763,132 @@ a {
     text-align: center;
   }
 }
+
+/* Static Catalog & FAQ Pages */
+.catalog-hero {
+  padding-top: 44px;
+  padding-bottom: 40px;
+}
+
+.catalog-breadcrumb {
+  font-size: 0.84rem;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+
+.catalog-breadcrumb a {
+  color: var(--amber-soft);
+  text-decoration: none;
+}
+
+.catalog-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.catalog-video-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.catalog-video-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid rgba(255, 214, 160, 0.14);
+}
+
+.catalog-video-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.catalog-video-info h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  color: #fff6e9;
+  line-height: 1.35;
+}
+
+.catalog-video-summary {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+.catalog-video-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.catalog-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  background: rgba(255, 214, 160, 0.1);
+  border: 1px solid rgba(255, 214, 160, 0.22);
+  color: var(--amber-soft);
+}
+
+.catalog-watch-link {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.catalog-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.catalog-other-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.faq-card {
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid rgba(255, 214, 160, 0.14);
+}
+
+.faq-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.04rem;
+  color: #fff6e9;
+}
+
+.faq-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+  .catalog-video-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .catalog-watch-link {
+    text-align: center;
+  }
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -3,7 +3,7 @@ import {
   AMBIGUOUS_TERMS,
   QUERY_ALIASES,
   VIDEO_ENRICHMENT
-} from './search-data.js?v=2.5.0';
+} from './search-data.js?v=2.5.1';
 
 const STOPWORDS = new Set([
   'a', 'o', 'as', 'os', 'um', 'uma', 'uns', 'umas',

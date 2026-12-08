@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>TV Retrô — A Memória da TV dos Anos 80 e 90 | 4u-Labs</title>
   <meta name="description" content="Reviva a memória da TV com uma Blaupunkt CRT, videocassete Panasonic NV-G9 e 10 fitas VHS temáticas com 493 vídeos históricos verificados. Gratuito, bilíngue e sem login." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#120e0b" />
+  <link rel="canonical" href="https://4u.ia.br/app/tv/landing.html" />
+  <meta property="og:site_name" content="TV Retrô — 4u-Labs" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:title" content="TV Retrô — A Memória da TV dos Anos 80 e 90 | 4u-Labs" />
   <meta property="og:description" content="TV CRT Blaupunkt e videocassete Panasonic NV-G9 interativos com 10 fitas temáticas, 9 canais e 493 vídeos históricos via YouTube." />
   <meta property="og:type" content="website" />
@@ -14,15 +20,65 @@
   <meta name="twitter:title" content="TV Retrô — 4u-Labs" />
   <meta name="twitter:description" content="10 fitas VHS temáticas, 9 canais e 493 vídeos históricos da TV brasileira e mundial." />
   <meta name="twitter:image" content="https://4u.ia.br/app/tv/og-card-v2.jpg" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2.4.1" />
-  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=2.4.1" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2.4.1" />
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2.4.1" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2.5.1" />
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=2.5.1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2.5.1" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2.5.1" />
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=VT323&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/landing.css?v=2.4.1" />
+  <link rel="stylesheet" href="css/landing.css?v=2.5.1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "TV Retrô", "item": "https://4u.ia.br/app/tv/" },
+          { "@type": "ListItem", "position": 2, "name": "Apresentação", "item": "https://4u.ia.br/app/tv/landing.html" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "TV Retrô",
+        "url": "https://4u.ia.br/app/tv/",
+        "image": "https://4u.ia.br/app/tv/og-card-v2.jpg",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "inLanguage": ["pt-BR", "en"],
+        "publisher": { "@type": "Organization", "name": "4u-Labs", "url": "https://4u.ia.br/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "O TV Retrô é gratuito e precisa de cadastro?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim, é 100% gratuito, sem login e sem envio de consultas ou histórico para terceiros." }
+          },
+          {
+            "@type": "Question",
+            "name": "Como funciona a busca inteligente local?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A busca roda localmente no navegador combinando correspondência textual, tolerância a erros de digitação, entidades e IA semântica opcional em Web Worker." }
+          },
+          {
+            "@type": "Question",
+            "name": "Posso gravar minha própria fita VHS?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim. Na aba Gravar Minha Fita você cola links ou IDs do YouTube e cria fitas pessoais salvas apenas no navegador." }
+          },
+          {
+            "@type": "Question",
+            "name": "O aplicativo funciona offline?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A interface, controles e busca local funcionam offline após o cache PWA, mas assistir aos vídeos do YouTube exige conexão com a internet." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="backdrop-glow" aria-hidden="true"></div>
@@ -40,7 +96,8 @@
         <a href="#memoria" id="nav-memory">Memória da TV</a>
         <a href="#fitas" id="nav-tapes">10 Fitas</a>
         <a href="#canais" id="nav-channels">9 Canais</a>
-        <a href="#recursos" id="nav-features">Recursos</a>
+        <a href="acervo.html">Acervo</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
       <div class="header-actions">
@@ -89,7 +146,10 @@
 
         <div class="hero-visual">
           <div class="hardware-showcase">
-            <img src="assets/tv-vcr.png?v=2.4.1" alt="TV CRT Blaupunkt com videocassete Panasonic NV-G9 e 10 fitas VHS temáticas no móvel de madeira" class="hardware-img" />
+            <picture>
+              <source srcset="assets/tv-vcr.webp?v=2.5.1" type="image/webp" />
+              <img src="assets/tv-vcr.png?v=2.5.1" width="819" height="1024" alt="TV CRT Blaupunkt com videocassete Panasonic NV-G9 e 10 fitas VHS temáticas no móvel de madeira" class="hardware-img" />
+            </picture>
             <span class="hardware-chip chip-top" id="chip-1">📺 Blaupunkt CRT + Panasonic G9</span>
             <span class="hardware-chip chip-mid" id="chip-2">● VFD PLAY / LED 04</span>
             <span class="hardware-chip chip-bot" id="chip-3">📼 10 Fitas clicáveis no móvel</span>
@@ -190,6 +250,34 @@
       </div>
     </section>
 
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Perguntas Frequentes</span>
+          <h2>Dúvidas sobre o TV Retrô</h2>
+        </div>
+        <div class="faq-grid">
+          <article class="faq-card">
+            <h3>O TV Retrô é gratuito e precisa de cadastro?</h3>
+            <p>Sim, é 100% gratuito, sem login e sem envio de consultas ou histórico de busca para terceiros.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Como funciona a busca inteligente local?</h3>
+            <p>A busca roda localmente no navegador combinando correspondência textual, tolerância a erros de digitação, entidades e IA semântica opcional em Web Worker.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Posso gravar minha própria fita VHS?</h3>
+            <p>Sim. Na aba Gravar Minha Fita você cola links ou IDs do YouTube e cria fitas pessoais salvas apenas no navegador.</p>
+          </article>
+          <article class="faq-card">
+            <h3>O aplicativo funciona offline?</h3>
+            <p>A interface, controles e busca local funcionam offline após o cache PWA, mas assistir aos vídeos do YouTube exige conexão com a internet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- FINAL CTA -->
     <section class="section">
       <div class="container">
@@ -248,7 +336,7 @@
   </footer>
 
   <script type="module">
-    import { DEFAULT_VHS_TAPES, TV_CHANNELS } from './js/catalog.js?v=2.5.0';
+    import { DEFAULT_VHS_TAPES, TV_CHANNELS } from './js/catalog.js?v=2.5.1';
 
     const STORAGE_LANG_KEY = 'retrotv_lang_v1';
     const COPY = {
