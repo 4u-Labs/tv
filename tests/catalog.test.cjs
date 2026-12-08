@@ -48,15 +48,31 @@ test('catalog enforces maximum 10 official thematic tapes and preserves 9 indepe
       assert.match(v.id, /^[a-zA-Z0-9_-]{11}$/);
       assert.ok(v.title.trim().length > 0);
     }
-    // Reserve EN videos must NOT leak into main videos list
+    // Active editorial lists must contain ONLY pt, verified pt-sub, or silent (zero music-en / en-reserve)
     for (const v of tape.videos) {
-      assert.notEqual(v.lang, 'en-reserve', `Reserve EN video ${v.id} leaked into main list of ${tape.id}`);
+      assert.ok(['pt', 'pt-sub', 'silent'].includes(v.lang), `Non-PT video ${v.id} (${v.lang}) in active tape ${tape.id}`);
     }
   }
 
   for (const ch of TV_CHANNELS) {
     const ids = ch.videos.map((v) => v.id);
     assert.equal(new Set(ids).size, ids.length, `Duplicate video ID inside channel ${ch.number}`);
+    for (const v of ch.videos) {
+      assert.ok(['pt', 'pt-sub', 'silent'].includes(v.lang), `Non-PT video ${v.id} (${v.lang}) in active channel ${ch.number}`);
+    }
+  }
+});
+
+test('removed editorial duplicates do not reappear in active catalog', async () => {
+  const { TV_CHANNELS, DEFAULT_VHS_TAPES } = await loadCatalog();
+  const removedDups = new Set([
+    'iB_fwzOE4_Q', 'MStynP79uRE', '2KnZac176Hs', 'w9IVexNZG6E',
+    'sd6gF7G5aqo', 'ZG2ekHDa9do', 'tGACrYf63w8', 'mvU9-HrnhEM', 'Z6giPh_qD9k'
+  ]);
+  for (const list of [...TV_CHANNELS, ...DEFAULT_VHS_TAPES]) {
+    for (const v of list.videos) {
+      assert.ok(!removedDups.has(v.id), `Removed editorial duplicate ${v.id} found in ${list.id || list.number}`);
+    }
   }
 });
 
@@ -88,7 +104,7 @@ test('catalog maintains 100% consistent titles and metadata across channels and 
     }
   }
 
-  assert.ok(seen.size >= 276, `Expected >= 276 unique IDs, got ${seen.size}`);
+  assert.ok(seen.size >= 290, `Expected >= 290 total VIDEO_META IDs (active + reserve), got ${seen.size}`);
 });
 
 test('searchCatalogItems supports accent-insensitive search, common typos and decade/kind/reserve filters', async () => {

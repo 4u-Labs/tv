@@ -207,3 +207,42 @@ Todos os 64 novos candidatos listados abaixo foram validados em `YT.Player` real
 | ID | URL | Assunto | Situação | Motivo |
 |---|---|---|---|---|
 | `6ysZtF-d0Cg` | https://youtu.be/6ysZtF-d0Cg | João Mineiro & Marciano no Clube do Bolinha | **Rejeitado (`ERROR`)** | Link indisponível na sondagem (`playabilityStatus: ERROR`). Mantidas as aberturas do Clube do Bolinha (`bHCIrJRzv0o`, `MStynP79uRE`). |
+
+---
+
+## 4. Curadoria Incremental `v2.1.0` — Limpeza de Idioma, Duplicação Editorial e Clássicos PT-BR (2026-12-08)
+
+Registro estruturado completo disponível em [docs/curadoria-registro.json](curadoria-registro.json) (`305` registros).
+
+### 4.1 Política de Áudio e Reaproveitamento Incremental
+- **Reaproveitamento:** todos os IDs em português já validados em `YT.Player` em `v1.2.0`/`v2.0.0` tiveram seu status de incorporação reaproveitado sem re-teste desnecessário.
+- **Áudio (`audioQuality`):** em ambiente de teste automatizado headless com iframe cross-origin do YouTube, **não há medição acústica confiável do áudio interno**; portanto, todos os itens registram honestamente `áudio pendente (não verificado acusticamente em headless)`.
+
+### 4.2 Remoção Estrita de Vídeos em Inglês sem Legenda PT da Programação Ativa
+- **Clipes musicais EN sem legenda PT (`21` IDs movidos para `reserveVideos`):** `PIb6AZdTr-A`, `sOnqjkJTMaA`, `lDK9QqIzhwk`, `1w7OgIMMRc4`, `f4Mc-NYPHaQ`, `k2C5TjS2sh4`, `Rauz5mvzVyo`, `s__rX_WL100`, `6p-lDYPR2P8`, `GaJcBJQi7bY`, `qeMFqkcPYcg`, `VbD_kBJc_gI`, `hTWKbfoikeg`, `6hzrDeceEKc`, `xwtdhWltSIg`, `CxKWTzr-k6s`, `GLvohMXgcBo`, `n6P0SitRwy8`, `CD-E-LDc384`, `6Ejga4kJUts`, `XFkzRNyygfk`.
+- **Clipes musicais EN mantidos com faixa `pt`/`pt-BR` manual verificada no `YT.Player` (`8` IDs):** `djV11Xbc914`, `aGCdLKXNF3w`, `aGSKrC7dGcY`, `dQw4w9WgXcQ`, `yPYZpwSpKmA`, `C2xel6q0yao`, `wTP2RUD_cL0`, `OMOGaugKpzs`.
+- **Esportes EN sem legenda PT (`3` IDs movidos para `reserveVideos`):** `Yi_5xbd5xdE`, `VlbC8q4VkL4`, `o-urnlaJpOA` (substituídos na grade ativa por `HIBXtZkc3KA` Basquete Feminino Mundial 1994 e `2lRTPtpk67g` César Cielo Pequim 2008 em PT).
+- **Canal `CH 08` (`GIRO PELO MUNDO`) e `bVDu_i5GSoU`:** removidos todos os `14` itens `en-reserve` de `CH 08` + `bVDu_i5GSoU`, substituindo por programação 100% em português (`27` itens PT).
+
+### 4.3 Eliminação de Duplicações Editoriais (`9` IDs removidos)
+| ID removido | Motivo da remoção | Versão mantida |
+|---|---|---|
+| `iB_fwzOE4_Q` | Upload duplicado do clipe *Tempo Perdido* | `qHJ8CIM4jCw` (+ `tI9kSZgMLsc` ao vivo) |
+| `MStynP79uRE` | Segunda abertura do *Clube do Bolinha* | `bHCIrJRzv0o` (Band 1988) |
+| `2KnZac176Hs` | Trailer legendado redundante de *Matrix* | `mPYfd6PCmYY` (trailer dublado PT) |
+| `w9IVexNZG6E` | Segunda retrospectiva dos 30 anos do *Hubble* | `nZYKDTenTIE` (Olhar Digital) |
+| `sd6gF7G5aqo` | Segunda cobertura do encerramento do *Orkut* | `P9hitC7Szfo` (Jornal da Gazeta) |
+| `ZG2ekHDa9do` | Chamada curta da íntegra de *Escola Base* | `vGRIuXESqco` (íntegra TV Brasil, 50 min) |
+| `tGACrYf63w8` | Terceira retrospectiva sobre fertilização in vitro | `8zA7DFpplZY` e `GdvrjQ5zLSU` |
+| `mvU9-HrnhEM` | Documentário redundante sobre História da IA | `SkX6MKU9gAQ` (BBC News Brasil) |
+| `Z6giPh_qD9k` | Segunda reportagem curta sobre Rock in Rio 1985 | `l4KK7ec16XA` (+ retrospectiva `ftPdUVeAp-c`) |
+
+### 4.4 Novos Clássicos Icônicos em PT-BR Acrescentados (`25` IDs — `25/25 PASS` em `YT.Player`)
+- **Fita 2 (`MÚSICA & CLIPES`):** `VBAzZ9FNSHY` (Tim Maia 1986), `KQ16qIe2qns` (Raul Seixas 1981), `Pia8EBfzhF8` (Balão Mágico), `wzXWlWPPHU0` (Elis Regina 1976), `ITg7bmIsi7s` (Kid Abelha), `3IIeLgFXFGc` (Blitz 1982), `kiyvRs7JEAU` (Ultraje a Rigor), `QhoFgl8ov4Y` (Roupa Nova).
+- **Fita 3 (`HUMOR & COMÉDIA`):** `KfsmDmN7Hy8` (Escolinha do Professor Raimundo 1989), `HJsZhcJHh9E` (TV Pirata abertura Globo), `SdIEOvyGfHs` (Sai de Baixo).
+- **Fita 5 (`NOVELAS & CINEMA`):** `VADMqDK9W9k` (Vale Tudo 1988/1989), `Bw1WBruxjDE` (O Rei do Gado 1996), `JSWgOhRjJmo` (Central do Brasil 1998 trailer), `XPuMu_ENzlg` (O Auto da Compadecida 2000 trailer).
+- **Fita 6 (`ESPORTE HISTÓRICO`):** `HIBXtZkc3KA` (Basquete Feminino Mundial 1994 Band), `2lRTPtpk67g` (César Cielo Pequim 2008).
+- **Fita 7 (`CIÊNCIA, MEDICINA & ESPAÇO`):** `BWqIL4-RJ70` (Marcos Pontes Missão Centenário 2006 AEB), `NVkJA5difuk` (Projeto Genoma Xylella 2000).
+- **Fita 8 (`HISTÓRIA, POLÍTICA & MUNDO`):** `LMlp7dy1g5M` (Guerra no Golfo 1991 Plantão Globo).
+- **Fita 9 (`CASOS & REPERCUSSÃO`):** `I1wBnsDe7fY` (Caso Isabella Nardoni JN 18/04/2008), `P7Th38wufo0` (Sequestro do ônibus 174, 2000, Jornal da Record).
+- **Fita 10 (`INTERNET & TECNOLOGIA`):** `AJr0No21Ibk` (Início da Internet no Brasil 1996), `AA_A7KeZn24` (TK-85 anos 80), `mWtCyENIezg` (Microcomputadores anos 80).

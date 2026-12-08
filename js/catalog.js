@@ -1,7 +1,7 @@
 /**
- * Verified embeddable YouTube catalog for TV Retrô (v2.0.0).
+ * Verified embeddable YouTube catalog for TV Retrô (v2.1.0).
  * Organized into 10 thematic VHS tapes + 9 independent TV channels.
- * Every video ID was verified in real embedded YT.Player playback.
+ * Active editorial programming contains only PT, verified PT-subtitled, or silent items.
  */
 
 export const VIDEO_META = {
@@ -377,87 +377,87 @@ export const VIDEO_META = {
     "tags": "comercial propaganda anos 90 jingle"
   },
   "djV11Xbc914": {
-    "title": "a-ha - Take On Me",
+    "title": "a-ha - Take On Me (1985) [Legendado PT]",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "pt-sub",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "aGCdLKXNF3w": {
-    "title": "Tears For Fears - Everybody Wants To Rule The World",
+    "title": "Tears For Fears - Everybody Wants To Rule The World (1985) [Legendado PT]",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "pt-sub",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "PIb6AZdTr-A": {
     "title": "Cyndi Lauper - Girls Just Want To Have Fun",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "sOnqjkJTMaA": {
     "title": "Michael Jackson - Thriller",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "lDK9QqIzhwk": {
     "title": "Bon Jovi - Livin' On A Prayer",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "1w7OgIMMRc4": {
     "title": "Guns N' Roses - Sweet Child O' Mine",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "f4Mc-NYPHaQ": {
     "title": "Queen - I Want To Break Free",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "k2C5TjS2sh4": {
     "title": "Roxette - It Must Have Been Love",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "aGSKrC7dGcY": {
-    "title": "Depeche Mode - Enjoy the Silence",
+    "title": "Depeche Mode - Enjoy the Silence (1990) [Legendado PT]",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "pt-sub",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "dQw4w9WgXcQ": {
-    "title": "Rick Astley - Never Gonna Give You Up",
+    "title": "Rick Astley - Never Gonna Give You Up (1987) [Legendado PT]",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "pt-sub",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "yPYZpwSpKmA": {
-    "title": "Rick Astley - Together Forever",
+    "title": "Rick Astley - Together Forever (1987) [Legendado PT]",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "pt-sub",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "C2xel6q0yao": {
-    "title": "Rick Astley - Cry for Help",
+    "title": "Rick Astley - Cry for Help (1991) [Legendado PT]",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "pt-sub",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "dudY4xABKcQ": {
@@ -485,7 +485,7 @@ export const VIDEO_META = {
     "title": "Queen - Love Of My Life (Rock in Rio 1985)",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "LMp7JRcuxXA": {
@@ -513,49 +513,49 @@ export const VIDEO_META = {
     "title": "Madonna - Like A Virgin (1984)",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "6p-lDYPR2P8": {
     "title": "Madonna - Material Girl (1985)",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "GaJcBJQi7bY": {
     "title": "Prince & The Revolution - Purple Rain (1984)",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "qeMFqkcPYcg": {
     "title": "Eurythmics - Sweet Dreams (Are Made Of This) (1983)",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "wTP2RUD_cL0": {
-    "title": "Dire Straits - Money For Nothing (1985)",
+    "title": "Dire Straits - Money For Nothing (1985) [Legendado PT]",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "pt-sub",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "OMOGaugKpzs": {
-    "title": "The Police - Every Breath You Take (1983)",
+    "title": "The Police - Every Breath You Take (1983) [Legendado PT]",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "pt-sub",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "VbD_kBJc_gI": {
     "title": "David Bowie - Let's Dance (1983)",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 80 rock"
   },
   "MDkU8dYHCwk": {
@@ -583,35 +583,35 @@ export const VIDEO_META = {
     "title": "Nirvana - Smells Like Teen Spirit",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "6hzrDeceEKc": {
     "title": "Oasis - Wonderwall",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "xwtdhWltSIg": {
     "title": "R.E.M. - Losing My Religion",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "CxKWTzr-k6s": {
     "title": "Pearl Jam - Even Flow",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "GLvohMXgcBo": {
     "title": "Red Hot Chili Peppers - Under The Bridge",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "DjPtwYunRq4": {
@@ -653,14 +653,7 @@ export const VIDEO_META = {
     "title": "Nirvana - Heart-Shaped Box",
     "kind": "clipe",
     "decade": "80",
-    "lang": "music-en",
-    "tags": "mtv musica clipe anos 90 rock br"
-  },
-  "iB_fwzOE4_Q": {
-    "title": "Legião Urbana - Tempo Perdido (Clipe 1986 HQ)",
-    "kind": "clipe",
-    "decade": "80",
-    "lang": "pt",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "tI9kSZgMLsc": {
@@ -691,13 +684,6 @@ export const VIDEO_META = {
     "lang": "pt",
     "tags": "mtv musica clipe anos 90 rock br"
   },
-  "Z6giPh_qD9k": {
-    "title": "Sala de Som - Reportagem Rock in Rio (1985)",
-    "kind": "clipe",
-    "decade": "80",
-    "lang": "pt",
-    "tags": "mtv musica clipe anos 90 rock br"
-  },
   "ftPdUVeAp-c": {
     "title": "O primeiro Rock in Rio (1985) - Histórias do Acervo O Globo (retrospectiva)",
     "kind": "retrospectiva",
@@ -709,21 +695,21 @@ export const VIDEO_META = {
     "title": "Metallica - Enter Sandman (1991)",
     "kind": "clipe",
     "decade": "90",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "6Ejga4kJUts": {
     "title": "The Cranberries - Zombie (1994)",
     "kind": "clipe",
     "decade": "90",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "XFkzRNyygfk": {
     "title": "Radiohead - Creep (1992/1993)",
     "kind": "clipe",
     "decade": "90",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mtv musica clipe anos 90 rock br"
   },
   "vF1Ad3hrdzY": {
@@ -910,13 +896,6 @@ export const VIDEO_META = {
   },
   "GdvrjQ5zLSU": {
     "title": "Anna Paula Caldeira (1984): 1º bebê de proveta do Brasil — São José dos Pinhais (retrospectiva)",
-    "kind": "retrospectiva",
-    "decade": "80",
-    "lang": "pt",
-    "tags": "tv brasil abertura vinheta arquivo"
-  },
-  "tGACrYf63w8": {
-    "title": "Técnica do bebê de proveta completa 40 anos — Band Jornalismo (retrospectiva)",
     "kind": "retrospectiva",
     "decade": "80",
     "lang": "pt",
@@ -1269,7 +1248,7 @@ export const VIDEO_META = {
     "title": "Ovelha Dolly (24/02/1997): 1º mamífero clonado de célula somática adulta (arquivo)",
     "kind": "ciencia",
     "decade": "90",
-    "lang": "pt",
+    "lang": "en-reserve",
     "tags": "mundo historia ciencia espaco esporte"
   },
   "-Qry1gYYDCA": {
@@ -1311,21 +1290,21 @@ export const VIDEO_META = {
     "title": "Nadia Comaneci — Primeiro \"10 Perfeito\" em Montreal (1976 — Olympic Games)",
     "kind": "esporte",
     "decade": "60-70",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mundo historia ciencia espaco esporte"
   },
   "VlbC8q4VkL4": {
     "title": "Michael Jordan — Último jogo pelos Bulls, Finais da NBA (1998 — NBA)",
     "kind": "esporte",
     "decade": "90",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mundo historia ciencia espaco esporte"
   },
   "o-urnlaJpOA": {
     "title": "Usain Bolt — Recorde Mundial dos 100m (9s69) em Pequim (2008 — Olympic Games)",
     "kind": "esporte",
     "decade": "2000+",
-    "lang": "music-en",
+    "lang": "en-reserve",
     "tags": "mundo historia ciencia espaco esporte"
   },
   "freX6WB8Cag": {
@@ -1608,13 +1587,6 @@ export const VIDEO_META = {
     "lang": "pt",
     "tags": "clube do bolinha band abertura auditorio"
   },
-  "MStynP79uRE": {
-    "title": "Clube do Bolinha — Abertura clássica (Band, reupload)",
-    "kind": "tv",
-    "decade": "80",
-    "lang": "pt",
-    "tags": "clube do bolinha band abertura auditorio"
-  },
   "TrO6VNxLbZI": {
     "title": "Domingão do Faustão — Chamada de estreia (04/1989, reupload)",
     "kind": "tv",
@@ -1720,13 +1692,6 @@ export const VIDEO_META = {
     "lang": "pt",
     "tags": "matrix 1999 trailer dublado cinema"
   },
-  "2KnZac176Hs": {
-    "title": "Matrix (1999) — Trailer legendado em português",
-    "kind": "trailer",
-    "decade": "90",
-    "lang": "pt-sub",
-    "tags": "matrix 1999 trailer legendado cinema"
-  },
   "IH6_CA_ocqY": {
     "title": "Titanic (1997) — Trailer oficial legendado (20th Century Studios Brasil)",
     "kind": "trailer",
@@ -1768,13 +1733,6 @@ export const VIDEO_META = {
     "decade": "90",
     "lang": "pt",
     "tags": "hubble 30 anos astronomia espaco olhar digital"
-  },
-  "w9IVexNZG6E": {
-    "title": "Telescópio Hubble: novas fotos nos 30 anos — Reportagem (PT)",
-    "kind": "retrospectiva",
-    "decade": "90",
-    "lang": "pt",
-    "tags": "hubble astronomia espaco nasa"
   },
   "iY8ulbAO6pE": {
     "title": "Mars Pathfinder e Sojourner (1997) — SpaceToday em português",
@@ -1832,26 +1790,12 @@ export const VIDEO_META = {
     "lang": "pt",
     "tags": "escola base tv brasil caminhos da reportagem jornalismo"
   },
-  "ZG2ekHDa9do": {
-    "title": "Escola Base — Chamada do especial Caminhos da Reportagem (TV Brasil oficial)",
-    "kind": "tv",
-    "decade": "90",
-    "lang": "pt",
-    "tags": "escola base tv brasil chamada"
-  },
   "SkX6MKU9gAQ": {
     "title": "Evolução da Inteligência Artificial: de Alan Turing à IA atual (BBC News Brasil)",
     "kind": "retrospectiva",
     "decade": "2000+",
     "lang": "pt",
     "tags": "inteligencia artificial ia alan turing dartmouth bbc brasil tecnologia"
-  },
-  "mvU9-HrnhEM": {
-    "title": "História da Inteligência Artificial — Documentário em português",
-    "kind": "retrospectiva",
-    "decade": "2000+",
-    "lang": "pt",
-    "tags": "inteligencia artificial ia historia documentario tecnologia"
   },
   "0_yLS5mB5-k": {
     "title": "Fantástico (1995) — O primeiro e-mail do programa no Brasil (MCC, arquivo)",
@@ -1866,13 +1810,6 @@ export const VIDEO_META = {
     "decade": "2000+",
     "lang": "pt",
     "tags": "orkut redes sociais encerramento jornal da gazeta 2014 internet"
-  },
-  "sd6gF7G5aqo": {
-    "title": "Orkut é encerrado após dez anos (TV Brasil, 30/09/2014)",
-    "kind": "reportagem",
-    "decade": "2000+",
-    "lang": "pt",
-    "tags": "orkut redes sociais tv brasil 2014 internet"
   },
   "ZfDw5l4gvDs": {
     "title": "Redes sociais: série especial sobre 20 anos de evolução (TV Cultura, 2024)",
@@ -1936,6 +1873,181 @@ export const VIDEO_META = {
     "decade": "2000+",
     "lang": "en-reserve",
     "tags": "youtube historia primeiros videos me at the zoo"
+  },
+  "VBAzZ9FNSHY": {
+    "title": "Tim Maia — Mixto Quente, TV Globo (1986, reupload)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tim maia mixto quente globo 1986 mpb soul musica"
+  },
+  "KQ16qIe2qns": {
+    "title": "Raul Seixas — Metamorfose Ambulante / Maluco Beleza (Acústico, 1981)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "raul seixas metamorfose maluco beleza rock br 1981 musica"
+  },
+  "Pia8EBfzhF8": {
+    "title": "A Turma do Balão Mágico — Superfantástico (Clipe Oficial, Anos 80)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "balao magico superfantastico infantil anos 80 musica"
+  },
+  "wzXWlWPPHU0": {
+    "title": "Elis Regina — Como Nossos Pais (1976, reupload)",
+    "kind": "clipe",
+    "decade": "60-70",
+    "lang": "pt",
+    "tags": "elis regina como nossos pais mpb 1976 musica"
+  },
+  "ITg7bmIsi7s": {
+    "title": "Kid Abelha — Como Eu Quero (Anos 80, reupload)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "kid abelha como eu quero rock br anos 80 musica"
+  },
+  "3IIeLgFXFGc": {
+    "title": "Blitz — Você Não Soube Me Amar (1982, reupload)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "blitz voce nao soube me amar rock br 1982 musica"
+  },
+  "kiyvRs7JEAU": {
+    "title": "Ultraje a Rigor — Inútil (Acústico MTV, Deck)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "ultraje a rigor inutil rock br mtv musica"
+  },
+  "QhoFgl8ov4Y": {
+    "title": "Roupa Nova — Whisky a Go Go (Anos 80, reupload)",
+    "kind": "clipe",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "roupa nova whisky a go go anos 80 musica"
+  },
+  "KfsmDmN7Hy8": {
+    "title": "Chico Anysio Show — A Escolinha do Professor Raimundo (1989, TV Globo, reupload)",
+    "kind": "humor",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "escolinha professor raimundo chico anysio humor globo 1989"
+  },
+  "HJsZhcJHh9E": {
+    "title": "TV Pirata — Abertura clássica (TV Globo oficial)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tv pirata abertura globo humor anos 80"
+  },
+  "SdIEOvyGfHs": {
+    "title": "Sai de Baixo — Melhores momentos e erros de gravação (reupload)",
+    "kind": "humor",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "sai de baixo caco antibes magda globo humor anos 90"
+  },
+  "VADMqDK9W9k": {
+    "title": "Vale Tudo (1988/1989) — Abertura original da novela (TV Globo oficial)",
+    "kind": "novela",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "vale tudo novela odete roitman abertura globo 1988"
+  },
+  "Bw1WBruxjDE": {
+    "title": "O Rei do Gado (1996) — Abertura original da novela (TV Globo oficial)",
+    "kind": "novela",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "o rei do gado novela abertura globo 1996"
+  },
+  "JSWgOhRjJmo": {
+    "title": "Central do Brasil (1998) — Trailer brasileiro (reupload)",
+    "kind": "trailer",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "central do brasil fernanda montenegro walter salles cinema nacional trailer"
+  },
+  "XPuMu_ENzlg": {
+    "title": "O Auto da Compadecida (2000) — Trailer brasileiro (reupload)",
+    "kind": "trailer",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "auto da compadecida chicó joao grilo ariano suassuna cinema nacional trailer"
+  },
+  "2lRTPtpk67g": {
+    "title": "César Cielo — Ouro olímpico nos 50m livre em Pequim (2008, narração PT, reupload)",
+    "kind": "esporte",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "cesar cielo natacao ouro pequim 2008 olimpiadas esporte"
+  },
+  "HIBXtZkc3KA": {
+    "title": "Basquete Feminino: Brasil x China — Final Mundial 1994 (Band, Luciano do Valle)",
+    "kind": "esporte",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "basquete feminino hortencia paula mundial 1994 band luciano do valle esporte"
+  },
+  "BWqIL4-RJ70": {
+    "title": "Missão Centenário — Marcos Pontes, 1º astronauta brasileiro no espaço (2006, AEB)",
+    "kind": "ciencia",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "marcos pontes astronauta missao centenario aeb espaco 2006"
+  },
+  "NVkJA5difuk": {
+    "title": "Projeto Genoma Xylella fastidiosa (2000) — Ciência brasileira (Governo do Brasil)",
+    "kind": "ciencia",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "genoma xylella fapesp ciencia brasil 2000"
+  },
+  "LMlp7dy1g5M": {
+    "title": "Guerra no Golfo (1991) — Plantão Especial Jornal da Globo (reupload)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "guerra do golfo 1991 plantao globo jornalismo mundo"
+  },
+  "I1wBnsDe7fY": {
+    "title": "Caso Isabella Nardoni — Reportagem do Jornal Nacional (18/04/2008, reupload)",
+    "kind": "reportagem",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "isabella nardoni jornal nacional 2008 caso policia"
+  },
+  "P7Th38wufo0": {
+    "title": "Sequestro do ônibus 174 no Rio de Janeiro (2000) — Jornal da Record (retrospectiva)",
+    "kind": "retrospectiva",
+    "decade": "2000+",
+    "lang": "pt",
+    "tags": "onibus 174 rio de janeiro 2000 jornal da record caso"
+  },
+  "AJr0No21Ibk": {
+    "title": "O início da Internet no Brasil — Internet World (1996, arquivo)",
+    "kind": "retrospectiva",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "internet no brasil 1996 internet world tecnologia"
+  },
+  "AA_A7KeZn24": {
+    "title": "TK-85 — Computador doméstico brasileiro dos anos 80 (Museu de Computação)",
+    "kind": "ciencia",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "tk 85 microcomputador prologica anos 80 informatica"
+  },
+  "mWtCyENIezg": {
+    "title": "Microcomputadores no Brasil nos anos 80 (reportagem de época, reupload)",
+    "kind": "tv",
+    "decade": "80",
+    "lang": "pt",
+    "tags": "micros anos 80 informatica brasil computador domestico"
   }
 };
 
@@ -1975,25 +2087,25 @@ export const TV_CHANNELS = [
     number: "03",
     name: "MTV ANOS 80",
     short: "MTV 80s",
-    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU"].map(v)
+    videos: ["djV11Xbc914", "aGCdLKXNF3w", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "wTP2RUD_cL0", "OMOGaugKpzs", "MDkU8dYHCwk", "47ZKNyqn2RU", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "ITg7bmIsi7s", "3IIeLgFXFGc", "QhoFgl8ov4Y", "tdtmU6WAWvM", "aZfhZ1wVTV0"].map(v)
   },
   {
     number: "04",
     name: "MTV 90s & ROCK BR",
     short: "MTV 90s",
-    videos: ["qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "iB_fwzOE4_Q", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "Z6giPh_qD9k", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc"].map(v)
+    videos: ["qHJ8CIM4jCw", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "kiyvRs7JEAU", "vKMblxgqdaU", "DyO7vCWmTWI", "Rora-tWsEsE"].map(v)
   },
   {
     number: "05",
     name: "ARQUIVO TV BRASIL",
     short: "TV BR",
-    videos: ["Z0jO4QIRYyo", "PzmqkQx-0w8", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "obYU3ZMpNhg", "gpPUsXyqh3s", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "pKDzO72xRKU", "bbXPDvR9kNw", "YvE09tDb_Ls", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "MhUYojQfCYA", "jmnFa9lAXHg", "jafojDhGEfM", "8zA7DFpplZY", "GdvrjQ5zLSU", "tGACrYf63w8", "kEuFIQhJvVA", "bFKZEgM1j90", "fUWyQb7y5DU", "m1Nd6QOPuVE"].map(v)
+    videos: ["Z0jO4QIRYyo", "PzmqkQx-0w8", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "gpPUsXyqh3s", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "pKDzO72xRKU", "bbXPDvR9kNw", "YvE09tDb_Ls", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "MhUYojQfCYA", "jmnFa9lAXHg", "jafojDhGEfM", "8zA7DFpplZY", "GdvrjQ5zLSU", "kEuFIQhJvVA", "bFKZEgM1j90", "fUWyQb7y5DU", "m1Nd6QOPuVE", "KfsmDmN7Hy8", "HJsZhcJHh9E", "tps5LOd009o", "bAt5vWdX0YM"].map(v)
   },
   {
     number: "06",
     name: "MIX RETRÔ",
     short: "MIX 80/90",
-    videos: ["djV11Xbc914", "xU9wy5il7iU", "Z0jO4QIRYyo", "8xKIPZZSX9s", "Rauz5mvzVyo", "YhzpKfMQzbg", "MhUYojQfCYA", "N8ejlvWLxzI", "aGCdLKXNF3w", "iDocol3-GaM", "PzmqkQx-0w8", "qHJ8CIM4jCw", "cUEdhzzyB6Q", "lDK9QqIzhwk", "NnLjj2G0hx4", "Vrf4mdnOi10", "rHLcRS35yvs", "PIb6AZdTr-A", "0YhClMIo0LY", "hTWKbfoikeg", "K3ISt2ziLkI", "dudY4xABKcQ", "tps5LOd009o", "IrLBE55tJvc", "DjPtwYunRq4", "lmX2WY5XNVg", "f4Mc-NYPHaQ", "0_yLS5mB5-k", "fLDR-YYK7jQ", "WyNSh1e7vIc", "T2_KNPT-TNg", "CD-E-LDc384", "mPYfd6PCmYY", "5Uyadzv2UBA", "4_tiv9v964k", "8Btq9PuwSxc"].map(v)
+    videos: ["djV11Xbc914", "xU9wy5il7iU", "Z0jO4QIRYyo", "8xKIPZZSX9s", "dudY4xABKcQ", "YhzpKfMQzbg", "MhUYojQfCYA", "N8ejlvWLxzI", "aGCdLKXNF3w", "iDocol3-GaM", "PzmqkQx-0w8", "qHJ8CIM4jCw", "cUEdhzzyB6Q", "dQw4w9WgXcQ", "NnLjj2G0hx4", "Vrf4mdnOi10", "rHLcRS35yvs", "3IIeLgFXFGc", "0YhClMIo0LY", "ITg7bmIsi7s", "K3ISt2ziLkI", "LMp7JRcuxXA", "tps5LOd009o", "IrLBE55tJvc", "DjPtwYunRq4", "lmX2WY5XNVg", "wTP2RUD_cL0", "0_yLS5mB5-k", "fLDR-YYK7jQ", "WyNSh1e7vIc", "T2_KNPT-TNg", "QhoFgl8ov4Y", "JSWgOhRjJmo", "5Uyadzv2UBA", "4_tiv9v964k", "XPuMu_ENzlg"].map(v)
   },
   {
     number: "07",
@@ -2005,13 +2117,13 @@ export const TV_CHANNELS = [
     number: "08",
     name: "GIRO PELO MUNDO",
     short: "MUNDO",
-    videos: ["PZHx4unEvzU", "b6Gguu9TsO8", "NNFB-spfUBQ", "c7vsbBJFQ5A", "suE0kDUSQS0", "2NRclvjBgCM", "sqavUQto31k", "ni5dZ11a_g4", "v8B6WQd0jUs", "_l-qswkZomU", "RZ7MAQ4aBGM", "FGh0NHW7AHo", "g9-cxHdJG6k", "xW5-CrIAwjs", "EXk6I2F8FIo", "T23-2gVyvws", "bVDu_i5GSoU", "-Qry1gYYDCA", "uzJytEuCQ78", "dMKG6OhQfF8", "g0-yCZ4NqQg", "O690taLv5Yc", "Yi_5xbd5xdE", "VlbC8q4VkL4", "o-urnlaJpOA", "freX6WB8Cag", "lk1UZSObwjs", "nt2kbjjkC1o", "XvVOgS9jWn0", "aty-PMtS7Dc", "hgA4HUfpyF4", "-euNiLdcu_I", "dwvKE9-4jc8", "2X0Hghl3SYk", "Gr_AF_AB1AU"].map(v)
+    videos: ["PZHx4unEvzU", "b6Gguu9TsO8", "NNFB-spfUBQ", "c7vsbBJFQ5A", "suE0kDUSQS0", "2NRclvjBgCM", "sqavUQto31k", "ni5dZ11a_g4", "v8B6WQd0jUs", "_l-qswkZomU", "RZ7MAQ4aBGM", "FGh0NHW7AHo", "g9-cxHdJG6k", "uzJytEuCQ78", "g0-yCZ4NqQg", "O690taLv5Yc", "dwvKE9-4jc8", "4_tiv9v964k", "Z5oIcZGnXps", "nZYKDTenTIE", "iY8ulbAO6pE", "AGNOOz5dzno", "BWqIL4-RJ70", "NVkJA5difuk", "LMlp7dy1g5M", "HIBXtZkc3KA", "2lRTPtpk67g"].map(v)
   },
   {
     number: "09",
     name: "NOVELAS & CINEMA",
     short: "CINEMA",
-    videos: ["MJ5S5GIESdY", "8Lbj2Ij4yTs", "LIvxtftrlxA", "8Btq9PuwSxc", "ezbkl0oafVg", "D4lmusKvbHc", "fLDR-YYK7jQ", "mPYfd6PCmYY", "2KnZac176Hs", "IH6_CA_ocqY", "E9pJa7GIR1Y", "kbwG-40uxWg"].map(v)
+    videos: ["MJ5S5GIESdY", "8Lbj2Ij4yTs", "LIvxtftrlxA", "8Btq9PuwSxc", "ezbkl0oafVg", "D4lmusKvbHc", "fLDR-YYK7jQ", "mPYfd6PCmYY", "IH6_CA_ocqY", "E9pJa7GIR1Y", "kbwG-40uxWg", "VADMqDK9W9k", "Bw1WBruxjDE", "JSWgOhRjJmo", "XPuMu_ENzlg"].map(v)
   },
 ];
 
@@ -2033,26 +2145,26 @@ export const DEFAULT_VHS_TAPES = [
     id: "vhs-musica",
     label: "MÚSICA & CLIPES",
     labelEn: "MUSIC & CLIPS",
-    description: "Acervo MTV, rock brasileiro e internacional, Rock in Rio e musicais na TV.",
-    descriptionEn: "MTV archive, Brazilian & international rock, Rock in Rio and TV performances.",
+    description: "Rock e MPB brasileiros, Rock in Rio 1985, TV musical e clipes legendados em PT.",
+    descriptionEn: "Brazilian rock & MPB, Rock in Rio 1985, TV music shows and PT-subtitled hits.",
     brand: "TDK T-120",
     code: "T-120",
     accent: "#e6b822",
     custom: false,
-    videos: ["djV11Xbc914", "aGCdLKXNF3w", "PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "Rauz5mvzVyo", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "wTP2RUD_cL0", "OMOGaugKpzs", "VbD_kBJc_gI", "MDkU8dYHCwk", "47ZKNyqn2RU", "qHJ8CIM4jCw", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "n6P0SitRwy8", "iB_fwzOE4_Q", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "Z6giPh_qD9k", "ftPdUVeAp-c", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "Rora-tWsEsE", "vKMblxgqdaU", "DyO7vCWmTWI", "tdtmU6WAWvM", "WopxDvNGv8I", "aZfhZ1wVTV0"].map(v),
-    reserveVideos: [].map(v)
+    videos: ["djV11Xbc914", "aGCdLKXNF3w", "aGSKrC7dGcY", "dQw4w9WgXcQ", "yPYZpwSpKmA", "C2xel6q0yao", "dudY4xABKcQ", "2hEYNRn7rRo", "OUs-0m4pTAI", "LMp7JRcuxXA", "2khOoaB5gUo", "8ba97Hi0yUc", "wTP2RUD_cL0", "OMOGaugKpzs", "MDkU8dYHCwk", "47ZKNyqn2RU", "qHJ8CIM4jCw", "DjPtwYunRq4", "FkXWfreN2QA", "cvznde5nc_s", "HzbOhR_b0XM", "nU1XBt54DLM", "tI9kSZgMLsc", "QdAzG8d6hjI", "B2-kmXOeiNw", "l4KK7ec16XA", "ftPdUVeAp-c", "vF1Ad3hrdzY", "2AcgAJZ5MvA", "UVab41Zn7Yc", "Rora-tWsEsE", "vKMblxgqdaU", "DyO7vCWmTWI", "tdtmU6WAWvM", "WopxDvNGv8I", "aZfhZ1wVTV0", "VBAzZ9FNSHY", "KQ16qIe2qns", "Pia8EBfzhF8", "wzXWlWPPHU0", "ITg7bmIsi7s", "3IIeLgFXFGc", "kiyvRs7JEAU", "QhoFgl8ov4Y"].map(v),
+    reserveVideos: ["PIb6AZdTr-A", "sOnqjkJTMaA", "lDK9QqIzhwk", "1w7OgIMMRc4", "f4Mc-NYPHaQ", "k2C5TjS2sh4", "Rauz5mvzVyo", "s__rX_WL100", "6p-lDYPR2P8", "GaJcBJQi7bY", "qeMFqkcPYcg", "VbD_kBJc_gI", "hTWKbfoikeg", "6hzrDeceEKc", "xwtdhWltSIg", "CxKWTzr-k6s", "GLvohMXgcBo", "n6P0SitRwy8", "CD-E-LDc384", "6Ejga4kJUts", "XFkzRNyygfk"].map(v)
   },
   {
     id: "vhs-humor",
     label: "HUMOR & COMÉDIA",
     labelEn: "HUMOR & COMEDY",
-    description: "Os Trapalhões, A Praça É Nossa, Chaves e clássicos da comédia com Jerry Lewis.",
-    descriptionEn: "Os Trapalhões, A Praça É Nossa, Chaves and classic comedy with Jerry Lewis.",
+    description: "Os Trapalhões, Escolinha, TV Pirata, Sai de Baixo, Praça É Nossa, Chaves e Jerry Lewis.",
+    descriptionEn: "Os Trapalhões, Escolinha, TV Pirata, Sai de Baixo, Praça É Nossa, Chaves & Jerry Lewis.",
     brand: "SONY HG-120",
     code: "HG-120",
     accent: "#2684d4",
     custom: false,
-    videos: ["N8ejlvWLxzI", "xu7P9MXqV2A", "ywqUVs4Ntao", "1OUHVBhzb54", "vvGZuUjCIvE", "rHLcRS35yvs"].map(v),
+    videos: ["N8ejlvWLxzI", "xu7P9MXqV2A", "ywqUVs4Ntao", "1OUHVBhzb54", "vvGZuUjCIvE", "rHLcRS35yvs", "KfsmDmN7Hy8", "HJsZhcJHh9E", "SdIEOvyGfHs"].map(v),
     reserveVideos: ["bewXLpN8wxc"].map(v)
   },
   {
@@ -2065,47 +2177,47 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-120",
     accent: "#8055c9",
     custom: false,
-    videos: ["bAt5vWdX0YM", "TOuiKWKhrzY", "522LAo6dgYI", "bHCIrJRzv0o", "MStynP79uRE", "gpPUsXyqh3s", "TrO6VNxLbZI", "ImtAUe9RV4s", "bvEnM4HvIl0", "tps5LOd009o", "wXoIjmei8k8", "LKaoYR8GKjk", "Z0jO4QIRYyo", "PzmqkQx-0w8", "YvE09tDb_Ls", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "jafojDhGEfM", "pKDzO72xRKU", "bbXPDvR9kNw", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "m1Nd6QOPuVE", "eBRf_Eqeo-g"].map(v),
+    videos: ["bAt5vWdX0YM", "TOuiKWKhrzY", "522LAo6dgYI", "bHCIrJRzv0o", "gpPUsXyqh3s", "TrO6VNxLbZI", "ImtAUe9RV4s", "bvEnM4HvIl0", "tps5LOd009o", "wXoIjmei8k8", "LKaoYR8GKjk", "Z0jO4QIRYyo", "PzmqkQx-0w8", "YvE09tDb_Ls", "Vrf4mdnOi10", "T2_KNPT-TNg", "wZER3S_cd8Q", "obYU3ZMpNhg", "f-hXS8tOfQc", "nhFvNXub8eM", "wIJ6McvHGVg", "GTgp5m6Y3ps", "jafojDhGEfM", "pKDzO72xRKU", "bbXPDvR9kNw", "o8ogvGP2-QI", "7DYomde2YEc", "hGj29N6CP1M", "QETexLdMYQk", "bbiBbm57u50", "m1Nd6QOPuVE", "eBRf_Eqeo-g"].map(v),
     reserveVideos: [].map(v)
   },
   {
     id: "vhs-novelas-cinema",
     label: "NOVELAS & CINEMA",
     labelEn: "SOAP OPERAS & CINEMA",
-    description: "Roque Santeiro, bastidores da TV e trailers dublados/legendados em português.",
-    descriptionEn: "Roque Santeiro, TV behind-the-scenes and Portuguese dubbed/subtitled trailers.",
+    description: "Roque Santeiro, Vale Tudo, Rei do Gado, cinema nacional e trailers em português.",
+    descriptionEn: "Roque Santeiro, Vale Tudo, Rei do Gado, Brazilian cinema & Portuguese trailers.",
     brand: "PANASONIC T-160",
     code: "T-160",
     accent: "#1fa65a",
     custom: false,
-    videos: ["MJ5S5GIESdY", "8Lbj2Ij4yTs", "LIvxtftrlxA", "8Btq9PuwSxc", "ezbkl0oafVg", "D4lmusKvbHc", "fLDR-YYK7jQ", "mPYfd6PCmYY", "2KnZac176Hs", "IH6_CA_ocqY", "E9pJa7GIR1Y", "kbwG-40uxWg"].map(v),
+    videos: ["MJ5S5GIESdY", "8Lbj2Ij4yTs", "LIvxtftrlxA", "8Btq9PuwSxc", "ezbkl0oafVg", "D4lmusKvbHc", "fLDR-YYK7jQ", "mPYfd6PCmYY", "IH6_CA_ocqY", "E9pJa7GIR1Y", "kbwG-40uxWg", "VADMqDK9W9k", "Bw1WBruxjDE", "JSWgOhRjJmo", "XPuMu_ENzlg"].map(v),
     reserveVideos: ["nGrW-OR2uDk", "BuBD2s2NmEM", "ez6WQ7IX72U", "g24fYA3pXKI", "wZNInG8kSiA", "D4eJx-0g3Do", "oHY7D7K58BM", "-Hk-LYcavrw", "4qjV0bB2V0Q", "5PSNL1qE6VY", "8r01mk6F_Pk", "AfUgRg4tjSY", "SJp8Csbm5AY"].map(v)
   },
   {
     id: "vhs-esporte",
     label: "ESPORTE HISTÓRICO",
     labelEn: "HISTORIC SPORTS",
-    description: "Guga em Roland-Garros, Copas do Mundo, basquete, vôlei, Senna e marcos olímpicos.",
-    descriptionEn: "Guga at Roland-Garros, World Cups, basketball, volleyball, Senna & Olympic feats.",
+    description: "Guga, basquete feminino 1994, César Cielo, Copas, Oscar, vôlei e Ayrton Senna.",
+    descriptionEn: "Guga, 1994 women’s basketball, César Cielo, World Cups, volleyball & Ayrton Senna.",
     brand: "FUJI E-180",
     code: "E-180",
     accent: "#e07b24",
     custom: false,
-    videos: ["MhUYojQfCYA", "jmnFa9lAXHg", "bFKZEgM1j90", "fUWyQb7y5DU", "NNFB-spfUBQ", "c7vsbBJFQ5A", "suE0kDUSQS0", "ni5dZ11a_g4", "Yi_5xbd5xdE", "VlbC8q4VkL4", "o-urnlaJpOA"].map(v),
-    reserveVideos: [].map(v)
+    videos: ["MhUYojQfCYA", "jmnFa9lAXHg", "bFKZEgM1j90", "fUWyQb7y5DU", "NNFB-spfUBQ", "c7vsbBJFQ5A", "suE0kDUSQS0", "ni5dZ11a_g4", "HIBXtZkc3KA", "2lRTPtpk67g"].map(v),
+    reserveVideos: ["Yi_5xbd5xdE", "VlbC8q4VkL4", "o-urnlaJpOA"].map(v)
   },
   {
     id: "vhs-ciencia-espaco",
     label: "CIÊNCIA, MEDICINA & ESPAÇO",
     labelEn: "SCIENCE, MEDICINE & SPACE",
-    description: "Bebê de proveta, Dolly, varíola, Challenger, Columbia, Hubble, Voyager e Marte.",
-    descriptionEn: "IVF milestones, Dolly, smallpox, Challenger, Columbia, Hubble, Voyager & Mars.",
+    description: "Bebê de proveta, Dolly, varíola, genoma, Marcos Pontes, Hubble, Voyager e Marte em PT.",
+    descriptionEn: "IVF milestones, Dolly, smallpox, genome, Marcos Pontes, Hubble, Voyager & Mars in PT.",
     brand: "JVC E-180",
     code: "E-180",
     accent: "#1ab6c9",
     custom: false,
-    videos: ["8zA7DFpplZY", "GdvrjQ5zLSU", "tGACrYf63w8", "kEuFIQhJvVA", "AGNOOz5dzno", "uzJytEuCQ78", "bVDu_i5GSoU", "g0-yCZ4NqQg", "dwvKE9-4jc8", "O690taLv5Yc", "4_tiv9v964k", "Z5oIcZGnXps", "nZYKDTenTIE", "w9IVexNZG6E", "iY8ulbAO6pE"].map(v),
-    reserveVideos: ["xW5-CrIAwjs", "EXk6I2F8FIo", "T23-2gVyvws", "-Qry1gYYDCA", "freX6WB8Cag", "lk1UZSObwjs", "nt2kbjjkC1o", "dMKG6OhQfF8", "hgA4HUfpyF4", "-euNiLdcu_I", "2X0Hghl3SYk", "Gr_AF_AB1AU", "XvVOgS9jWn0", "aty-PMtS7Dc"].map(v)
+    videos: ["8zA7DFpplZY", "GdvrjQ5zLSU", "kEuFIQhJvVA", "AGNOOz5dzno", "uzJytEuCQ78", "g0-yCZ4NqQg", "dwvKE9-4jc8", "O690taLv5Yc", "4_tiv9v964k", "Z5oIcZGnXps", "nZYKDTenTIE", "iY8ulbAO6pE", "BWqIL4-RJ70", "NVkJA5difuk"].map(v),
+    reserveVideos: ["xW5-CrIAwjs", "EXk6I2F8FIo", "T23-2gVyvws", "-Qry1gYYDCA", "freX6WB8Cag", "lk1UZSObwjs", "nt2kbjjkC1o", "dMKG6OhQfF8", "hgA4HUfpyF4", "-euNiLdcu_I", "2X0Hghl3SYk", "Gr_AF_AB1AU", "XvVOgS9jWn0", "aty-PMtS7Dc", "bVDu_i5GSoU"].map(v)
   },
   {
     id: "vhs-historia-mundo",
@@ -2117,7 +2229,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-120",
     accent: "#3a6fd8",
     custom: false,
-    videos: ["jBx-kZ16T5A", "WFi8eO8ObrI", "ShYYB1ABwbk", "XywPfKnZL4E", "7wiNlnLBNCI", "QoZ5J0P6bNc", "rZbelf6512c", "4CsINDcIeG4", "57rC45Xen8A", "De2NpaBMhwc", "szjVZ1SQ4iI", "HlyD32kPFCY", "Wli6rmU2MK4", "Wxq6WbD8tw4", "L_HbmkdxmvE", "Igg170gb_ZI", "AnztkujyG6Q", "HDM6QGz07pM", "dQwbg5YfE7I", "l7poldHF6lw", "AYRo5TxjmqE", "YVK06yjAAkI", "nHSDx1ZLpxQ", "QGL9uYoCFOo", "QySRA-vYnPU", "OZ1g0G_F9Mo", "0g2xt7LVPjM", "ildN6lyXDNE", "b9E5xUGj8qc", "PZHx4unEvzU", "b6Gguu9TsO8", "2NRclvjBgCM", "sqavUQto31k", "v8B6WQd0jUs", "_l-qswkZomU", "RZ7MAQ4aBGM", "FGh0NHW7AHo", "g9-cxHdJG6k"].map(v),
+    videos: ["jBx-kZ16T5A", "WFi8eO8ObrI", "ShYYB1ABwbk", "XywPfKnZL4E", "7wiNlnLBNCI", "QoZ5J0P6bNc", "rZbelf6512c", "4CsINDcIeG4", "57rC45Xen8A", "De2NpaBMhwc", "szjVZ1SQ4iI", "HlyD32kPFCY", "Wli6rmU2MK4", "Wxq6WbD8tw4", "L_HbmkdxmvE", "Igg170gb_ZI", "AnztkujyG6Q", "HDM6QGz07pM", "dQwbg5YfE7I", "l7poldHF6lw", "AYRo5TxjmqE", "YVK06yjAAkI", "nHSDx1ZLpxQ", "QGL9uYoCFOo", "QySRA-vYnPU", "OZ1g0G_F9Mo", "0g2xt7LVPjM", "ildN6lyXDNE", "b9E5xUGj8qc", "PZHx4unEvzU", "b6Gguu9TsO8", "2NRclvjBgCM", "sqavUQto31k", "v8B6WQd0jUs", "_l-qswkZomU", "RZ7MAQ4aBGM", "FGh0NHW7AHo", "g9-cxHdJG6k", "LMlp7dy1g5M"].map(v),
     reserveVideos: [].map(v)
   },
   {
@@ -2130,20 +2242,20 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-120",
     accent: "#d13b72",
     custom: false,
-    videos: ["-AxIzuJt6Yo", "aFYQQ4pfYJo", "n-BhbMPXZrY", "sDNGGjUIPcI", "nQP8dfOPtj8", "vGRIuXESqco", "ZG2ekHDa9do"].map(v),
+    videos: ["-AxIzuJt6Yo", "aFYQQ4pfYJo", "n-BhbMPXZrY", "sDNGGjUIPcI", "nQP8dfOPtj8", "vGRIuXESqco", "I1wBnsDe7fY", "P7Th38wufo0"].map(v),
     reserveVideos: [].map(v)
   },
   {
     id: "vhs-internet-tech",
     label: "INTERNET & TECNOLOGIA",
     labelEn: "INTERNET & TECH",
-    description: "História da IA, e-mail de 1995, ICQ, MSN, Orkut, redes sociais e reserva técnica.",
-    descriptionEn: "AI history, 1995 Brazilian email, ICQ, MSN, Orkut, social networks & tech archive.",
+    description: "Micros anos 80, TK-85, internet 1996, ICQ/MSN, Orkut, IA em PT e reserva técnica.",
+    descriptionEn: "80s micros, TK-85, 1996 Brazilian internet, ICQ/MSN, Orkut, AI in PT & tech reserve.",
     brand: "MEMOREX T-120",
     code: "T-120",
     accent: "#8b95a5",
     custom: false,
-    videos: ["0_yLS5mB5-k", "SkX6MKU9gAQ", "mvU9-HrnhEM", "OKOhEd7nDdk", "xHC2m3Ii3_M", "P9hitC7Szfo", "sd6gF7G5aqo", "ZfDw5l4gvDs", "ZJLHdQ6VqAg"].map(v),
+    videos: ["0_yLS5mB5-k", "SkX6MKU9gAQ", "OKOhEd7nDdk", "xHC2m3Ii3_M", "P9hitC7Szfo", "ZfDw5l4gvDs", "ZJLHdQ6VqAg", "AJr0No21Ibk", "AA_A7KeZn24", "mWtCyENIezg"].map(v),
     reserveVideos: ["KFSVZlkHHmM", "NGZx5GAUPys", "qoinGjj60Fo", "WXuK6gekU1Y", "g_cXa7_RQrM"].map(v)
   },
 ];
