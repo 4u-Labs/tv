@@ -60,7 +60,7 @@ test('catalog enforces maximum 10 official thematic tapes and preserves 9 indepe
 
   const activeIds = new Set(DEFAULT_VHS_TAPES.flatMap((t) => t.videos.map((v) => v.id)));
   const reserveIds = new Set(DEFAULT_VHS_TAPES.flatMap((t) => (t.reserveVideos || []).map((v) => v.id)));
-  assert.equal(activeIds.size, 500);
+  assert.equal(activeIds.size, 501);
   assert.equal(reserveIds.size, 37);
 
   for (const ch of TV_CHANNELS) {
@@ -165,6 +165,8 @@ test('searchCatalogItems supports accent-insensitive search, common typos and de
   assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'marcelo vips').some((h) => h.item.id === 'wfJ3OXwSfDU'));
   assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'sempre livre').some((h) => h.item.id === 'j2TvZn_F0-M'));
   assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'shoptime').some((h) => h.item.id === 'E9mXAwwcq0k'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'escola base').some((h) => h.item.id === 'Jyf4Yz1jLqM'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'valmir salaro').some((h) => h.item.id === 'sFmni8Cu06Q'));
 });
 
 test('CH 06 MIX RETRÔ excludes Fita 9 crime reports and never places 3 long interviews consecutively', async () => {

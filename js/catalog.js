@@ -1783,13 +1783,6 @@ export const VIDEO_META = {
     "lang": "pt",
     "tags": "richthofen suzane cravinhos manfred marisia sbt reporter"
   },
-  "vGRIuXESqco": {
-    "title": "Escola Base — 20 anos depois: acusações infundadas e erro da imprensa (Caminhos da Reportagem, TV Brasil)",
-    "kind": "retrospectiva",
-    "decade": "90",
-    "lang": "pt",
-    "tags": "escola base tv brasil caminhos da reportagem jornalismo"
-  },
   "SkX6MKU9gAQ": {
     "title": "Evolução da Inteligência Artificial: de Alan Turing à IA atual (BBC News Brasil)",
     "kind": "retrospectiva",
@@ -3763,6 +3756,20 @@ export const VIDEO_META = {
     "decade": "2000+",
     "lang": "pt",
     "tags": "shoptime grill george foreman televendas comercial classico nostalgia"
+  },
+  "Jyf4Yz1jLqM": {
+    "title": "Caso Escola Base (1994) — Repórter Valmir Salaro relembra o erro da imprensa no Fantástico (Globo, reupload)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "escola base 1994 valmir salaro fantastico globo erro da imprensa caso"
+  },
+  "sFmni8Cu06Q": {
+    "title": "Valmir Salaro conta o verdadeiro final do caso Escola Base no The Noite (SBT oficial, 2025)",
+    "kind": "reportagem",
+    "decade": "90",
+    "lang": "pt",
+    "tags": "escola base valmir salaro the noite sbt danilo gentili erro da imprensa caso"
   }
 };
 
@@ -3957,7 +3964,7 @@ export const DEFAULT_VHS_TAPES = [
     code: "T-120",
     accent: "#d13b72",
     custom: false,
-    videos: ["-AxIzuJt6Yo", "aFYQQ4pfYJo", "n-BhbMPXZrY", "sDNGGjUIPcI", "nQP8dfOPtj8", "vGRIuXESqco", "I1wBnsDe7fY", "P7Th38wufo0", "9H22TgJZc_4", "SVpZoNGb4t4", "MSYuTNJIzYs", "QyqeUmi6pPg", "vXOXeRKqixQ", "uTnD7GkiSQs", "URFfB3W2klc", "JzGSj6IiD-o", "JbJr3sVNL8s", "PR9zHCOe31k", "HK4ea52uATU", "gFiEOeP2WYU", "po1xSxRPaQ4", "iOn2ipfbUz4", "Zoj5CmfFF6Y", "JiqmsMJFvdQ", "Ar2GZm4chjY", "-uSjvlzXzeY", "tF4ZF2sbU2g", "R6j-TWx_D4g", "wfJ3OXwSfDU", "V6dZrFQSOBs"].map(v),
+    videos: ["-AxIzuJt6Yo", "aFYQQ4pfYJo", "n-BhbMPXZrY", "sDNGGjUIPcI", "nQP8dfOPtj8", "Jyf4Yz1jLqM", "sFmni8Cu06Q", "I1wBnsDe7fY", "P7Th38wufo0", "9H22TgJZc_4", "SVpZoNGb4t4", "MSYuTNJIzYs", "QyqeUmi6pPg", "vXOXeRKqixQ", "uTnD7GkiSQs", "URFfB3W2klc", "JzGSj6IiD-o", "JbJr3sVNL8s", "PR9zHCOe31k", "HK4ea52uATU", "gFiEOeP2WYU", "po1xSxRPaQ4", "iOn2ipfbUz4", "Zoj5CmfFF6Y", "JiqmsMJFvdQ", "Ar2GZm4chjY", "-uSjvlzXzeY", "tF4ZF2sbU2g", "R6j-TWx_D4g", "wfJ3OXwSfDU", "V6dZrFQSOBs"].map(v),
     reserveVideos: [].map(v)
   },
   {

@@ -1,7 +1,7 @@
 {
   "version": "2.5.1",
   "updatedAt": "2026-12-08",
-  "activeUniqueCount": 500,
+  "activeUniqueCount": 501,
   "reserveUniqueCount": 37,
   "records": [
     {
@@ -4587,12 +4587,12 @@
       "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
       "embedPlayback": "PASS (YT.Player PLAYING + t2 > t1)",
       "subject": "retrospectiva",
-      "status": "aprovado",
+      "status": "substituido",
       "verifiedDate": "2026-12-07",
       "method": "YouTube IFrame Player API (YT.Player) + inspeção captionTracks",
       "evidence": "PLAYING=1, getCurrentTime() t2 > t1; faixa PT verificada quando aplicável",
-      "rejectionReason": null,
-      "replacementId": null
+      "rejectionReason": "Substituído por versão mais ágil (Fantástico 6m32s + The Noite 7m20s com Valmir Salaro)",
+      "replacementId": "Jyf4Yz1jLqM"
     },
     {
       "id": "SkX6MKU9gAQ",
@@ -9899,6 +9899,42 @@
       "subject": "comercial",
       "status": "aprovado",
       "verifiedDate": "2026-12-08",
+      "method": "YouTube watch playabilityStatus + oEmbed HTTP 200",
+      "evidence": "playableInEmbed=true, status=OK, oEmbed HTTP 200",
+      "rejectionReason": null,
+      "replacementId": null
+    },
+    {
+      "id": "Jyf4Yz1jLqM",
+      "url": "https://www.youtube.com/watch?v=Jyf4Yz1jLqM",
+      "title": "Caso Escola Base (1994) — Repórter Valmir Salaro relembra o erro da imprensa no Fantástico (Globo, reupload)",
+      "sourceChannel": "MARSHALL",
+      "audioLang": "pt-BR",
+      "ptSubtitles": false,
+      "ptSubtitlesType": "não aplicável (áudio PT)",
+      "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
+      "embedPlayback": "PASS (playableInEmbed=true + status=OK + YouTube oEmbed HTTP 200)",
+      "subject": "reportagem",
+      "status": "aprovado",
+      "verifiedDate": "2026-12-09",
+      "method": "YouTube watch playabilityStatus + oEmbed HTTP 200",
+      "evidence": "playableInEmbed=true, status=OK, oEmbed HTTP 200",
+      "rejectionReason": null,
+      "replacementId": null
+    },
+    {
+      "id": "sFmni8Cu06Q",
+      "url": "https://www.youtube.com/watch?v=sFmni8Cu06Q",
+      "title": "Valmir Salaro conta o verdadeiro final do caso Escola Base no The Noite (SBT oficial, 2025)",
+      "sourceChannel": "The Noite com Danilo Gentili",
+      "audioLang": "pt-BR",
+      "ptSubtitles": false,
+      "ptSubtitlesType": "não aplicável (áudio PT)",
+      "audioQuality": "áudio pendente (não verificado acusticamente em headless)",
+      "embedPlayback": "PASS (playableInEmbed=true + status=OK + YouTube oEmbed HTTP 200)",
+      "subject": "reportagem",
+      "status": "aprovado",
+      "verifiedDate": "2026-12-09",
       "method": "YouTube watch playabilityStatus + oEmbed HTTP 200",
       "evidence": "playableInEmbed=true, status=OK, oEmbed HTTP 200",
       "rejectionReason": null,
