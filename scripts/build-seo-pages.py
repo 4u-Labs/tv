@@ -17,7 +17,7 @@ ACERVO_PATH = os.path.join(APP_DIR, "acervo.html")
 SITEMAP_PATH = os.path.join(APP_DIR, "sitemap.xml")
 
 BASE_URL = "https://4u.ia.br/app/tv"
-VERSION = "2.5.1"
+VERSION = "2.5.2"
 LASTMOD = "2026-12-08"
 
 TAPE_SLUGS = {

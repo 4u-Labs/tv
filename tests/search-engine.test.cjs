@@ -164,6 +164,11 @@ test('Typo tolerance, case/accents/punctuation, and Tape 8 politics precision', 
   assert.ok(searchCatalog(DEFAULT_VHS_TAPES, 'ROQUI SANTEIRO').results.some((r) => r.item.id === 'MJ5S5GIESdY'));
   assert.ok(searchCatalog(DEFAULT_VHS_TAPES, 'silvo santos').results.some((r) => r.item.id === '4uJ1k5r5-0o' || /silvio santos/i.test(r.item.title)));
   assert.ok(searchCatalog(DEFAULT_VHS_TAPES, 'CHAVES!!!').results.some((r) => r.item.id === '1OUHVBhzb54'));
+  for (const sq of ['shoptime', 'shop time', 'shopt time']) {
+    const sh = searchCatalog(DEFAULT_VHS_TAPES, sq);
+    assert.ok(sh.results.some((r) => r.item.id === 'E9mXAwwcq0k'), `"${sq}" must find Shoptime`);
+    assert.ok(sh.results.some((r) => r.item.id === '7evezvSei70'), `"${sq}" must find Shoptime Infoshop`);
+  }
 });
 
 test('Empty query, no-match query, dedup by ID, reserve exclusion, custom tapes, and exact playback ID', async () => {

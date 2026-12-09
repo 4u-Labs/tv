@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'tv-retro-';
-const CACHE_VERSION = 'v2.5.1';
+const CACHE_VERSION = 'v2.5.2';
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const AI_CACHE_NAME = 'tv-retro-ai-v1';
 
@@ -7,22 +7,22 @@ const APP_SHELL = [
   './',
   './index.html',
   './landing.html',
-  './css/styles.css?v=2.5.1',
+  './css/styles.css?v=2.5.2',
   './css/landing.css?v=2.5.2',
-  './js/app.js?v=2.5.1',
-  './js/i18n.js?v=2.5.1',
-  './js/modal-a11y.js?v=2.5.1',
-  './js/pwa.js?v=2.5.1',
-  './js/catalog.js?v=2.5.1',
-  './js/search-engine.js?v=2.5.1',
-  './js/search-data.js?v=2.5.1',
-  './js/semantic-client.js?v=2.5.1',
-  './js/semantic-worker.js?v=2.5.1',
-  './js/audio.js?v=2.5.1',
+  './js/app.js?v=2.5.2',
+  './js/i18n.js?v=2.5.2',
+  './js/modal-a11y.js?v=2.5.2',
+  './js/pwa.js?v=2.5.2',
+  './js/catalog.js?v=2.5.2',
+  './js/search-engine.js?v=2.5.2',
+  './js/search-data.js?v=2.5.2',
+  './js/semantic-client.js?v=2.5.2',
+  './js/semantic-worker.js?v=2.5.2',
+  './js/audio.js?v=2.5.2',
   './data/semantic-index.json',
   './data/semantic-index.bin',
-  './assets/tv-vcr.webp?v=2.5.1',
-  './assets/tv-vcr.png?v=2.5.1',
+  './assets/tv-vcr.webp?v=2.5.2',
+  './assets/tv-vcr.png?v=2.5.2',
   './icon-192.png',
   './icon-512.png',
   './favicon.ico',

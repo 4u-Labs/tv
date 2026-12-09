@@ -4003,7 +4003,7 @@ export const DEFAULT_VHS_TAPES = [
   },
 ];
 
-export { normalizeSearchText, searchCatalogItems } from './search-engine.js?v=2.5.1';
+export { normalizeSearchText, searchCatalogItems } from './search-engine.js?v=2.5.2';
 
 export function parseYouTubeId(raw) {
   if (!raw) return null;

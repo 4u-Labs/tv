@@ -33,6 +33,7 @@ function loadSw(fetchImpl) {
         'tv-retro-v2.4.1',
         'tv-retro-v2.5.0',
         'tv-retro-v2.5.1',
+        'tv-retro-v2.5.2',
         'tv-retro-ai-v1',
         'librasfacil-4ulabs-v44',
         'autolibras-v2',
@@ -66,9 +67,10 @@ test('SW activation deletes only old tv-retro-* caches and preserves AI cache, L
     'tv-retro-v2.3.0',
     'tv-retro-v2.4.0',
     'tv-retro-v2.4.1',
-    'tv-retro-v2.5.0'
+    'tv-retro-v2.5.0',
+    'tv-retro-v2.5.1'
   ]);
-  assert.ok(!deleted.includes('tv-retro-v2.5.1'));
+  assert.ok(!deleted.includes('tv-retro-v2.5.2'));
   assert.ok(!deleted.includes('tv-retro-ai-v1'));
   assert.ok(!deleted.includes('librasfacil-4ulabs-v44'));
   assert.ok(!deleted.includes('autolibras-v2'));
@@ -119,18 +121,18 @@ test('SW ignores POST and cross-origin requests', () => {
   assert.equal(intercepted, false);
 });
 
-test('SW, index.html, and app.js versions are coherently aligned on v2.5.1 and model is not precached', () => {
+test('SW, index.html, and app.js versions are coherently aligned on v2.5.2 and model is not precached', () => {
   const sw = fs.readFileSync(path.join(APP_DIR, 'sw.js'), 'utf8');
   const html = fs.readFileSync(path.join(APP_DIR, 'index.html'), 'utf8');
   const app = fs.readFileSync(path.join(APP_DIR, 'js/app.js'), 'utf8');
 
-  assert.match(sw, /CACHE_VERSION\s*=\s*'v2\.5\.1'/);
+  assert.match(sw, /CACHE_VERSION\s*=\s*'v2\.5\.2'/);
   assert.ok(!sw.includes('embeddings.int8'), 'Model weights must load on-demand, never precached in sw.js');
-  assert.match(html, /styles\.css\?v=2\.5\.1/);
-  assert.match(html, /js\/app\.js\?v=2\.5\.1/);
-  assert.match(app, /\.\/catalog\.js\?v=2\.5\.1/);
-  assert.match(app, /\.\/search-engine\.js\?v=2\.5\.1/);
-  assert.match(app, /\.\/i18n\.js\?v=2\.5\.1/);
+  assert.match(html, /styles\.css\?v=2\.5\.2/);
+  assert.match(html, /js\/app\.js\?v=2\.5\.2/);
+  assert.match(app, /\.\/catalog\.js\?v=2\.5\.2/);
+  assert.match(app, /\.\/search-engine\.js\?v=2\.5\.2/);
+  assert.match(app, /\.\/i18n\.js\?v=2\.5\.2/);
   assert.match(app, /updateViaCache:\s*'none'/);
 });
 
