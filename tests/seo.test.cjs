@@ -17,8 +17,8 @@ test('WebP hero images exist and are smaller than raster fallbacks', () => {
 
 test('index.html and landing.html have canonical, meta robots, h1, WebP picture, and valid JSON-LD', () => {
   for (const [file, canonical, webpAsset, dimsRx] of [
-    ['index.html', 'https://4u.ia.br/app/tv/', /assets\/tv-vcr\.webp\?v=2\.5\.2/, /width="819"[^>]*height="1024"/s],
-    ['landing.html', 'https://4u.ia.br/app/tv/landing.html', /assets\/landing-hero\.webp\?v=2\.5\.2/, /width="1024"[^>]*height="576"/s]
+    ['index.html', 'https://4u.ia.br/app/tv/', /assets\/tv-vcr\.webp\?v=2\.5\.3/, /width="819"[^>]*height="1024"/s],
+    ['landing.html', 'https://4u.ia.br/app/tv/landing.html', /assets\/landing-hero\.webp\?v=2\.5\.3/, /width="1024"[^>]*height="576"/s]
   ]) {
     const html = fs.readFileSync(path.join(APP_DIR, file), 'utf8');
     assert.ok(html.includes(`<link rel="canonical" href="${canonical}" />`), `Missing canonical in ${file}`);

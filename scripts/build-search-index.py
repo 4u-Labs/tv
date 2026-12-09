@@ -510,7 +510,7 @@ def classify_video(vid: str, meta: dict, tape_ids: list[str], cur_rec: dict | No
     if re.search(r"\b(futebol|copa do mundo|olimpiad|ufc|boxe|tyson|anderson silva|bolt|atletismo|maracanazo|basquete|tenis)\b", low):
         subjects.append("esporte")
 
-    if re.search(r"\b(computador|microcomputador|internet|tecnologia|tk 85|nokia|celular|vhs|videocassete|macbook|iphone|bug do milenio|y2k)\b", low):
+    if re.search(r"\b(computador|microcomputador|internet|tecnologia|tk 85|nokia|celular|fita vhs|videocassete|macbook|iphone|bug do milenio|y2k)\b", low):
         subjects.extend(["tecnologia", "computação"])
 
     if re.search(r"\b(espaco|astronauta|lua|apollo|challenger|voyager|carl sagan|iss|foguete|alcantara|eclipse|santos dumont)\b", low):

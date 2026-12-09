@@ -1,11 +1,11 @@
-import { TV_CHANNELS, DEFAULT_VHS_TAPES, resolveTapeId, parseYouTubeId } from './catalog.js?v=2.5.2';
-import { searchCatalog, resolveVideoPlaybackTarget } from './search-engine.js?v=2.5.2';
-import { SEARCH_INDEX_HASH } from './search-data.js?v=2.5.2';
-import { createSemanticClient } from './semantic-client.js?v=2.5.2';
-import { soundFX } from './audio.js?v=2.5.2';
-import { I18N, tr } from './i18n.js?v=2.5.2';
-import { createModalManager } from './modal-a11y.js?v=2.5.2';
-import { createPwaInstallController } from './pwa.js?v=2.5.2';
+import { TV_CHANNELS, DEFAULT_VHS_TAPES, resolveTapeId, parseYouTubeId } from './catalog.js?v=2.5.3';
+import { searchCatalog, resolveVideoPlaybackTarget } from './search-engine.js?v=2.5.3';
+import { SEARCH_INDEX_HASH } from './search-data.js?v=2.5.3';
+import { createSemanticClient } from './semantic-client.js?v=2.5.3';
+import { soundFX } from './audio.js?v=2.5.3';
+import { I18N, tr } from './i18n.js?v=2.5.3';
+import { createModalManager } from './modal-a11y.js?v=2.5.3';
+import { createPwaInstallController } from './pwa.js?v=2.5.3';
 
 const STORAGE_TAPES_KEY = 'retrotv_custom_tapes_v1';
 const STORAGE_PREFS_KEY = 'retrotv_prefs_v1';
@@ -1898,7 +1898,7 @@ modalManager = createModalManager({
 });
 
 semanticClient = createSemanticClient({
-  workerUrl: './js/semantic-worker.js?v=2.5.2',
+  workerUrl: './js/semantic-worker.js?v=2.5.3',
   expectedCatalogHash: SEARCH_INDEX_HASH,
   onStateChange: (aiState) => {
     updateSearchAiStatusUi();

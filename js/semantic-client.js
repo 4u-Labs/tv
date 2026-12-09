@@ -3,7 +3,7 @@
  */
 
 export function createSemanticClient({
-  workerUrl = './js/semantic-worker.js?v=2.5.2',
+  workerUrl = './js/semantic-worker.js?v=2.5.3',
   expectedCatalogHash = null,
   onStateChange = () => {}
 } = {}) {

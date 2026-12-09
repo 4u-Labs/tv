@@ -168,7 +168,7 @@ test('searchCatalogItems supports accent-insensitive search, common typos and de
   assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'escola base').some((h) => h.item.id === 'Jyf4Yz1jLqM'));
   assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'valmir salaro').some((h) => h.item.id === 'sFmni8Cu06Q'));
   assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'carlos takeshi').some((h) => h.item.id === '7evezvSei70'));
-  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'rodolfo bottino').some((h) => h.item.id === 'GD3dXlQCaXk'));
+  assert.ok(searchCatalogItems(DEFAULT_VHS_TAPES, 'rodolfo bottino').some((h) => h.item.id === 'Zc9w6UO9xpg'));
 });
 
 test('CH 06 MIX RETRÔ excludes Fita 9 crime reports and never places 3 long interviews consecutively', async () => {
